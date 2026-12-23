@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0E1117">
 <title>Stem – Månedens Verdensoverblik</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/type.css">
 <style>
 :root{--bg:#0E1117;--panel:#161B24;--line:rgba(255,255,255,.09);--green:#1FA971;--gold:#D4AF37}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,9 +46,9 @@ h1{font:800 1.75rem/1.1 Poppins,sans-serif}
   <div id="list" style="display:flex;flex-direction:column;gap:.7rem"></div>
   <p class="foot">Månedens Verdensoverblik</p>
 </main>
-<script src="config.js?v=20261115f"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="data.js?v=20261115f"></script>
+<script src="config.js?v=20261223a"></script>
+<script src="assets/supabase.js"></script>
+<script src="data.js?v=20261223a"></script>
 <script>
 (function(){
 const D=window.VO, CFG=window.VO_CONFIG||{}, POLL=D.pollId||D.month;

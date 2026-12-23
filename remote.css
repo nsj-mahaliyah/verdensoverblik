@@ -1,0 +1,41 @@
+body{background:radial-gradient(ellipse at 12% 0,#103535,transparent 430px),#090f19}
+.wrap{max-width:38rem}
+h1{font-size:1.55rem}
+#desk{min-width:0}
+#connection,#receipt{position:sticky;z-index:3;background:#152532;color:#f6cb7e;font-weight:650;font-size:.94rem;border-radius:.7rem;padding:.9rem;top:0}
+#connection.ready,#receipt{background:#11352f;color:#96f4d0}
+#connection:before{content:'';display:inline-block;width:.55rem;height:.55rem;background:currentColor;border-radius:100%;margin-right:.6rem}
+#receipt{bottom:.5rem;text-align:center;pointer-events:none}
+#receipt:empty{display:none}
+fieldset{border:0;min-width:0}
+.pad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.7rem}
+.pad button{padding:.5rem;background:#1a2532;line-height:1.3}
+button:disabled{opacity:.5}
+.pad .mapBtn,button.pri{background:#59e2b2;color:#072820;border-color:#59e2b2;font-weight:750}
+.extra{margin:.65rem 0 1rem}
+#editor{display:block;background:#121d2a}
+#editor summary{font:650 1.15rem Inter;color:white}
+#editor label{display:block;font-size:.88rem;color:#c7d2df;min-width:0;margin-top:.9rem}
+#editor input,#editor select,#editor textarea{display:block;color:white;background:#09121d;border:1px solid #334150;border-radius:.65rem;font:400 16px/1.35 Inter,system-ui;width:100%;padding:.75rem;letter-spacing:normal;margin-top:.45rem;resize:vertical}
+#editor .pad label{margin:0}
+#editor>button{margin-top:.55rem;width:100%}
+.proof{margin-top:1rem;border-left:3px solid #62e2ba;background:#0b1521;padding:1rem;overflow-wrap:anywhere;line-height:1.5}
+.proof>*{display:block}
+.proof small{color:#7be6c7}
+.proof span{color:#e5c27e;margin:.5rem 0;font-size:.8rem}
+.proof strong{font-size:1.2rem}
+.proof p{white-space:pre-line;font-size:.95rem;color:#b9c9de;margin-top:.6rem}
+.empty{color:#a7b5c7}
+.q p{overflow-wrap:anywhere}
+#controls>.pad:first-child{position:sticky;top:2.9rem;z-index:2;background:#0b1720;padding:.45rem 0;border-radius:.75rem}
+#connection{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#editor{scroll-margin-top:11rem}
+#editor label{font-weight:550}
+#editor #showStory:disabled{display:none}
+#receipt{font-size:.84rem;padding:.5rem}
+#live:empty{display:none}
+#desk:not([hidden])~#login{scroll-margin-top:1rem}
+#desk:not([hidden])~#app{scroll-margin-top:1rem}
+.top a{font-size:.89rem}
+#desk:not([hidden]) .extra{display:block}
+#desk:not([hidden]) .extra summary{font-weight:550}

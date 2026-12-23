@@ -1,248 +1,875 @@
-/* Månedens Verdensoverblik – indhold til storskærm.
-   Én hovedsag (main:true) + to mindre sager pr. kategori. Kort, skarpt og politisk.
-   islam = { problem, solution, ref } – bygger på partiets bøger (henvisning med bog + side). */
+/* December 2026 · Kildelinks pr. sag. Debatspørgsmål og refleksioner er redaktionelle. */
 window.VO = {
-  month: "November 2026",
-  period: "15. oktober – 14. november 2026",
-  pollId: "2026-11",
-  pause: [
-    {id:"hormuz", q:"Hormuz ligger i muslimernes land – hvorfor er det USA's flåde, der bestemmer, hvem der må sejle?"},
-    {id:"gaza-styrke", q:"Muslimske soldater under amerikansk kommando i Gaza – skal de beskytte folket eller besættelsen?"},
-    {id:"benzin", q:"2 kr. rabat i ét år til dig – varige skattelettelser til de rigeste. Hvem betaler regningen?"},
-    {id:"nojsomhed", q:"Hvis staten må flytte familier efter oprindelse – hvad bliver det næste krav til muslimer?"},
-    {id:"apec", q:"Xi, Trump og Putin deler verden ved ét bord – hvorfor sidder ingen for ummaen?"}
+  "month": "December 2026",
+  "period": "1.–23. december 2026",
+  "pollId": "2026-12",
+  "pause": [
+    {
+      "id": "palaestina-2027",
+      "q": "Hvilket ansvar har vi for familierne i Gaza og på Vestbredden, når nøden varer ved?"
+    },
+    {
+      "id": "sudan-flugt",
+      "q": "Hvordan sikrer vi, at Sudan også får plads i vores indsamlinger og samtaler?"
+    },
+    {
+      "id": "letland",
+      "q": "Hvilke spørgsmål bør vi som borgere stille til Danmarks militære engagement i Baltikum?"
+    },
+    {
+      "id": "usa-iran",
+      "q": "Hvordan kan vi vurdere et løfte om tilbageholdenhed, når civile stadig er udsatte?"
+    },
+    {
+      "id": "kina-chip",
+      "q": "Hvem mærker det i hverdagen, når stormagter begrænser adgangen til teknologi?"
+    }
   ],
-  top5: [
-    {id:"hormuz", why:"Krigen om strædet driver priserne op i hele verden – også herhjemme."},
-    {id:"benzin", why:"Rabat i ét år – varige lettelser til toppen."},
-    {id:"gaza-styrke", why:"Muslimske hære bedt om at tjene USA's plan."},
-    {id:"nojsomhed", why:"Tæt på os – og en præcedens for muslimer i hele landet."},
-    {id:"apec", why:"Tre magter ved ét bord – ummaen sidder ikke med."}
+  "top5": [
+    {
+      "id": "palaestina-2027",
+      "why": "Hvordan skal tre millioner mennesker nås med hjælp?"
+    },
+    {
+      "id": "sudan-flugt",
+      "why": "I Blå Nil er over 378.000 mennesker drevet på flugt i år."
+    },
+    {
+      "id": "letland",
+      "why": "Hvad betyder det danske bidrag til NATO i Baltikum?"
+    },
+    {
+      "id": "usa-iran",
+      "why": "Hvad betyder præsidentens udmelding for regionen?"
+    },
+    {
+      "id": "kina-chip",
+      "why": "Hvem får adgang til de chips, som driver udviklingen af AI?"
+    }
   ],
-  intro: {
-    ayah:"كُنتُمْ خَيْرَ أُمَّةٍ أُخْرِجَتْ لِلنَّاسِ تَأْمُرُونَ بِالْمَعْرُوفِ وَتَنْهَوْنَ عَنِ الْمُنكَرِ وَتُؤْمِنُونَ بِاللَّهِ",
-    tr:"I er det bedste fællesskab, der er bragt frem for menneskene: I påbyder det rette, forbyder det forkerte og tror på Allah.",
-    ref:"Āl ʿImrān 3:110"
+  "intro": {
+    "ayah": "كُنتُمْ خَيْرَ أُمَّةٍ أُخْرِجَتْ لِلنَّاسِ تَأْمُرُونَ بِالْمَعْرُوفِ وَتَنْهَوْنَ عَنِ الْمُنكَرِ وَتُؤْمِنُونَ بِاللَّهِ",
+    "tr": "I er det bedste fællesskab, der er bragt frem for menneskene: I påbyder det rette, forbyder det forkerte og tror på Allah.",
+    "ref": "Āl ʿImrān 3:110"
   },
-  outro: {
-    points:[
-      {t:"Én kæde: Hormuz → benzinpris → skatteaftale", d:"Krigen om Hormuz har sendt priserne op. I Danmark sælges en rabat for ét år – mens de rigeste og selskaberne får de varige lettelser."},
-      {t:"Stormagterne afgør – ummaen er genstand", d:"Abu Dhabi, Shenzhen og Gaza-styrken: Muslimske lande er værter eller soldater, men aldrig dem, der beslutter."},
-      {t:"Presset på identiteten i Danmark", d:"Nøjsomhed, holdningstest og forbud mod bønnekald: Kravet er det samme – giv køb på islam for at blive accepteret."}
+  "outro": {
+    "points": [
+      {
+        "t": "Hvem får hjælp?",
+        "d": "FN vil nå tre millioner palæstinensere. I Sudan er hele samfund afskåret fra hjælp. Hvem kan vi støtte, og hvordan følger vi op?"
+      },
+      {
+        "t": "Hvad er der aftalt?",
+        "d": "En udmelding om Iran, en FN-styrkes afrejse og et amerikansk lovforslag er tre forskellige ting. Tjek, hvad der er besluttet, før vi deler nyheden."
+      },
+      {
+        "t": "Hvem kan vi hjælpe her?",
+        "d": "I Hillerød vokser antallet af job. I Rudersdal skifter akutplejen hænder. Hvem kan åbne en dør for en ung eller hjælpe en ældre nabo?"
+      }
     ],
-    ayah:"إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ",
-    tr:"Allah ændrer ikke et folks tilstand, før de ændrer det, der er i dem selv.",
-    ref:"ar-Raʿd 13:11"
+    "ayah": "إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ",
+    "tr": "Allah ændrer ikke et folks tilstand, før de ændrer det, der er i dem selv.",
+    "ref": "ar-Raʿd 13:11"
   },
-  stories: [
-    /* ───── LOKALT ───── */
-    { id:"nojsomhed", actors:["208"], debate:"Hvis staten må flytte folk efter oprindelse – hvad bliver det næste krav til muslimer?", cat:"lokalt", main:true, img:"nojsomhed.jpg",
-      title:"Nøjsomhed-sagen: Når oprindelse bliver en boligregel",
-      hook:"Syv familier fra Helsingør prøver i Højesteret, om staten må smide folk ud på grund af “ikke-vestlig” baggrund",
-      date:"6. november", stat:{v:"7", l:"familier fra Helsingør fører sagen"},
-      what:"Højesteret behandler sagen om syv familier fra Nøjsomhed-Sydvej, der blev opsagt efter parallelsamfundsloven. Må staten bruge “ikke-vestlig” til at fjerne folk fra deres hjem?",
-      background:["Loven fra 2018 tvinger almene familieboliger ned på 40 % i udsatte områder.","Kriteriet “ikke-vestlig” rammer i praksis især muslimske familier.","EU-Domstolen sagde i 2025, at det kan være direkte forskelsbehandling."],
-      consequences:[{k:"Politisk",t:"Taber staten, falder et bærende greb i integrationspolitikken."},{k:"Familier",t:"Børn rives op fra skole, venner og moské."},{k:"Signal",t:"Afgør, om muslimer er borgere på lige fod."}],
-      islam:{problem:"Loven er ikke boligpolitik, men assimilationspolitik: Muslimer skal spredes, så de ikke kan leve et sammenhængende islamisk liv.",
-             solution:"Hold fast i identiteten, stå samlet og forsvar jeres hjem med lovlige midler – uden at overtage idéen om, at islam er et problem.",
-             ref:"jf. al-Shakhṣiyyah al-Islāmiyyah 1, s. 274–275 (påvirkning af fremmed kultur)"},
-      source:"The Local/AFP, Altinget" },
-
-    { id:"mistrivsel", actors:["208"], debate:"Hvorfor mistrives så mange unge i et af verdens rigeste lande – og hvad kan vi gøre i vores egne familier?", cat:"lokalt", img:"trivsel.jpg",
-      title:"Mistrivsel: 31 mio. kr. til en krise uden bund",
-      date:"10. november", stat:{v:"1 af 4", l:"unge kvinder (16–24 år) mistrives"},
-      what:"Sundhedsråd Nordsjælland har fordelt 31 mio. kr. til 2027 – især mod mistrivsel blandt børn og unge. Men krisen vokser hurtigere end pengene.",
-      background:["Udredning i børnepsykiatrien tager i snit 167 dage – loven siger 60.","14.000 børn har søgt det nye hurtig-hjælp-tilbud i kommunerne.","Hver fjerde unge kvinde og hver tiende unge mand mistrives."],
-      consequences:[{k:"Børn",t:"Skolefravær, angst og ensomhed bliver hverdag."},{k:"Familier",t:"Forældre står alene, mens systemet venter."},{k:"Samfund",t:"En generation uden retning og ro."}],
-      islam:{problem:"Mistrivslen er et symptom på et liv bygget på præstation, skærm og selvrealisering – uden mening, uden faste rammer og uden en familie, der bærer.",
-             solution:"En personlighed bygget på ʿaqīdah giver mening og ro; familien og fællesskabet skal genopbygges. Behandling er vigtig – men den kan ikke erstatte et sundt livsgrundlag.",
-             ref:"jf. al-Shakhṣiyyah al-Islāmiyyah 1, s. 11–28 (personligheden) · al-Niẓām al-Ijtimāʿī, s. 9"},
-      source:"Region Østdanmark, Sundhedsstyrelsen via Altinget, KL/Ritzau, Psykiatrifonden" },
-
-    { id:"kokkedal-vand", actors:["208"], debate:"Hvem bør eje og forvalte vandet – et selskab eller fællesskabet?", cat:"lokalt", img:"drikkevand.jpg",
-      title:"Kokkedal: Forurenet vand – igen",
-      date:"November", stat:{v:"2 uger", l:"med kogeanbefaling i Kokkedal"},
-      what:"Fredensborg Forsyning fandt bakterier fra afføring i drikkevandet i Kokkedal – i en kommune med flere vandsager de seneste år. Samtidig sparer kommunen og udskyder anlæg.",
-      background:["Fredensborg skulle i 2026 lukke et hul på 75 mio. kr.","Renovering af skimmel på Kokkedal Skole blev udskudt.","Forsyningen drives som selskab efter økonomisk effektivitet."],
-      consequences:[{k:"Borgere",t:"Familier betaler regningen for udsat vedligehold."},{k:"Politisk",t:"Pres for at forny ledningsnettet nu."},{k:"Prioritering",t:"Kokkedal ender igen bagerst i køen."}],
-      islam:{problem:"Vand er livsgrundlag, men behandles som et regnestykke, hvor vedligehold skæres, når budgettet strammer.",
-             solution:"I islam er vand offentlig ejendom, som staten skal forvalte til gavn for alle – ikke spare på. Profeten ﷺ sagde: “Muslimerne er partnere i tre: vand, græs og ild.”",
-             ref:"jf. al-Niẓām al-Iqtiṣādī, s. 212 (offentlig ejendom) · hadith hos Abū Dāwūd"},
-      source:"Sjællandske Nyheder" },
-
-    /* ───── DANMARK ───── */
-    { id:"benzin", actors:["208", "364"], debate:"Hvorfor er brændstof overhovedet så dyrt i et land, der selv har haft olie i Nordsøen?", cat:"danmark", main:true, img:"benzin.jpg",
-      title:"Billigere benzin – betalt med skattelettelser til de rigeste",
-      hook:"Regeringen og DF sænker benzin og diesel med 2 kr. – men kun i 2027",
-      date:"12. november", stat:{v:"−2 kr.", l:"pr. liter benzin og diesel – kun i 2027"},
-      what:"Regeringen og DF sænker afgiften på benzin og diesel med 2 kr. pr. liter i ét år. Til gengæld stemmer DF for regeringens skattelettelser.",
-      background:["Rekordpriser siden marts pga. Iran-krigen og Hormuz.","Mellemskat og toptopskat fjernes; selskabsskat 22 → 19 %.","De højestlønnede får de største lettelser."],
-      consequences:[{k:"Familier",t:"Ca. 2.500 kr. sparet om året for en benzinbil."},{k:"Politisk",t:"DF sælger sin stemme for en rabat."},{k:"Lappeløsning",t:"Om et år er afgiften tilbage – problemet er det samme."}],
-      islam:{problem:"Staten beskatter en nødvendighed tungt og sælger en midlertidig rabat som en gave – mens de rigeste og selskaberne får mest.",
-             solution:"I islam er olie og gas offentlig ejendom, der skal komme alle til gode. Skat må kun lægges på de velhavendes overskud – ikke på folks basale behov.",
-             ref:"jf. al-Niẓām al-Iqtiṣādī, s. 212–214 (offentlig ejendom) og s. 238 (skatter)"},
-      source:"DR, FDM, Avisen.dk, Ingeniøren" },
-
-    { id:"screening", actors:["208"], debate:"Kan man være “god borger” og samtidig mene, at lovgivningen tilhører Allah?", cat:"danmark", img:"screening.jpg",
-      title:"Sindelagskontrol: Holdningstest for nye statsborgere",
-      date:"5. oktober", stat:{v:"2.055", l:"godkendte ansøgere venter stadig"},
-      what:"Regeringen vil screene ansøgere om statsborgerskab for “antidemokratiske holdninger”. I debatten nævnes “støtte til sharia” som noget, der kan føre til afslag.",
-      background:["En ekspertgruppe vurderer modellen – rapport i det nye år.","2.055 godkendte ansøgere må vente til 2027.","Venstre kræver, at screeningen kommer først."],
-      consequences:[{k:"Muslimer",t:"Tro bliver et kriterium for borgerskab."},{k:"Retssikkerhed",t:"Hvem afgør, hvad man “mener”?"},{k:"Politisk",t:"Overbudspolitik fortsætter på tværs af blokkene."}],
-      islam:{problem:"Sharia er hele islam – bøn, faste, ægteskab, arv. At gøre støtte til sharia mistænkeligt er at gøre selve troen mistænkelig.",
-             solution:"Muslimer skal ikke bevise loyalitet ved at give køb på deres tro. Lovgivningen tilhører Allah – det er en overbevisning, man står ved, klart og roligt.",
-             ref:"jf. al-Shakhṣiyyah al-Islāmiyyah 1, s. 275 (suverænitet tilhører sharʿ)"},
-      source:"Ritzau via Sjællandske Nyheder" },
-
-    { id:"boennekald", actors:["208"], debate:"Hvorfor gælder friheden alt – undtagen islamisk praksis?", cat:"danmark", img:"boenekald.jpg",
-      title:"Forbud mod bønnekald, kønsopdelt svømning og nej til håndtryk",
-      date:"Okt.–nov.", stat:{v:"3", l:"forslag rettet mod islamisk praksis"},
-      what:"Tre beslutningsforslag er til første behandling i Folketinget: forbud mod bønnekald via højttaler (B 11), forbud mod kønsopdelt svømning (B 13) og krav om håndtryk (B 9).",
-      background:["Højesteret gav en praktikant ret til at undlade håndtryk.","Kønsopdelt svømning hjælper muslimske kvinder til at lære at svømme.","Højttalerbønnekald findes stort set ikke i Danmark."],
-      consequences:[{k:"Kvinder",t:"Muslimske kvinder presses ud af fællesskaber."},{k:"Frihed",t:"“Frihed” gælder ikke islamisk praksis."},{k:"Debat",t:"Islam bruges igen som politisk brændstof."}],
-      islam:{problem:"Forslagene kræver, at muslimer opgiver blufærdighed og adskillelse for at blive accepteret – liberale værdier gøres til krav.",
-             solution:"Adskillelse mellem kønnene og blufærdighed er Allahs bestemmelser, ikke kultur. Stå ved dem med værdighed – og vis, hvordan de beskytter mennesket.",
-             ref:"jf. al-Niẓām al-Ijtimāʿī, s. 31–35 (offentligt liv og adskillelse)"},
-      source:"Altinget" },
-
-    /* ───── GLOBALT ───── */
-    { id:"abu-dhabi", actors:["804", "643", "840", "784"], debate:"Hvorfor er muslimske lande altid vært – men aldrig part – når verdens store sager afgøres?", cat:"globalt", main:true, img:"ukraine.jpg",
-      title:"Ukraine: Stormagterne forhandler – Europa står udenfor",
-      hook:"USA mægler mellem Rusland og Ukraine i Abu Dhabi – første runde i ni måneder",
-      date:"10.–11. november", stat:{v:"9 mdr.", l:"siden sidste forhandlingsrunde"},
-      what:"USA's udsendinge Witkoff og Kushner samlede Rusland og Ukraine i Abu Dhabi. Rusland nægtede Europa en plads ved bordet. Bagefter rejste udsendingene direkte til Putin.",
-      background:["Krigen har varet 4½ år siden 2022.","Uenighed om territorium og sikkerhedsgarantier.","Trump mødtes med Putins udsending 5. november."],
-      consequences:[{k:"Europa",t:"EU er tilskuer til sin egen sikkerhed."},{k:"USA",t:"Washington styrer processen alene."},{k:"Golfen",t:"Emiraterne gør sig nyttige for Washington."}],
-      islam:{problem:"Store sager afgøres mellem stormagter, og muslimske regenter stiller blot lokaler til rådighed – som værter for andres interesser.",
-             solution:"Vestens idé og metode ændrer sig ikke – kun planerne. Ummaen skal læse begivenhederne politisk og have en stat, der selv fører udenrigspolitik.",
-             ref:"jf. Hizb Ut Tahrirs Politiske Opfattelser, s. 28"},
-      source:"AP/Philadelphia Inquirer, Reuters, Daily Sabah" },
-
-    { id:"rusland-taleban", actors:["643", "004"], debate:"Er det en sejr for Afghanistan – eller blot en ny stormagt i døren?", cat:"globalt", img:"taliban.jpg",
-      title:"Rusland køber sig ind i Afghanistan",
-      date:"12. november", stat:{v:"1.", l:"land, der anerkendte Taleban: Rusland"},
-      what:"Ruslands vicepremierminister besøgte Kabul med en stor økonomisk delegation – handel, transport, minedrift. Moskva kalder det et “fuldt partnerskab”.",
-      background:["Rusland anerkendte Taleban i juli 2025.","Militæraftale blev underskrevet i maj 2026.","Afghanistan er rig på mineraler og ligger centralt."],
-      consequences:[{k:"Ressourcer",t:"Afghanistans miner åbnes for udlandet."},{k:"Geopolitik",t:"Rusland, Kina og USA kæmper om Centralasien."},{k:"Afhængighed",t:"Én stormagt erstattes af en anden."}],
-      islam:{problem:"Landet, der jog to supermagter ud, risikerer at åbne døren for en tredje gennem aftaler og afhængighed.",
-             solution:"Mineraler er offentlig ejendom, der tilhører ummaen. Alliancer med fremmede stater må aldrig give dem indflydelse over muslimers land.",
-             ref:"jf. Hizb Ut Tahrirs Politiske Opfattelser, s. 105 · al-Shakhṣiyyah al-Islāmiyyah 2, s. 254"},
-      source:"Afghanistan International, Hudson Institute" },
-
-    { id:"cop31", actors:["*","792"], actorNote:"Vært: Tyrkiet · næsten alle verdens lande deltager", debate:"Hvem ejer reelt olien i de muslimske lande – og hvem får pengene?", cat:"globalt", img:"cop31.jpg",
-      title:"COP31: Klimatopmøde i skyggen af oliekrigen",
-      date:"9.–20. november", stat:{v:"3 af 4", l:"seneste COP'er holdt i muslimske lande"},
-      what:"FN's klimatopmøde holdes i Antalya, mens Iran-krigen har sendt olieprisen op. Dagsordenen sættes stadig af Vesten og de store selskaber.",
-      background:["COP28 i Dubai og COP29 i Baku – begge olie-stater.","USA har forladt Paris-aftalen.","Pakistan og Bangladesh er blandt de hårdest ramte."],
-      consequences:[{k:"Klima",t:"Energisikkerhed skubber klimamål til side."},{k:"Fattige lande",t:"Betaler prisen for andres udledning."},{k:"Olielande",t:"Renvasker sig med topmøder."}],
-      islam:{problem:"Muslimske lande sidder på verdens olie, men ejer den reelt ikke – den sælges gennem vestlige selskaber, mens befolkningen betaler.",
-             solution:"Olie er offentlig ejendom. Forvaltet ret kunne den løfte ummaen og være et politisk våben – ikke en vare i stormagternes spil.",
-             ref:"jf. al-Niẓām al-Iqtiṣādī, s. 287 · al-Shakhṣiyyah al-Islāmiyyah 3, s. 439"},
-      source:"Altinget (politisk kalender)" },
-
-    /* ───── MELLEMØSTEN ───── */
-    { id:"hormuz", actors:["364", "840", "634"], debate:"Hvorfor kan fremmede flåder kontrollere et stræde, der ligger i muslimernes land?", cat:"mellemosten", main:true, img:"hormuz.jpg",
-      title:"Hormuz: Kampen om ummaens livsåre",
-      hook:"USA blokerer Iran – Qatar mægler om at genåbne strædet",
-      date:"1.–3. november", stat:{v:"1/5", l:"af verdens olie passerer normalt Hormuz"},
-      what:"Qatar mægler om en plan, hvor Iran genåbner Hormuzstrædet mod ophævede sanktioner og frigivne midler. USA's flådeblokade fortsætter, og Trump har truet med nye angreb.",
-      background:["Krigen begyndte 28. februar med angreb fra USA og Israel.","Våbenhvilen i april og aftalen i juni brød sammen.","Iran's olieeksport er næsten stoppet."],
-      consequences:[{k:"Økonomi",t:"Højere priser – også på benzin i Danmark."},{k:"Golfen",t:"Golfstaterne søger nye pagter."},{k:"USA",t:"Strædet bruges som pressionsmiddel."}],
-      islam:{problem:"Et af ummaens vigtigste stræder kontrolleres af fremmede flåder og baser – og muslimske lande står splittede.",
-             solution:"Hormuz ligger i muslimernes land. En samlet umma ville kontrollere sine egne stræder og ressourcer – ikke bede om lov.",
-             ref:"jf. Hizb Ut Tahrirs Politiske Opfattelser, s. 174–175"},
-      source:"Al Jazeera, Express Tribune, Gulf News" },
-
-    { id:"israel-valg", actors:["376"], debate:"Hvorfor venter vi på et valg i Israel i stedet for at spørge, hvor de muslimske hære er?", cat:"mellemosten", img:"israel.jpg",
-      title:"Israels valg: Nye ansigter, samme krig",
-      date:"27. oktober", stat:{v:"53–48", l:"mandater: Netanyahu mod Eisenkot"},
-      what:"Netanyahus blok fik 53 af 120 mandater, Eisenkots opposition 48. Ingen har flertal – men begge støttede krigen i Gaza.",
-      background:["Første valg siden 7. oktober 2023.","Netanyahu står tiltalt for korruption.","Ingen af dem lover en palæstinensisk stat."],
-      consequences:[{k:"Gaza",t:"Ingen kursændring i sigte."},{k:"Israel",t:"Dødvande eller nyt valg."},{k:"Vesten",t:"Kalder det demokrati og ser bort fra besættelsen."}],
-      islam:{problem:"Mange venter på, at et valg i Israel skal redde Gaza. Men valget handlede om, hvem der leder besættelsen – ikke om at stoppe den.",
-             solution:"Palæstinas sag løses ikke i Knesset eller i FN, men ved at muslimske hære befrier landet. Spørg: Hvorfor står de stille?",
-             ref:"jf. Hizb Ut Tahrirs Politiske Opfattelser, s. 204"},
-      source:"JNS (endelige resultater), Al Jazeera" },
-
-    { id:"gaza-styrke", actors:["275", "376", "840"], debate:"Hvad betyder det, at muslimske soldater kan komme til at afvæbne palæstinensere?", cat:"mellemosten", img:"gaza.jpg",
-      title:"Gaza: Muslimske soldater under amerikansk kommando?",
-      date:"9. november", stat:{v:"~70", l:"lande bedt om at sende soldater"},
-      what:"USA forbereder sig ved grænsen på at sende en international styrke ind i Gaza. Lande som Indonesien og Marokko har meldt sig – opgaven omfatter afvæbning.",
-      background:["FN godkendte Trump-planen i november 2025.","Styrken ledes af en amerikansk general.","Israel stiller krav til, hvem der skal styre Gaza."],
-      consequences:[{k:"Gaza",t:"Palæstinenserne får ingen reel stemme."},{k:"Muslimske hære",t:"Bruges til at sikre Israels interesser."},{k:"Legitimitet",t:"FN giver planen et internationalt stempel."}],
-      islam:{problem:"Muslimske hære, der ikke rørte sig under folkedrabet, sendes nu ind for at afvæbne de undertrykte under amerikansk ledelse.",
-             solution:"En alliance, der lader muslimen kæmpe under en vantros kommando og banner, er ugyldig. Hærene skal beskytte muslimerne – ikke besættelsen.",
-             ref:"jf. al-Shakhṣiyyah al-Islāmiyyah 2, s. 212"},
-      source:"Middle East Monitor/Anadolu, The New Arab" },
-
-    /* ───── USA ───── */
-    { id:"midtvejsvalg", actors:["840"], debate:"Ændrer et nyt flertal i Washington noget for Gaza og Iran – og hvorfor ikke?", cat:"usa", main:true, img:"midtvejsvalg.jpg",
-      title:"Demokraterne vinder Kongressen – ændrer det noget?",
-      hook:"Jordskred ved midtvejsvalget: Trump mister både Huset og Senatet",
-      date:"3. november", stat:{v:"54–44", l:"i Senatet (foreløbigt resultat)"},
-      what:"Demokraterne vandt begge kamre – også i Texas og South Carolina. Leveomkostninger og Iran-krigen afgjorde valget.",
-      background:["Første demokratiske senatssejr i Texas siden 1988.","Benzinpriser og inflation var vælgernes hovedsag.","Begge partier støtter Israel og USA's dominans."],
-      consequences:[{k:"Indenrigs",t:"Kongressen kan blokere Trumps lovforslag."},{k:"Udenrigs",t:"Trump søger sejre i udlandet i stedet."},{k:"Verden",t:"Samme kurs – andre ansigter."}],
-      islam:{problem:"Muslimer verden over håber, at et skifte i Washington ændrer politikken over for Gaza og Iran.",
-             solution:"Partier skifter planer og stil, men USA's idé og metode – kolonialisme – ligger fast. Håbet skal ikke bindes til Washingtons valg.",
-             ref:"jf. Hizb Ut Tahrirs Politiske Opfattelser, s. 28"},
-      source:"NPR, AP" },
-
-    { id:"renten", actors:["840"], debate:"Hvorfor skal en beslutning i Washington gøre hverdagen dyrere i Kairo og Karachi?", cat:"usa", img:"fed.jpg",
-      title:"Renten op – og hele verden betaler",
-      date:"10. november", stat:{v:"0,4 %", l:"prisstigning i USA i oktober"},
-      what:"Inflationen i USA er høj, og en renteforhøjelse i december anses for sikker – måske et halvt procentpoint. Det mærkes langt uden for USA.",
-      background:["Iran-krigen har sendt energipriserne op.","Fed hævede renten i september for første gang i tre år.","Mange lande har gæld i dollar."],
-      consequences:[{k:"Familier",t:"Dyrere lån – også i Danmark."},{k:"Fattige lande",t:"Dyrere afdrag på dollargæld."},{k:"IMF",t:"Flere lande tvinges til nye lån."}],
-      islam:{problem:"Dollaren og renten gør resten af verden afhængig af beslutninger i Washington – lande som Egypten og Pakistan betaler.",
-             solution:"Islam forbyder renter og bygger penge på guld og sølv. Det fjerner grundlaget for at dominere andre folk gennem valutaen.",
-             ref:"jf. al-Niẓām al-Iqtiṣādī, s. 268–269 (dollaren) og s. 250–260 (ribā)"},
-      source:"KPMG, The National" },
-
-    { id:"icc", actors:["840", "004"], debate:"Kan muslimer forvente retfærdighed fra internationale domstole?", cat:"usa", img:"icc.jpg",
-      title:"ICC dropper sagen om USA's tortur",
-      date:"November", stat:{v:"2017", l:"fandt ICC grund til mistanke om tortur"},
-      what:"Den Internationale Straffedomstol lukker efterforskningen af tortur begået af amerikansk personel i Afghanistan. Sagen mod Taleban fortsætter.",
-      background:["Ofrene sad i hemmelige CIA-fængsler.","USA har truet ICC med sanktioner.","Ingen amerikaner er stillet til ansvar."],
-      consequences:[{k:"Ofrene",t:"Mister den sidste retsvej."},{k:"ICC",t:"Fremstår som stormagternes redskab."},{k:"Signal",t:"Stærke straffes ikke – svage gør."}],
-      islam:{problem:"De torturerede var muslimer. Når sagen lukkes, bekræftes det: international ret gælder de svage, ikke de stærke.",
-             solution:"International lov er bygget på de europæiske staters traktater. Retfærdighed for muslimer kommer ikke fra Haag, men fra en stat, der beskytter dem.",
-             ref:"jf. Hizb Ut Tahrirs Politiske Opfattelser, s. 271"},
-      source:"Center for Constitutional Rights, Euronews" },
-
-    /* ───── KINA ───── */
-    { id:"apec", actors:["156", "840", "643"], debate:"Hvad mangler ummaen for selv at sidde ved bordet?", cat:"kina", main:true, img:"apec.jpg",
-      title:"Xi, Trump og Putin: Stormagterne deler verden",
-      hook:"Historisk topmøde mellem de tre stormagter ved APEC i Shenzhen",
-      date:"18.–19. november", stat:{v:"3", l:"stormagter ved ét bord – første gang"},
-      what:"Kina er vært for APEC. Det Hvide Hus har bekræftet et møde mellem Xi, Trump og Putin om AI, atomvåben og Ukraine.",
-      background:["Tredje gang Kina er vært (2001, 2014, 2026).","Putin får status som jævnbyrdig stormagt.","Europa og Japan frygter at blive forbigået."],
-      consequences:[{k:"Geopolitik",t:"De store tre sætter dagsordenen."},{k:"Økonomi",t:"Mulige aftaler om told og AI."},{k:"Muslimer",t:"Ingen muslimsk stat ved bordet."}],
-      islam:{problem:"Ummaen på næsten to milliarder er kun genstand for stormagternes aftaler – uighurerne nævnes ikke engang.",
-             solution:"Ummaen har folk, land og ressourcer til at være en stormagt. Det, der mangler, er politisk enhed under én ledelse.",
-             ref:"jf. al-Shakhṣiyyah al-Islāmiyyah 2, s. 12 og s. 37 (khilāfah og enhed)"},
-      source:"Kinas udenrigsministerium, PTI, Brookings" },
-
-    { id:"handelsoverskud", actors:["156"], debate:"Kan et land være rigt, mens folket er fattigt? Hvordan løser islam det?", cat:"kina", img:"handel.jpg",
-      title:"Kina tjener 1.000 mia. dollar – folket mærker det ikke",
-      date:"11. november", stat:{v:"1.040", l:"mia. dollar i overskud på 10 måneder"},
-      what:"Rekordeksport af AI-udstyr og biler har givet Kina et kæmpe overskud – mens forbrugerne holder igen og boligkrisen trækker ned.",
-      background:["Boligkrisen har udslettet enorme formuer.","Ungdomsledigheden er høj.","EU og andre truer med told."],
-      consequences:[{k:"Handel",t:"Flere toldmure."},{k:"Europa",t:"Pres på industrien."},{k:"Kina",t:"Rigt land, presset folk."}],
-      islam:{problem:"Vækst og overskud måles på landet – ikke på, om den enkelte får dækket sine behov.",
-             solution:"Det økonomiske problem er fordeling: at hvert menneske får sine basale behov dækket. Et samfund kan være rigt og folket alligevel fattigt.",
-             ref:"jf. al-Niẓām al-Iqtiṣādī, s. 29–30"},
-      source:"Al Jazeera, The Economist" },
-
-    { id:"eksportkontrol", actors:["156", "840"], debate:"Hvem bør eje mineralerne i Pakistan og Afghanistan?", cat:"kina", img:"eksport.jpg",
-      title:"Sjældne jordarter som våben",
-      date:"23. oktober", stat:{v:"10. nov.", l:"skulle pausen for sjældne jordarter udløbe"},
-      what:"Kina udvider eksportkontrollen til byggemaskiner, droner, AI og solteknologi. Råstoffer er blevet et våben i kampen mellem stormagterne.",
-      background:["Kina dominerer forarbejdningen af sjældne jordarter.","De skrappeste regler blev sat på pause i et år.","Vesten jagter nye kilder – bl.a. i muslimske lande."],
-      consequences:[{k:"Industri",t:"Vindmøller og elektronik er sårbare."},{k:"Råstoffer",t:"Kapløb om Pakistan og Afghanistan."},{k:"Geopolitik",t:"Forhandlingskort før APEC."}],
-      islam:{problem:"Muslimske lande er rige på mineraler, men sælger koncessioner til udenlandske selskaber og stormagter.",
-             solution:"Store mineralforekomster er offentlig ejendom, som staten udvinder til gavn for folket – de må ikke gives til private eller fremmede.",
-             ref:"jf. al-Niẓām al-Iqtiṣādī, s. 213–214"},
-      source:"Global Trade Alert, China Briefing" }
+  "stories": [
+    {
+      "id": "palaestina-2027",
+      "cat": "mellemosten",
+      "main": true,
+      "actors": [
+        "275"
+      ],
+      "img": "gaza.jpg",
+      "title": "Gaza og Vestbredden: FN søger 4,6 mia. dollar",
+      "hook": "Hvilket ansvar har vi for familierne i Gaza og på Vestbredden, når nøden varer ved?",
+      "date": "22. december",
+      "stat": {
+        "v": "3 mio.",
+        "l": "mennesker skal have hjælp efter planen"
+      },
+      "what": "FN har fremlagt en nødhjælpsplan for 2027. Organisationen søger 4,6 mia. dollar til tre millioner palæstinensere i Gaza og på Vestbredden.",
+      "background": [
+        "FN vurderer, at 3,8 millioner får brug for hjælp.",
+        "I Gaza mangler mange familier privatliv og sikker bolig.",
+        "På Vestbredden melder FN om flere voldelige bosætterangreb."
+      ],
+      "consequences": [
+        {
+          "k": "Familier",
+          "t": "Planen når ikke alle med behov."
+        },
+        {
+          "k": "Sikkerhed",
+          "t": "Adgang til hjælp kræver beskyttelse."
+        },
+        {
+          "k": "Finansiering",
+          "t": "Beløbet er en appel. Pengene skal stadig findes."
+        }
+      ],
+      "islam": {
+        "problem": "Et stort beløb kan skjule det enkelte menneskes behov for mad, tryghed og værdighed.",
+        "solution": "Undersøg, hvem der kan levere hjælpen, og følg op på, om den når frem.",
+        "ref": "Til refleksion · Koranen 76:8–9"
+      },
+      "debate": "Hvilket ansvar har vi for familierne i Gaza og på Vestbredden, når nøden varer ved?",
+      "source": "UN News",
+      "url": "https://news.un.org/en/story/2026/12/1169046"
+    },
+    {
+      "id": "libanon-unifil",
+      "cat": "mellemosten",
+      "main": false,
+      "actors": [
+        "422",
+        "376"
+      ],
+      "img": "israel.jpg",
+      "title": "Libanon: FN-styrkens mandat udløber",
+      "hook": "Hvem skal beskytte familier i det sydlige Libanon, når FN-styrken rejser?",
+      "date": "21. december",
+      "stat": {
+        "v": "31/12",
+        "l": "udløber UNIFILs mandat"
+      },
+      "what": "FN’s chef for fredsoperationer advarer om et muligt sikkerhedstomrum i Libanon. FN-styrken UNIFIL skal trække sig ud i løbet af 2027.",
+      "background": [
+        "Mandatet udløber ved årets udgang.",
+        "Sikkerhedsrådet tillader visse opgaver under tilbagetrækningen.",
+        "De omfatter minerydning og støtte til Libanons hær."
+      ],
+      "consequences": [
+        {
+          "k": "Lokalt",
+          "t": "Miner kan hindre familier i at vende hjem."
+        },
+        {
+          "k": "Hæren",
+          "t": "Libanons styrker får et større ansvar."
+        },
+        {
+          "k": "Kontakt",
+          "t": "FN kan fortsat formidle kontakt mellem hærene."
+        }
+      ],
+      "islam": {
+        "problem": "En aftale om sikkerhed kan kun vurderes i lyset af, hvad den betyder for dem, der bor der.",
+        "solution": "Spørg, hvordan parterne vil beskytte civile og overholde deres aftaler.",
+        "ref": "Til refleksion · Koranen 16:91"
+      },
+      "debate": "Hvem skal beskytte familier i det sydlige Libanon, når FN-styrken rejser?",
+      "source": "UN News",
+      "url": "https://news.un.org/en/story/2026/12/1169041"
+    },
+    {
+      "id": "iran-rettigheder",
+      "cat": "mellemosten",
+      "main": false,
+      "actors": [
+        "364"
+      ],
+      "img": "icc.jpg",
+      "title": "FN-undersøgere advarer om øget undertrykkelse i Iran",
+      "hook": "Hvordan fastholder vi kravet om retfærdighed, også når vi føler os tæt på den ene part?",
+      "date": "23. december",
+      "stat": {
+        "v": "1 år",
+        "l": "er næsten gået siden protesterne"
+      },
+      "what": "En uafhængig FN-mission siger, at iranske myndigheder har skærpet undertrykkelsen af kritikere siden protesterne mod økonomisk nød.",
+      "background": [
+        "Protesterne fandt sted i flere dele af Iran.",
+        "Missionen fremhæver nye straffebestemmelser og dødsdomme.",
+        "Den kritiserer brugen af ydre konflikt til at begrænse kritik."
+      ],
+      "consequences": [
+        {
+          "k": "Borgere",
+          "t": "Frygt kan få kritikere til at tie."
+        },
+        {
+          "k": "Familier",
+          "t": "Domme rammer også de pårørende."
+        },
+        {
+          "k": "Beviser",
+          "t": "Undersøgernes påstande kræver opfølgning."
+        }
+      ],
+      "islam": {
+        "problem": "Politisk loyalitet kan gøre det svært at høre den, der fortæller om et overgreb.",
+        "solution": "Tag vidnesbyrd alvorligt og brug samme krav til dokumentation over for alle parter.",
+        "ref": "Til refleksion · Koranen 4:135"
+      },
+      "debate": "Hvordan fastholder vi kravet om retfærdighed, også når vi føler os tæt på den ene part?",
+      "source": "UN News",
+      "url": "https://news.un.org/en/story/2026/12/1169062"
+    },
+    {
+      "id": "sudan-flugt",
+      "cat": "globalt",
+      "main": true,
+      "actors": [
+        "729"
+      ],
+      "img": "trivsel.jpg",
+      "title": "Sudan: Over 378.000 på flugt i Blå Nil",
+      "hook": "Hvordan sikrer vi, at Sudan også får plads i vores indsamlinger og samtaler?",
+      "date": "23. december",
+      "stat": {
+        "v": "378.000+",
+        "l": "fordrevne i én delstat siden årets start"
+      },
+      "what": "Ifølge FN’s migrationsorganisation har vold i den sudanesiske delstat Blå Nil drevet over 378.000 mennesker på flugt siden årets begyndelse.",
+      "background": [
+        "Krigen mellem hæren og RSF begyndte i april 2023.",
+        "Kampe rammer også Darfur og Kordofan.",
+        "Hele samfund er ifølge FN afskåret fra nødhjælp."
+      ],
+      "consequences": [
+        {
+          "k": "Flugt",
+          "t": "Flere familier søger mod lejre."
+        },
+        {
+          "k": "Sundhed",
+          "t": "Klinikker kan blive svære at nå."
+        },
+        {
+          "k": "Adgang",
+          "t": "Forsyninger kræver sikre ruter."
+        }
+      ],
+      "islam": {
+        "problem": "De mest synlige kriser får let hele vores opmærksomhed.",
+        "solution": "Giv plads til sudanesiske stemmer og spørg nødhjælpsorganisationer, hvor behovene er størst.",
+        "ref": "Til refleksion · Koranen 90:14–16"
+      },
+      "debate": "Hvordan sikrer vi, at Sudan også får plads i vores indsamlinger og samtaler?",
+      "source": "UN News",
+      "url": "https://news.un.org/en/story/2026/12/1169061"
+    },
+    {
+      "id": "ukraine-boern",
+      "cat": "globalt",
+      "main": false,
+      "actors": [
+        "804"
+      ],
+      "img": "trivsel.jpg",
+      "title": "Børn i Ukraine går i skole under jorden",
+      "hook": "Hvad har børn brug for ud over fysisk sikkerhed, når krig bliver hverdag?",
+      "date": "22. december",
+      "stat": {
+        "v": "1.253",
+        "l": "børn dræbt eller såret som minimum fra januar til november"
+      },
+      "what": "UNICEF fortæller, at titusinder af børn nær fronten undervises under jorden. Nogle tilbringer op til otte timer af skoledagen der.",
+      "background": [
+        "Angreb rammer også børn i hjemmet og på vej til skole.",
+        "FN registrerede mindst 1.253 dræbte eller sårede børn på 11 måneder.",
+        "Det er 79 procent flere end i samme periode i 2025."
+      ],
+      "consequences": [
+        {
+          "k": "Skole",
+          "t": "Beskyttelsesrum bliver klasselokaler."
+        },
+        {
+          "k": "Trivsel",
+          "t": "Utryghed følger børnene ind i skoledagen."
+        },
+        {
+          "k": "Familier",
+          "t": "Søvn og leg må også foregå under jorden."
+        }
+      ],
+      "islam": {
+        "problem": "Børn har også brug for omsorg og ro til at lære.",
+        "solution": "Tal med lokale familier om, hvordan foreningen kan hjælpe børn, der har oplevet krig.",
+        "ref": "Til refleksion · Koranen 4:36"
+      },
+      "debate": "Hvad har børn brug for ud over fysisk sikkerhed, når krig bliver hverdag?",
+      "source": "UN News",
+      "url": "https://news.un.org/en/story/2026/12/1169054"
+    },
+    {
+      "id": "kenya-ebola",
+      "cat": "globalt",
+      "main": false,
+      "actors": [
+        "404"
+      ],
+      "img": "drikkevand.jpg",
+      "title": "Kenya erklærer ebolaudbruddet afsluttet",
+      "hook": "Hvordan taler vi om smitte uden at gøre en hel befolkningsgruppe til syndebuk?",
+      "date": "23. december",
+      "stat": {
+        "v": "42 dage",
+        "l": "uden et nyt bekræftet tilfælde"
+      },
+      "what": "WHO roser Kenya for at have afsluttet landets ebolaudbrud. Der er fortsat smitte andre steder i regionen, oplyser organisationen.",
+      "background": [
+        "Kenya registrerede det første tilfælde den 6. oktober.",
+        "Der gik 42 dage uden nye bekræftede tilfælde.",
+        "WHO fremhæver både sundhedspersonale og lokale borgere."
+      ],
+      "consequences": [
+        {
+          "k": "Borgere",
+          "t": "Udbruddet i Kenya regnes for afsluttet."
+        },
+        {
+          "k": "Regionen",
+          "t": "Andre områder har fortsat behov for støtte."
+        },
+        {
+          "k": "Tillid",
+          "t": "Præcis information kan mindske stigmatisering."
+        }
+      ],
+      "islam": {
+        "problem": "Rygter om sygdom kan ramme mennesker, der intet har med et udbrud at gøre.",
+        "solution": "Tjek ophav og dato, før du sender en advarsel videre.",
+        "ref": "Til refleksion · Koranen 49:6"
+      },
+      "debate": "Hvordan taler vi om smitte uden at gøre en hel befolkningsgruppe til syndebuk?",
+      "source": "UN News",
+      "url": "https://news.un.org/en/story/2026/12/1169060"
+    },
+    {
+      "id": "letland",
+      "cat": "danmark",
+      "main": true,
+      "actors": [
+        "208",
+        "428"
+      ],
+      "img": "screening.jpg",
+      "title": "Danske soldater i Letland: Hvad er opgaven?",
+      "hook": "Hvilke spørgsmål bør vi som borgere stille til Danmarks militære engagement i Baltikum?",
+      "date": "9. december",
+      "stat": {
+        "v": "ca. 800",
+        "l": "danske soldater i Camp Valdemar ved besøget"
+      },
+      "what": "Statsministeriet meddelte 9. december, at Mette Frederiksen besøgte danske soldater i Letland som led i Danmarks bidrag til NATO’s tilstedeværelse i Baltikum.",
+      "background": [
+        "Camp Valdemar ligger på den lettiske base Ādaži.",
+        "Det er femte hold danske soldater i Letland.",
+        "Regeringen begrunder bidraget med truslen fra Rusland."
+      ],
+      "consequences": [
+        {
+          "k": "Forsvar",
+          "t": "Danmark indgår i NATO’s afskrækkelse."
+        },
+        {
+          "k": "Familier",
+          "t": "Udsendelse betyder måneder væk hjemmefra."
+        },
+        {
+          "k": "Debat",
+          "t": "Hvilke mål skal indsatsen bedømmes på?"
+        }
+      ],
+      "islam": {
+        "problem": "Opbakning til en alliance kan få os til at overse, hvordan beslutninger påvirker civile.",
+        "solution": "Vurder formål, risiko og muligheder for fred, også når det gælder vores eget land.",
+        "ref": "Til refleksion · Koranen 8:61"
+      },
+      "debate": "Hvilke spørgsmål bør vi som borgere stille til Danmarks militære engagement i Baltikum?",
+      "source": "Statsministeriet",
+      "url": "https://stm.dk/presse/pressemeddelelser/2026/statsministeren-besoeger-de-danske-styrker-i-letland/"
+    },
+    {
+      "id": "offentlig-saldo",
+      "cat": "danmark",
+      "main": false,
+      "actors": [
+        "208"
+      ],
+      "img": "fed.jpg",
+      "title": "Det offentlige fik et overskud på 15,5 mia. kr.",
+      "hook": "Hvilke behov bør komme først, når politikerne diskuterer økonomisk råderum?",
+      "date": "21. december",
+      "stat": {
+        "v": "15,5 mia.",
+        "l": "kroner i overskud i tredje kvartal"
+      },
+      "what": "Danmarks Statistik har offentliggjort tallene for tredje kvartal. De offentlige indtægter oversteg udgifterne med 15,5 mia. kr.",
+      "background": [
+        "Overskuddet faldt med 15,3 mia. kr. fra andet kvartal.",
+        "De første ni måneder gav samlet 64,5 mia. kr. i overskud.",
+        "Udgifterne i tredje kvartal var 377,1 mia. kr."
+      ],
+      "consequences": [
+        {
+          "k": "Budget",
+          "t": "Saldoen beskriver et afsluttet kvartal."
+        },
+        {
+          "k": "Prioritering",
+          "t": "Fremtidige udgifter kræver politiske valg."
+        },
+        {
+          "k": "Fordeling",
+          "t": "Tallene viser ikke, hvem der mangler hjælp."
+        }
+      ],
+      "islam": {
+        "problem": "En samlet saldo fortæller lidt om vilkårene for de svagest stillede.",
+        "solution": "Spørg, hvem der får gavn af hvert forslag, og hvem der risikerer at blive overset.",
+        "ref": "Til refleksion · Koranen 4:58"
+      },
+      "debate": "Hvilke behov bør komme først, når politikerne diskuterer økonomisk råderum?",
+      "source": "Danmarks Statistik",
+      "url": "https://www.dst.dk/nyt/52503"
+    },
+    {
+      "id": "forbrugertillid",
+      "cat": "danmark",
+      "main": false,
+      "actors": [
+        "208"
+      ],
+      "img": "benzin.jpg",
+      "title": "Danskerne ser lidt lysere på økonomien",
+      "hook": "Hvordan gør vi det lettere at bede om økonomisk hjælp uden at miste ansigt?",
+      "date": "21. december",
+      "stat": {
+        "v": "−17,2",
+        "l": "viser forbrugertilliden i december"
+      },
+      "what": "Forbrugertilliden steg fra minus 19,3 i november til minus 17,2 i december. De negative vurderinger er stadig i overtal.",
+      "background": [
+        "Fire af de fem delindikatorer steg.",
+        "Årsgennemsnittet for 2026 er minus 15,7.",
+        "I 2025 lå gennemsnittet på minus 16,7."
+      ],
+      "consequences": [
+        {
+          "k": "Hjemmet",
+          "t": "Gennemsnittet dækker forskellige vilkår."
+        },
+        {
+          "k": "Forbrug",
+          "t": "Usikkerhed kan få familier til at vente med køb."
+        },
+        {
+          "k": "Lokalt",
+          "t": "Behov for støtte kan være skjult."
+        }
+      ],
+      "islam": {
+        "problem": "Nogle familier fortæller ikke andre, hvor stramt budgettet er.",
+        "solution": "Tilbyd en fortrolig vej til hjælp, og undgå at udstille modtageren.",
+        "ref": "Til refleksion · Koranen 2:271"
+      },
+      "debate": "Hvordan gør vi det lettere at bede om økonomisk hjælp uden at miste ansigt?",
+      "source": "Danmarks Statistik",
+      "url": "https://www.dst.dk/nyt/53360"
+    },
+    {
+      "id": "hilleroed-job",
+      "cat": "lokalt",
+      "main": true,
+      "actors": [
+        "208"
+      ],
+      "img": "nojsomhed.jpg",
+      "title": "Hillerød topper listen over jobvækst",
+      "hook": "Hvordan hjælper vi unge uden et netværk ind på de lokale arbejdspladser?",
+      "date": "15. december",
+      "stat": {
+        "v": "6,3 %",
+        "l": "flere beskæftigede fra november 2024 til november 2025"
+      },
+      "what": "Ifølge Hillerød Kommune steg antallet af beskæftigede på arbejdspladser i kommunen med 2.309 på et år.",
+      "background": [
+        "Opgørelsen sammenligner november 2024 med november 2025.",
+        "Væksten var 6,3 procent.",
+        "Tallene handler om arbejdspladser i kommunen, også for pendlere."
+      ],
+      "consequences": [
+        {
+          "k": "Unge",
+          "t": "Hvilke brancher søger lærlinge?"
+        },
+        {
+          "k": "Transport",
+          "t": "Flere arbejdspladser kan give flere pendlere."
+        },
+        {
+          "k": "Lokalt",
+          "t": "Jobvækst viser ikke, hvem der blev ansat."
+        }
+      ],
+      "islam": {
+        "problem": "Personlige forbindelser kan betyde mere for den første jobsamtale, end vi tror.",
+        "solution": "Åbn netværket for andre. Tilbyd en samtale om praktik, og vurder ansøgere retfærdigt.",
+        "ref": "Til refleksion · Koranen 5:8"
+      },
+      "debate": "Hvordan hjælper vi unge uden et netværk ind på de lokale arbejdspladser?",
+      "source": "Hillerød Kommune",
+      "url": "https://www.hillerod.dk/nyheder-og-fakta/nyheder/2026/hillerod-topper-listen-over-jobvaekst-i-danmark/"
+    },
+    {
+      "id": "akutteam",
+      "cat": "lokalt",
+      "main": false,
+      "actors": [
+        "208"
+      ],
+      "img": "nojsomhed.jpg",
+      "title": "Nyt ansvar for akut hjælp i hjemmet",
+      "hook": "Hvem hjælper en ældre nabo med at forstå et brev om ændringer i plejen?",
+      "date": "22. december",
+      "stat": {
+        "v": "1/1",
+        "l": "overtager Region Østdanmark ansvaret"
+      },
+      "what": "AkutTeamet i Rudersdal, Gentofte og Gladsaxe overgår til Region Østdanmark ved årsskiftet. Teamet flytter til Gentofte Hospital.",
+      "background": [
+        "De tre kommuner begyndte samarbejdet i 2018.",
+        "Sygeplejerskerne kan behandle borgere hjemme.",
+        "Målet er blandt andet at undgå unødvendige indlæggelser."
+      ],
+      "consequences": [
+        {
+          "k": "Borgere",
+          "t": "Ansvaret går fra kommuner til region."
+        },
+        {
+          "k": "Pårørende",
+          "t": "Tydelig information om kontaktveje er vigtig."
+        },
+        {
+          "k": "Personale",
+          "t": "Teamet får ny base på hospitalet."
+        }
+      ],
+      "islam": {
+        "problem": "Det kan være svært at finde den rette hjælp, særligt hvis man står alene.",
+        "solution": "Tilbyd at læse brevet sammen, hvis naboen ønsker det. Respektér private oplysninger.",
+        "ref": "Til refleksion · Koranen 4:36"
+      },
+      "debate": "Hvem hjælper en ældre nabo med at forstå et brev om ændringer i plejen?",
+      "source": "Rudersdal Kommune",
+      "url": "https://rudersdal.dk/nyheder/akutteamet-har-flyttet-behandlingen-hjem-i-borgernes-stuer"
+    },
+    {
+      "id": "skodsborgvej",
+      "cat": "lokalt",
+      "main": false,
+      "actors": [
+        "208"
+      ],
+      "img": "benzin.jpg",
+      "title": "Ny plan på vej for Skodsborgvej",
+      "hook": "Hvis vores børn og ældre skulle vælge, hvor ville de så gøre vejen tryggere?",
+      "date": "18. december",
+      "stat": {
+        "v": "1 plan",
+        "l": "skal samle udviklingen af hele strækningen"
+      },
+      "what": "Rudersdal Kommunalbestyrelse har sat arbejdet med en helhedsplan i gang. Den skal gøre Skodsborgvej tryggere for gående og cyklister.",
+      "background": [
+        "Vejen bruges både til gennemkørsel og lokale ture.",
+        "Kommunen ønsker flere træer og bedre krydsninger.",
+        "Den konkrete udformning er endnu ikke på plads."
+      ],
+      "consequences": [
+        {
+          "k": "Børn",
+          "t": "Trygge skoleveje kan indgå i planen."
+        },
+        {
+          "k": "Trafik",
+          "t": "Biltrafikken skal fortsat kunne glide."
+        },
+        {
+          "k": "Naboer",
+          "t": "Lokale erfaringer kan vise farlige steder."
+        }
+      ],
+      "islam": {
+        "problem": "Den, der krydser vejen til fods, ser andre problemer end den, der kører forbi.",
+        "solution": "Inddrag flere generationer og saml konkrete forslag til kommunen.",
+        "ref": "Til refleksion · Koranen 42:38"
+      },
+      "debate": "Hvis vores børn og ældre skulle vælge, hvor ville de så gøre vejen tryggere?",
+      "source": "Rudersdal Kommune",
+      "url": "https://rudersdal.dk/nyheder/paa-vej-mod-en-tryggere-og-groennere-skodsborgvej"
+    },
+    {
+      "id": "usa-iran",
+      "cat": "usa",
+      "main": true,
+      "actors": [
+        "840",
+        "376",
+        "364"
+      ],
+      "img": "midtvejsvalg.jpg",
+      "title": "Trump om Iran: Ingen nye angreb planlagt lige nu",
+      "hook": "Hvordan kan vi vurdere et løfte om tilbageholdenhed, når civile stadig er udsatte?",
+      "date": "23. december",
+      "stat": {
+        "v": "1. møde",
+        "l": "mellem Trump og Eisenkot som regeringsledere"
+      },
+      "what": "Efter et møde med Israels nye premierminister Gadi Eisenkot sagde Donald Trump, at USA ikke havde umiddelbare planer om yderligere militær aktion i Iran.",
+      "background": [
+        "Lederne mødtes i Florida den 22. december.",
+        "Iran og Gaza stod centralt i omtalen af mødet.",
+        "Trump sagde, at Eisenkot må afgøre tilgangen til afvæbning af Hamas."
+      ],
+      "consequences": [
+        {
+          "k": "Iran",
+          "t": "Udtalelsen gælder den aktuelle situation."
+        },
+        {
+          "k": "Gaza",
+          "t": "Spørgsmålet om afvæbning står åbent."
+        },
+        {
+          "k": "Diplomati",
+          "t": "Der er forskel på en udtalelse og en aftale."
+        }
+      ],
+      "islam": {
+        "problem": "Ord om fred kan have en anden betydning for statsledere end for familier i et konfliktområde.",
+        "solution": "Følg op på handlinger og spørg, hvilke konkrete skridt der beskytter civile.",
+        "ref": "Til refleksion · Koranen 8:61"
+      },
+      "debate": "Hvordan kan vi vurdere et løfte om tilbageholdenhed, når civile stadig er udsatte?",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o"
+    },
+    {
+      "id": "usa-fond",
+      "cat": "usa",
+      "main": false,
+      "actors": [
+        "840"
+      ],
+      "img": "icc.jpg",
+      "title": "Trumps biblioteksfond vil købe historisk bygning",
+      "hook": "Hvilke krav bør gælde, når en magthaver har forbindelse til begge sider af en handel?",
+      "date": "22. december",
+      "stat": {
+        "v": "25 mio.",
+        "l": "dollar er den omtalte salgspris"
+      },
+      "what": "Trump siger, at regeringen har aftalt at sælge det amerikanske Røde Kors’ historiske hovedsæde i Washington til fonden bag hans præsidentbibliotek.",
+      "background": [
+        "Bygningen ligger nær Det Hvide Hus.",
+        "Trump vil skaffe mere arbejdsplads til Det Hvide Hus.",
+        "Demokrater vil blokere handlen. Den ansvarlige myndighed siger, at loven er fulgt."
+      ],
+      "consequences": [
+        {
+          "k": "Ejerskab",
+          "t": "En privat fond står som køber."
+        },
+        {
+          "k": "Pris",
+          "t": "Kritikere betvivler værdiansættelsen."
+        },
+        {
+          "k": "Tillid",
+          "t": "Forbindelsen til præsidenten rejser spørgsmål."
+        }
+      ],
+      "islam": {
+        "problem": "Den, der forvalter fælles ejendom, har fået et ansvar på andres vegne.",
+        "solution": "Bed om en uafhængig vurdering, klare roller og adgang til beslutningsgrundlaget.",
+        "ref": "Til refleksion · Koranen 4:58"
+      },
+      "debate": "Hvilke krav bør gælde, når en magthaver har forbindelse til begge sider af en handel?",
+      "source": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo"
+    },
+    {
+      "id": "usa-banker",
+      "cat": "usa",
+      "main": false,
+      "actors": [
+        "840"
+      ],
+      "img": "fed.jpg",
+      "title": "USA fastholder ekstra kapitalkrav til storbanker",
+      "hook": "Hvem bør bære risikoen, når en stor bank tjener på at tage chancer?",
+      "date": "21. december",
+      "stat": {
+        "v": "2027",
+        "l": "fortsætter kravet på 2026-niveau"
+      },
+      "what": "USA’s centralbank fastholder de ekstra kapitalkrav til de største og mest komplekse banker på 2026-niveau til udgangen af 2027, mens reglerne revideres.",
+      "background": [
+        "Kravet gælder en særlig gruppe af banker.",
+        "Kapital skal kunne absorbere tab.",
+        "Det ekstra krav er en del af reglerne for bankernes robusthed."
+      ],
+      "consequences": [
+        {
+          "k": "Banker",
+          "t": "Bankerne kender kravet for det kommende år."
+        },
+        {
+          "k": "Kunder",
+          "t": "Meddelelsen fastsætter ingen kunderenter."
+        },
+        {
+          "k": "Samfund",
+          "t": "Hvem bærer tabene i en bankkrise?"
+        }
+      ],
+      "islam": {
+        "problem": "Ansvar for tab og ret til gevinst bør drøftes sammen.",
+        "solution": "Undersøg, hvem der har accepteret risikoen, og om vilkårene er tydelige for begge parter.",
+        "ref": "Til refleksion · Koranen 4:29"
+      },
+      "debate": "Hvem bør bære risikoen, når en stor bank tjener på at tage chancer?",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm"
+    },
+    {
+      "id": "kina-chip",
+      "cat": "kina",
+      "main": true,
+      "actors": [
+        "156",
+        "840"
+      ],
+      "img": "eksport.jpg",
+      "title": "USA’s chipforslag kan ramme Kinas AI-industri",
+      "hook": "Hvem mærker det i hverdagen, når stormagter begrænser adgangen til teknologi?",
+      "date": "23. december",
+      "stat": {
+        "v": "2",
+        "l": "stormagter strides om adgangen til teknologi"
+      },
+      "what": "USA’s Kongres har vedtaget et forslag om skærpet eksportkontrol. Analytikere vurderer, at det på kort sigt kan ramme kinesisk udvikling af kunstig intelligens.",
+      "background": [
+        "Forslaget hedder Export Controls Modernisation Act.",
+        "Det kommer under en skrøbelig handelsvåbenhvile.",
+        "Analytikere peger på mulige kinesiske modsvar."
+      ],
+      "consequences": [
+        {
+          "k": "Teknologi",
+          "t": "Adgangen til chips kan blive begrænset."
+        },
+        {
+          "k": "Handel",
+          "t": "Leverandører kan møde nye krav."
+        },
+        {
+          "k": "Usikkerhed",
+          "t": "Kinas mulige modsvar er en prognose."
+        }
+      ],
+      "islam": {
+        "problem": "En handelskonflikt mellem regeringer kan også ramme mennesker uden indflydelse på den.",
+        "solution": "Undersøg følgerne for patienter, studerende og små virksomheder på begge sider.",
+        "ref": "Til refleksion · Koranen 5:8"
+      },
+      "debate": "Hvem mærker det i hverdagen, når stormagter begrænser adgangen til teknologi?",
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/economy/china-economy/article/3379143/new-cold-war-ai-how-us-chip-bill-could-threaten-trade-truce-prompt-chinese-response"
+    },
+    {
+      "id": "kina-mineraler",
+      "cat": "kina",
+      "main": false,
+      "actors": [
+        "156",
+        "392"
+      ],
+      "img": "handel.jpg",
+      "title": "Kina giver bøder for eksport af gallium",
+      "hook": "Hvilket ansvar har en virksomhed, når det er dyrt at overholde reglerne?",
+      "date": "23. december",
+      "stat": {
+        "v": "518 mio.+",
+        "l": "yuan i samlede bøder"
+      },
+      "what": "To japanske datterselskaber i Kina har fået bøder på samlet over 518 millioner yuan for at eksportere kontrollerede mineraler uden tilladelse.",
+      "background": [
+        "Sagen handler blandt andet om metallet gallium.",
+        "Kina kontrollerer eksporten af udvalgte råstoffer.",
+        "Virksomhederne blev straffet for at omgå kontrollen."
+      ],
+      "consequences": [
+        {
+          "k": "Virksomheder",
+          "t": "Tilladelser får stor økonomisk betydning."
+        },
+        {
+          "k": "Industri",
+          "t": "Købere kan søge alternative leverandører."
+        },
+        {
+          "k": "Politik",
+          "t": "Råstoffer spiller en rolle i handelsstriden."
+        }
+      ],
+      "islam": {
+        "problem": "Presset for at levere kan friste en virksomhed til at skjule oplysninger.",
+        "solution": "Spørg, hvordan en aftale kan være gennemsigtig for både køber og sælger.",
+        "ref": "Til refleksion · Koranen 83:1–3"
+      },
+      "debate": "Hvilket ansvar har en virksomhed, når det er dyrt at overholde reglerne?",
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/economy/global-economy/article/3379150/china-imposes-hefty-fines-japanese-firms-illegal-critical-mineral-exports"
+    },
+    {
+      "id": "kina-parkinson",
+      "cat": "kina",
+      "main": false,
+      "actors": [
+        "156",
+        "840"
+      ],
+      "img": "eksport.jpg",
+      "title": "Kinesisk Parkinson-behandling må testes i USA",
+      "hook": "Hvad bør vi tjekke, før vi deler en lovende nyhed med en syg slægtning?",
+      "date": "23. december",
+      "stat": {
+        "v": "ALC01",
+        "l": "er navnet på den eksperimentelle behandling"
+      },
+      "what": "Amerikanske myndigheder har givet grønt lys til de første forsøg på mennesker med en eksperimentel Parkinson-behandling udviklet i Kina ved hjælp af AI.",
+      "background": [
+        "Westlake University og Alibabas forskere står bag.",
+        "Forskerne brugte en digital model af stamceller.",
+        "Tilladelsen gælder forsøg. Effekten hos patienter er endnu ukendt."
+      ],
+      "consequences": [
+        {
+          "k": "Patienter",
+          "t": "Der er endnu ingen dokumenteret gevinst."
+        },
+        {
+          "k": "Forskning",
+          "t": "Forsøgene skal undersøge behandlingen."
+        },
+        {
+          "k": "Formidling",
+          "t": "Overskrifter kan skabe store forventninger."
+        }
+      ],
+      "islam": {
+        "problem": "Håb kan gøre det svært at skelne et tidligt forsøg fra en godkendt behandling.",
+        "solution": "Læs, hvad myndighederne faktisk har givet tilladelse til, før du deler nyheden.",
+        "ref": "Til refleksion · Koranen 49:6"
+      },
+      "debate": "Hvad bør vi tjekke, før vi deler en lovende nyhed med en syg slægtning?",
+      "source": "South China Morning Post",
+      "url": "https://www.scmp.com/tech/tech-trends/article/3379154/experimental-parkinsons-therapy-built-alibaba-ai-model-cleared-us-clinical-trials"
+    }
   ]
 };

@@ -8,3 +8,14 @@ Månedlig storskærms-præsentation (6 områder: Lokalt, Danmark, Globalt, Melle
 - `src/` – skabelon, kort og byggenoter (se `src/LAESMIG.md`)
 
 Opdateres én gang om måneden.
+
+## Mødeleder
+
+Se [startvejledningen](START-HER.md) for privat parring, telefonstyring og spørgsmål fra salen. Kør den lokale udgave med Node.js 20+ og åbn `http://localhost:8787/?lokal`.
+
+## Vedligeholdelse
+
+- Redigér `src/index.template.html` og kør `node src/render.mjs` for at opdatere index.html. Kortet, markørerne og QR-koderne læses fra filerne i src. Bevar også assets, de nye CSS- og JS-filer ved udgivelse. Ved ny arkivering skal deres relative stier opdateres i arkivkopien.
+- `places.js` bruger Natural Earth 110m med samme projektion som kortet. Placeringer er omtrentlige. Enkelte byer er tilføjet manuelt. Se også `src/pins.mjs`.
+- `assets/` indeholder lokale skrifttyper, supabase-js 2.121.0 og qrcode-generator 2.0.4. Licenser følger med.
+- Test med en kørende lokal server og Python med playwright, Pillow, zxing-cpp og Playwright Chromium. Kør `python tests/meeting.py`. Miljøvariablerne CHROMIUM og SHOTS kan angive browsersti og en eksisterende billedmappe. Testen bruger loopback og simulerede spørgsmål uden adgang til den rigtige database.

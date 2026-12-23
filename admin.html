@@ -6,8 +6,7 @@
 <meta name="theme-color" content="#0E1117">
 <meta name="robots" content="noindex">
 <title>Styring – Månedens Verdensoverblik</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/type.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0E1117;color:#fff;font-family:Inter,system-ui,sans-serif;min-height:100vh;padding:max(1.2rem,env(safe-area-inset-top)) 1rem 3rem}
@@ -38,11 +37,45 @@ details summary{cursor:pointer;color:#A9B1BE;font-size:.9rem;padding:.3rem 0}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
 a{color:#7FF0BE}
 </style>
+<link rel="stylesheet" href="remote.css">
 </head>
 <body>
 <main class="wrap">
   <div class="top"><div><div class="kick" id="month">Styring</div><h1>Styring</h1></div><a href="./#afstemning" target="_blank" rel="noopener">Åbn storskærm ↗</a></div>
 
+  <section id="desk" hidden>
+    <div id="connection" role="status"></div>
+    <fieldset id="controls" disabled>
+      <div class="pad">
+        <button data-command="overblik" class="mapBtn">Verdenskort</button>
+        <button data-command="qr">Spørge-QR</button>
+        <button data-command="prev">← Forrige</button>
+        <button data-command="next">Næste →</button>
+      </div>
+      <details class="extra"><summary>Flere skærmvalg</summary>
+        <div class="pad"><button data-command="start">Åbning</button><button data-command="afstemning">Afstemning</button>
+        <button data-command="afslutning">Hovedpointer</button><button data-command="blank">Sort skærm</button>
+        <button data-command="pause">Pause</button><button data-command="return">Fortsæt</button></div>
+        <div class="pad" id="regions"></div>
+      </details>
+      <details class="card" id="editor" open><summary>Spørgsmål til salen</summary>
+        <label>Hent indhold fra en sag<select id="storyChoice"><option value="">Vælg en af månedens sager</option></select></label>
+        <button id="showStory" disabled>Vis hele sagen</button>
+        <div class="pad">
+          <label>Emne<select id="topic"><option>Åbent spørgsmål</option><option>Islam</option><option>Politik</option><option>Samfund</option><option>Andet</option></select></label>
+          <label>Kort<select id="place"><option value="">Uden sted</option></select></label>
+        </div>
+        <label>Spørgsmål<textarea id="question" maxlength="300" rows="3" placeholder="Hvad vil vi drøfte?" dir="auto"></textarea></label>
+        <label>Situationen<textarea id="situation" maxlength="250" rows="2" placeholder="Hvad sker der lige nu?" dir="auto"></textarea></label>
+        <label>Baggrund<textarea id="background" maxlength="400" rows="3" placeholder="Hvad skal salen vide?" dir="auto"></textarea></label>
+        <label>Kilde eller henvisning<input id="source" maxlength="160" placeholder="Fx bog og sidetal eller sura og vers"></label>
+        <div class="proof"><small>Privat forhåndsvisning</small><span id="draft"></span><strong id="draftQ" dir="auto"></strong><p id="draftText" dir="auto"></p></div>
+        <div class="pad"><button id="only">Vis spørgsmål</button><button class="pri" id="full">Vis med baggrund</button></div>
+        <button id="clear">Ryd kladde</button>
+      </details>
+    </fieldset>
+    <div role="status" id="receipt"></div>
+  </section>
   <section class="card" id="login">
     <h2>Log ind</h2>
     <input id="code" type="password" inputmode="numeric" autocomplete="off" placeholder="Kode">
@@ -52,11 +85,12 @@ a{color:#7FF0BE}
 
   <div id="app" class="hide" style="display:flex;flex-direction:column;gap:1.2rem">
     <section class="card">
+      <a href="#desk" id="backDesk" hidden>↑ Til styring</a>
       <h2>Nye spørgsmål <span class="n zero" id="nNew">0</span></h2>
       <div id="new"></div>
     </section>
     <section class="card">
-      <h2>På skærmen nu</h2>
+      <h2>Godkendt spørgsmål i banneret</h2>
       <div id="live"></div>
     </section>
     <section class="card">
@@ -77,9 +111,10 @@ a{color:#7FF0BE}
     <div class="err" id="err"></div>
   </div>
 </main>
-<script src="config.js?v=20261115f"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="data.js?v=20261115f"></script>
+<script src="config.js?v=20261223a"></script>
+<script src="assets/supabase.js"></script>
+<script src="data.js?v=20261223a"></script>
+<script src="link.js"></script><script src="places.js"></script><script src="remote.js"></script>
 <script>
 (function(){
 const D=window.VO, CFG=window.VO_CONFIG||{}, POLL=D.pollId||D.month;
@@ -88,6 +123,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 $("#month").textContent=D.month+" · Admin";
 if(!CFG.supabaseUrl||!window.supabase){ $("#loginErr").textContent="Supabase er ikke sat op."; return; }
 const sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);
+for(const [name] of Object.values(voPlaces).sort(([a],[b])=>a.localeCompare(b,'da'))) $('#place').add(new Option(name,name));
+for(const [key,name] of Object.entries({lokalt:'Lokalt',danmark:'Danmark',globalt:'Globalt',mellemosten:'Mellemøsten',usa:'USA',kina:'Kina'})){
+  const b=document.createElement('button'); b.dataset.command=key;b.textContent=name;$('#regions').append(b);
+}
+setupRemote(sb);
+$('#backDesk').hidden=$('#desk').hidden;
 let code=null, list=[], st={open:false,round:1,shown_q:null}, seen=new Set(), first=true, ac=null;
 try{ code=sessionStorage.getItem("vo-admin"); }catch(e){}
 const tm=d=>new Date(d).toLocaleTimeString("da-DK",{hour:"2-digit",minute:"2-digit"});
@@ -132,6 +173,7 @@ function qCard(q,kind){
   if(kind==="new") b=`<button class="pri" data-a="ok" data-id="${q.id}">Godkend og vis</button><button class="dng" data-a="no" data-id="${q.id}">Afvis</button>`;
   if(kind==="ok") b= live ? `<button data-a="hide">Skjul fra skærm</button>` : `<button class="gold" data-a="show" data-id="${q.id}">Vis på skærm</button><button class="dng" data-a="no" data-id="${q.id}">Afvis</button>`;
   if(kind==="no") b=`<button data-a="back" data-id="${q.id}">Fortryd</button>`;
+  if(kind!=="no" && !$("#desk").hidden) b='<button data-prepare>Forbered privat</button>'+b;
   return `<div class="q ${kind==="new"?"new":""} ${live?"live":""}"><p>${esc(q.text)}</p><small>${tm(q.created_at)}${live?" · vises på skærmen":""}</small><div class="btns">${b}</div></div>`;
 }
 function render(){
