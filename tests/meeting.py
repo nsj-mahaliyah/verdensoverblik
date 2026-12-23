@@ -123,10 +123,41 @@ with sync_playwright() as pw:
     tab('stage')
     phone.click('[data-command=qr]')
     assert decode('.ab-qr').endswith('/spoerg.html')
-    phone.click('.extra summary')
+    voter=page(390,844)
+    state=dict(open=False,round=1)
+    votes=[]
+    def change(route):
+        state['open']=route.request.url.endswith('vo_start')
+        if not state['open']:
+            assert route.request.post_data_json['p_code']=='test'
+        route.fulfill(json=state)
+    def vote(route):
+        assert state['open']
+        votes[:]=[dict(story=route.request.post_data_json['p_story'])]
+        route.fulfill(json=True)
+    for client in (phone,screen,voter):
+        client.route('**/rest/v1/vo_state*',lambda route:route.fulfill(json=[state]))
+        client.route('**/rest/v1/votes*',lambda route:route.fulfill(json=votes))
+    phone.route('**/rest/v1/rpc/vo_start',change)
+    phone.route('**/rest/v1/rpc/vo_stop',change)
+    voter.route('**/rest/v1/rpc/vo_vote',vote)
+    voter.goto('http://localhost:8787/stem.html')
+    expect(voter.locator('.opt').first).to_be_disabled()
     phone.click('[data-command=afstemning]')
     assert decode('.vt-qr .qr').endswith('/stem.html')
     expect(mirror.locator('#top5')).to_be_visible()
+    expect(phone.locator('#pollToggle')).to_have_text('Start afstemning')
+    phone.click('#pollToggle')
+    expect(phone.locator('#pollToggle')).to_have_text('Afslut afstemning')
+    expect(screen.locator('#vtLive')).to_contain_text('Åben')
+    voter.locator('.opt').first.click()
+    expect(screen.locator('#vtTotal')).to_have_text('1')
+    snap(phone,'afstemning-telefon')
+    phone.click('#pollToggle')
+    expect(voter.locator('.opt').first).to_be_disabled()
+    expect(screen.locator('#vtLive')).to_have_text('Lukket')
+    expect(screen.locator('#vtTotal')).to_have_text('1')
+    snap(screen,'afstemning-slut')
     phone.click('#notes summary')
     expect(phone.locator('#points button')).to_have_count(5)
     phone.click('#notes summary')

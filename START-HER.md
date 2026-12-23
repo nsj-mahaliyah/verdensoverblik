@@ -8,6 +8,12 @@
 4. Afprøv **Verdenskort** og **Spørge-QR** på mobilen. Tjek den grønne statuslinje. Brug F på computeren til fuld skærm. En telefon kan ikke aktivere browserens fuldskærm på computeren.
 5. Kontrollér måned, kilder, datoer og religiøse henvisninger i `data.js` inden offentlig visning. Den medfølgende udgave bruger nyheder frem til 23. december 2026. Der hentes ingen nye nyheder eller automatiske svar.
 
+## Afstemning om første emne
+
+Vælg **Styring → Vis afstemning på storskærmen**. Indtast adminkoden på telefonen ved første brug, og tryk **Start afstemning**. Publikum scanner QR-koden og kan ændre deres stemme, indtil du trykker **Afslut afstemning**. Resultatet bliver stående. Åbn **Stemmer · vælg en sag** for at gå direkte til et emne.
+
+En genåbning bevarer stemmerne. Brug kun **Fra salen → Nulstil alle svar**, hvis du vil begynde en helt ny runde.
+
 ## Under mødet
 
 - **Styring** viser en miniature af storskærmen. Brug pilene til at skifte sag. Åbn **Talepunkter** for at læse baggrund og debatspørgsmål privat på telefonen.

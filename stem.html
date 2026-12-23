@@ -40,8 +40,8 @@ h1{font:800 1.75rem/1.1 Poppins,sans-serif}
 <body>
 <main class="wrap" id="app">
   <div class="kick" id="month"></div>
-  <h1>Hvad skal vi tale om først?</h1>
-  <p class="sub">Tryk på den sag, du helst vil drøfte. Du kan skifte stemme, så længe afstemningen er åben – det er anonymt.</p>
+  <h1>Stem på det emne, du helst vil starte med</h1>
+  <p class="sub">Din stemme er anonym. Du kan ændre den, så længe afstemningen er åben.</p>
   <div class="msg" id="msg" role="status" aria-live="polite"></div>
   <div id="list" style="display:flex;flex-direction:column;gap:.7rem"></div>
   <p class="foot">Månedens Verdensoverblik</p>
@@ -63,7 +63,7 @@ const vkey=()=>"vo-voted-"+POLL+"-r"+st.round;
 function loadMine(){ try{ mine=localStorage.getItem(vkey()); }catch(e){ mine=null; } }
 $("#month").textContent=D.month+" · Afstemning";
 const L=D.top5.map((t,i)=>({...t,s:byId[t.id],n:i+1}));
-$("#list").innerHTML=L.map(r=>`<button class="opt" style="--c:${COL[r.s.cat]}" data-id="${r.s.id}">
+$("#list").innerHTML=L.map(r=>`<button disabled class="opt" style="--c:${COL[r.s.cat]}" data-id="${r.s.id}">
   <span class="im" style="background-image:url('img/sm/${r.s.img}')"><i>${r.n}</i></span>
   <span class="tx"><span class="ct">${NAME[r.s.cat]}</span><b>${esc(r.s.title)}</b>
   <span class="bar"><span style="width:0%"></span></span><span class="pct">0 %</span></span></button>`).join("");
@@ -72,13 +72,13 @@ function paint(){
   const ids=L.map(r=>r.s.id), tot=ids.reduce((a,i)=>a+(votes[i]||0),0), max=Math.max(1,...ids.map(i=>votes[i]||0));
   document.querySelectorAll(".opt").forEach(b=>{ const id=b.dataset.id, v=votes[id]||0;
     b.querySelector(".bar span").style.width=(tot?v/max*100:0)+"%";
-    b.querySelector(".pct").textContent=(tot?Math.round(v/tot*100):0)+" % · "+v+" stemmer";
+    b.querySelector(".pct").textContent=(tot?Math.round(v/tot*100):0)+" % · "+v+(v===1?" stemme":" stemmer");
     b.classList.toggle("mine",id===mine); b.disabled = !st.open; });
   $("#app").classList.toggle("voted",!!mine);
   $("#app").classList.toggle("closed",!st.open && !mine);
   if(mine && st.open) msg("Tak – din stemme er talt. Tryk på en anden sag, hvis du vil skifte.","ok");
   else if(mine) msg("Tak – din stemme er talt. Afstemningen er lukket.","ok");
-  else if(!st.open) msg("Afstemningen er ikke startet endnu – vent på taleren. Siden opdaterer af sig selv.","wait");
+  else if(!st.open) msg("Afstemningen er lukket. Siden opdateres automatisk, hvis den åbner.","wait");
   else msg("Afstemningen er åben – tryk på en sag.","open");
 }
 async function syncState(){
@@ -104,8 +104,9 @@ sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);
 })();
 document.addEventListener("click",async e=>{
   const b=e.target.closest(".opt"); if(!b||busy||!st.open) return;
-  busy=true; const id=b.dataset.id;
+  const id=b.dataset.id;
   if(id===mine) return;
+  busy=true;
   const {error}=await sb.rpc("vo_vote",{p_poll:POLL,p_round:st.round,p_story:id,p_device:dev});
   busy=false;
   if(error){

@@ -64,10 +64,16 @@ a{color:#7FF0BE}
           <button data-command="pause"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>Pause</button>
           <button data-command="blank"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 2 18 20"/></svg>Sort skærm</button>
         </div>
+        <button data-command="afstemning" id="showPoll">Vis afstemning på storskærmen</button>
+        <div id="pollTools" hidden>
+          <label id="pollAuth">Adminkode<input type="password" id="pollCode" inputmode="numeric" autocomplete="off"></label>
+          <button id="pollToggle" class="pri" disabled>Henter status …</button>
+          <div id="pollFeedback" role="status"></div>
+        </div>
         <details id="notes" hidden><summary>Talepunkter</summary><div id="points"></div></details>
         <button id="discuss" hidden>Forbered sagens debatspørgsmål</button>
         <details class="extra"><summary>Flere skærmvalg</summary>
-          <div class="pad"><button data-command="start">Åbning</button><button data-command="afstemning">Afstemning</button>
+          <div class="pad"><button data-command="start">Åbning</button>
           <button data-command="afslutning">Hovedpointer</button></div>
           <div class="pad" id="regions"></div>
         </details>
@@ -154,6 +160,7 @@ for(const [key,name] of Object.entries({lokalt:'Lokalt',danmark:'Danmark',global
 }
 setupRemote(sb);
 $('#backDesk').hidden=true;
+let polling=false, pollKnown=false, readId=0;
 let code=null, list=[], st={open:false,round:1,shown_q:null}, seen=new Set(), first=true, ac=null;
 try{ code=sessionStorage.getItem("vo-admin"); }catch(e){}
 const tm=d=>new Date(d).toLocaleTimeString("da-DK",{hour:"2-digit",minute:"2-digit"});
@@ -168,6 +175,7 @@ async function login(c){
   const {data,error}=await sb.rpc("vo_q_list",{p_poll:POLL,p_code:c});
   if(error){ $("#loginErr").textContent = error.code==="28000" ? "Forkert kode" : "Kunne ikke logge ind"; return false; }
   code=c; try{ sessionStorage.setItem("vo-admin",c); }catch(e){}
+  $("#pollAuth").hidden=true; $("#pollCode").value="";
   $("#login").classList.add("hide"); $("#app").classList.remove("hide");
   list=data||[]; list.forEach(q=>seen.add(q.id)); first=false; await loadState(); render();
   return true;
@@ -180,8 +188,13 @@ $("#loginBtn").onclick=async()=>{
 $("#code").addEventListener("keydown",e=>{ if(e.key==="Enter") $("#loginBtn").click(); });
 
 async function loadState(){
-  const {data}=await sb.from("vo_state").select("open,round,shown_q").eq("poll",POLL).maybeSingle();
+  const id=++readId;
+  const {data,error}=await sb.from("vo_state").select("open,round,shown_q").eq("poll",POLL).maybeSingle();
+  if(id!==readId)return;
+  pollKnown=!error;
+  if(error){paintPoll();return;}
   st=data||{open:false,round:1,shown_q:null};
+  paintPoll();
 }
 async function refresh(){
   if(!code) return;
@@ -229,8 +242,48 @@ document.addEventListener("click",e=>{
   if(b.dataset.a==="hide") act("vo_q_show",{p_poll:POLL,p_id:null});
 });
 $("#qReset").onclick=()=>{ if(confirm("Slet ALLE spørgsmål for denne måned? Det kan ikke fortrydes.")) act("vo_q_reset",{p_poll:POLL}); };
-$("#vStart").onclick=async()=>{ await sb.rpc("vo_start",{p_poll:POLL}); await loadState(); render(); };
-$("#vStop").onclick=()=>act("vo_stop",{p_poll:POLL});
+function paintPoll(){
+  const toggle=$("#pollToggle");
+  $("#pollTools").dataset.open=String(st.open);
+  $("#pollTools").hidden=!$("#showPoll").hidden && !st.open;
+  toggle.disabled=polling||!pollKnown;
+  toggle.className=st.open?"dng":"pri";
+  toggle.textContent=polling?"Vent …":!pollKnown?"Afventer forbindelse …":st.open?"Afslut afstemning":"Start afstemning";
+  $("#vStart").disabled=polling||!pollKnown||st.open;
+  $("#vStop").disabled=polling||!pollKnown||!st.open;
+}
+async function setPoll(open){
+  if(polling||!pollKnown||open===st.open)return;
+  const msg=$("#pollFeedback");
+  msg.textContent=$("#err").textContent="";
+  polling=true;paintPoll();
+  try{
+    if(!$("#login").classList.contains("hide")){
+      const pin=$("#pollCode").value.trim();
+      if(!pin){$("#pollCode").focus();msg.textContent="Indtast adminkoden først.";return;}
+      if(!await login(pin)){msg.textContent=$("#loginErr").textContent;return;}
+      if(!pollKnown||st.open===open)return;
+    }
+    const {error}=await sb.rpc(open?"vo_start":"vo_stop",open?{p_poll:POLL}:{p_poll:POLL,p_code:code});
+    if(error){
+      if(error.code==="28000"){
+        $("#login").classList.remove("hide");$("#app").classList.add("hide");
+        $("#pollAuth").hidden=false;code=null;sessionStorage.removeItem("vo-admin");
+        throw Error("Tjek adminkoden.");
+      }
+      throw Error("Kunne ikke ændre afstemningen. Prøv igen.");
+    }
+    ++readId;st.open=open;render();
+  }catch(e){msg.textContent=$("#err").textContent=e.message;}
+  finally{polling=false;paintPoll();}
+}
+$("#pollToggle").onclick=()=>setPoll(!st.open);
+$("#vStart").onclick=()=>setPoll(true);
+$("#vStop").onclick=()=>setPoll(false);
+if(!$("#desk").hidden){
+  loadState();
+  setInterval(()=>{if(!document.hidden&&!code&&!polling)loadState();},3000);
+}
 $("#vReset").onclick=()=>{ if(confirm("Nulstil alle svar? Alle kan derefter stemme igen.")) act("vo_reset",{p_poll:POLL}); };
 
 sb.channel("adm-"+POLL)

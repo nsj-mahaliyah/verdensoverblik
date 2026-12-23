@@ -144,7 +144,12 @@ window.setupRemote = function(sb){
       (m.banner?'Spørgsmål i banner':story?areas[story.cat]+'  ·  Sag '+(m.position+1)+' af '+m.count:window.VO.month);
     $('#context').textContent=label;
     if(changed)$('#nowTitle').textContent=$('#currentTitle').textContent=m.title;
-    if(m.poll && !overlay)$('#context').textContent=m.poll.status+' · '+Object.values(m.poll.votes).reduce((a,b)=>a+b,0)+' stemmer';
+    if(m.poll && !overlay){
+      const count=Object.values(m.poll.votes).reduce((a,b)=>a+b,0);
+      $('#context').textContent=m.poll.status+' · '+count+(count===1?' stemme':' stemmer');
+    }
+    $('#showPoll').hidden=!!m.poll&&!overlay;
+    $('#pollTools').hidden=!$('#showPoll').hidden && $('#pollTools').dataset.open!=='true';
     $('#resume').hidden=!overlay;
     $('#resume').textContent=m.overlay==='blank'?'Tænd skærmen':m.overlay==='qr'||m.overlay==='pause'?'Fortsæt præsentationen':'Tilbage til '+m.base;
     $('#transport').hidden=!!overlay;

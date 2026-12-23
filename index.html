@@ -227,7 +227,7 @@ body:hover .nav-arrow.show{opacity:.85}
 #top5{padding:5.6rem 3rem 2.4rem}
 .vt{height:100%;display:grid;grid-template-columns:30rem 1fr;gap:3rem}
 .vt-side{display:flex;flex-direction:column;justify-content:center;gap:1.3rem}
-.vt-side h1{font-size:3.3rem;font-weight:800;line-height:1.02}
+.vt-side h1{text-wrap:balance;font-size:2.85rem;font-weight:800;line-height:1.02}
 .vt-side p{font-size:1.25rem;line-height:1.45;color:#C9CED8}
 .vt-qr{display:flex;align-items:center;gap:1.1rem;margin-top:.6rem}
 .vt-qr .qr{width:13rem;height:13rem;flex:none;background:#fff;border-radius:.9rem;padding:.55rem}
@@ -372,7 +372,7 @@ body:hover .nav-arrow.show{opacity:.85}
 .vt-adm-b button{flex:1;padding:.65rem .5rem;border-radius:.7rem;border:1px solid rgba(255,255,255,.16);background:transparent;color:#fff;font:600 .9rem Inter;cursor:pointer}
 .vt-adm-b button.danger{border-color:rgba(229,72,77,.5);color:#FF9A9E}
 .vt-adm-msg{font-size:.85rem;color:#FF9A9E;min-height:1.1em}.vt-adm-msg.ok{color:#7FF0BE}
-.vt.closed .vt-list{opacity:.55}
+.vt.closed .vt-qr{opacity:.65}
 
 /* ── mobil bundmenu ── */
 .mnav{display:none}
@@ -633,11 +633,11 @@ function renderTop5(){
   $("#top5").innerHTML = `<div class="vt">
     <div class="vt-side">
       <div class="kick">${esc(D.month)} · Afstemning</div>
-      <h1>Hvad skal vi tale om først?</h1>
-      <p>Scan koden med telefonens kamera og stem på den sag, du helst vil drøfte. Det er anonymt.</p>
+      <h1>Stem på det emne, du helst vil starte med</h1>
+      <p>Scan QR-koden og stem anonymt.</p>
       <div class="vt-qr"><span class="qr">${QR}</span>
-        <span><b>Scan og stem</b>Svarene kommer live her på skærmen</span></div>
-      <div class="vt-total"><b id="vtTotal">0</b> stemmer <span class="vt-live" id="vtLive">Forbinder …</span></div>
+        <span><b id="qrAction">Afstemning</b><span id="qrInfo"></span></span></div>
+      <div class="vt-total"><b id="vtTotal">0</b> <span id="vtUnit">stemmer</span> <span class="vt-live" id="vtLive">Forbinder …</span></div>
       <div class="vt-ctrl">
         <button class="vt-start" id="vtStart" data-vstart>Start afstemning</button>
         <details class="vt-adm" id="vtAdm"><summary aria-label="Styring">Styring ▾</summary>
@@ -670,7 +670,7 @@ const POLL = D.pollId || D.month;
 let votes = {}, voteSub = null, sb = null, vstate = {open:false, round:1}, tick = null;
 function paintVotes(){
   const ids = D.top5.map(t=>t.id), total = ids.reduce((a,id)=>a+(votes[id]||0),0), max = Math.max(1,...ids.map(id=>votes[id]||0));
-  const tEl = $("#vtTotal"); if(tEl) tEl.textContent = total;
+  const tEl = $("#vtTotal"); if(tEl){tEl.textContent=total; $("#vtUnit").textContent=total===1?"stemme":"stemmer";}
   ids.forEach(id=>{ const row=document.querySelector(`[data-vrow="${id}"]`); if(!row) return; const v=votes[id]||0;
     row.querySelector(".bar span").style.width = (total? v/max*100 : 0)+"%";
     row.querySelector(".vt-num b").textContent = v;
@@ -680,15 +680,20 @@ function paintVotes(){
 }
 function liveState(txt, ok){ const el=$("#vtLive"); if(el){ el.textContent=txt; el.classList.toggle("on",!!ok); } }
 function paintState(){
+  if($("#qrAction")){
+    $("#qrAction").textContent=vstate.open?"Scan og stem":"Lukket for stemmer";
+    $("#qrInfo").textContent=vstate.open?"Se resultatet her på skærmen":"Se stemmefordelingen på listen";
+  }
   const st=$("#vtStart"); if(st){ st.style.display = vstate.open ? "none" : ""; }
   const vt=$("#top5 .vt"); if(vt) vt.classList.toggle("closed", !vstate.open);
   if(sb) liveState(vstate.open ? "● Åben · live" : "Lukket", vstate.open);
   clearInterval(tick); tick=null;
-  if(vstate.open && cur && cur.view==="top5") tick = setInterval(syncVotes, 1000);   // opdater hvert sekund når åben
+  if(!monitor && vstate.open && cur && cur.view==="top5") tick = setInterval(syncVotes, 1000);   // opdater hvert sekund når åben
 }
 async function syncState(){
   if(!sb) return;
-  const { data } = await sb.from("vo_state").select("open,round").eq("poll", POLL).maybeSingle();
+  const { data,error } = await sb.from("vo_state").select("open,round").eq("poll", POLL).maybeSingle();
+  if(error){ liveState("Tjek forbindelsen"); return; }
   const ns = data || {open:false, round:1};
   const changed = ns.open!==vstate.open || ns.round!==vstate.round;
   vstate = ns; if(changed){ paintState(); syncVotes(); }
@@ -699,17 +704,17 @@ async function syncVotes(){
   if(error) return;
   votes = {}; (data||[]).forEach(r=>{ votes[r.story]=(votes[r.story]||0)+1; }); paintVotes();
 }
-setInterval(()=>{ if(cur && cur.view==="top5") syncState(); }, 5000);
+setInterval(()=>{ if(!monitor && cur && cur.view==="top5") syncState(); }, 2000);
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && cur && cur.view==="top5"){ syncState(); syncVotes(); } });
 async function startVotes(){
-  if(voteSub){ syncState(); return; }
+  if(voteSub){ await syncState(); await syncVotes(); return; }
   if(!CFG.supabaseUrl || !CFG.supabaseAnonKey || !window.supabase){ liveState("Afstemningen er ikke sat op endnu"); return; }
   try{
     sb = sb || window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
     await syncState(); await syncVotes(); paintState();
     voteSub = sb.channel("votes-"+POLL)
       .on("postgres_changes",{event:"*",schema:"public",table:"votes",filter:"poll=eq."+POLL}, ()=>syncVotes())
-      .on("postgres_changes",{event:"*",schema:"public",table:"vo_state",filter:"poll=eq."+POLL}, p=>{ if(p.new&&p.new.poll){ const ch = p.new.round!==vstate.round; vstate={open:p.new.open,round:p.new.round}; paintState(); if(ch) syncVotes(); } })
+      .on("postgres_changes",{event:"*",schema:"public",table:"vo_state",filter:"poll=eq."+POLL}, p=>{ if(p.new&&p.new.poll){ const ch = p.new.round!==vstate.round; vstate={open:p.new.open,round:p.new.round}; paintState(); if(ch||!vstate.open) syncVotes(); } })
       .subscribe(st=>{ if(st==="SUBSCRIBED"){ paintState(); syncVotes(); } else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED") liveState("Genopretter forbindelse …"); });
   }catch(e){ liveState("Kunne ikke hente stemmer"); }
 }
