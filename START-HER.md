@@ -14,7 +14,14 @@ Vælg **Styring → Vis afstemning på storskærmen**. Indtast adminkoden på te
 
 En genåbning bevarer stemmerne. Brug kun **Fra salen → Nulstil alle svar**, hvis du vil begynde en helt ny runde.
 
+## Velkomst og visninger
+
+Åbn **Flere skærmvalg → Åbning** på telefonen. Vælg 5, 10 eller 15 minutter. Når tiden er gået, venter skærmen på **Start møde**. Den islamiske dato er beregnet og kan afvige fra lokal måneobservation.
+
 ## Under mødet
+
+- Vælg en sag, og skift mellem **Overblik**, **Foto**, **Geografi**, **Tidslinje**, **Nøgletal**, **Aktører**, **Perspektiv** og **Kilder** på telefonen. Vælg et bestemt sted under **Geografi** for at zoome ind. Linjerne forbinder lande i sagen og viser ikke rejseruter.
+- Brug **Kladde** til spontane spørgsmål. Vælg en relevant sag, kontrollér teksten, og tryk **Vis med baggrund**. Brug **Vis hele sagen** for at åbne dens billeder og kilder. Tidslinjen viser baggrund, nyhedsdato og en mulig følge.
 
 - **Styring** viser en miniature af storskærmen. Brug pilene til at skifte sag. Åbn **Talepunkter** for at læse baggrund og debatspørgsmål privat på telefonen.
 - Under **Sager** kan du søge, filtrere og se, hvilke sager der allerede har været på skærmen. Find [fotokilder og licenser](fotos.html) før mødet, hvis du vil forklare, hvornår et arkivfoto er taget.

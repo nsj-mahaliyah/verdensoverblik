@@ -54,6 +54,12 @@ a{color:#7FF0BE}
         <div id="mirror"><iframe title="Miniature af storskærm" tabindex="-1" inert></iframe></div>
         <div id="showing"><div id="context"></div><h2 id="currentTitle"></h2></div>
         <button data-command="return" id="resume" class="pri" hidden></button>
+        <div id="lobbyControls" hidden>
+          <button class="pri" id="beginMeeting">Start møde →</button>
+          <div class="pad"><button data-min="5">5 min</button><button data-min="10">10 min</button><button data-min="15">15 min</button><button data-min="0">Ryd tid</button></div>
+        </div>
+        <div id="views" hidden></div>
+        <select id="geoSpot" aria-label="Fremhæv et sted på kortet" hidden><option value="">Vis alle sagens lande</option></select>
         <div id="transport">
           <button data-command="prev" aria-label="Forrige"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Forrige</button>
           <button data-command="next" class="pri"><span><small>NÆSTE</small><span id="nextTitle"></span></span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>

@@ -105,3 +105,8 @@ button:active:not(:disabled){transform:scale(.97)}
 #pollTools label{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1rem}
 #pollToggle.dng{background:#462430;color:#ffbfc1}
 #pollFeedback:not(:empty){margin-top:.6rem;color:#ffc591}
+
+#views,#lobbyControls .pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.38rem;margin:.5rem 0}
+#views button,#lobbyControls .pad button{padding:.35rem .1rem;font-size:clamp(.65rem,3vw,.89rem);min-height:46px}
+#views button[aria-pressed=true]{color:#08171d;background:#80e7c4}
+#lobbyControls .pri{width:100%}

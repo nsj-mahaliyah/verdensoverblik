@@ -18,6 +18,17 @@ window.setupRemote = function(sb){
   const navigation={overblik:'Verdenskort',start:'Åbning',afslutning:'Hovedpointer'};
   const frame=$('#mirror iframe');
   let current=null, tab='stage', filter='', started=0, revision=0, lastFrame='';
+  ['Overblik','Foto','Geografi','Tidslinje','Nøgletal','Aktører','Perspektiv','Kilder'].forEach((label,lens)=>{
+    const b=document.createElement('button');
+    b.textContent=label;b.onclick=()=>send({type:'lens',id:current.id,lens});
+    $('#views').append(b);
+  });
+  document.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>send({type:'timer',minutes:Number(b.dataset.min)}));
+  for(const [iso,[name]] of Object.entries(voPlaces).sort((a,b)=>a[1][0].localeCompare(b[1][0],'da'))){
+    if(iso!=='world')$('#geoSpot').add(new Option(name,iso));
+  }
+  $('#geoSpot').onchange=e=>send({type:'lens',id:current.id,lens:2,spot:e.target.value});
+  $('#beginMeeting').onclick=()=>send({type:'overblik'});
   function resize(){
     const width=$('#mirror').clientWidth;
     if(width)frame.style.transform='scale('+width/1280+')';
@@ -152,7 +163,12 @@ window.setupRemote = function(sb){
     $('#pollTools').hidden=!$('#showPoll').hidden && $('#pollTools').dataset.open!=='true';
     $('#resume').hidden=!overlay;
     $('#resume').textContent=m.overlay==='blank'?'Tænd skærmen':m.overlay==='qr'||m.overlay==='pause'?'Fortsæt præsentationen':'Tilbage til '+m.base;
-    $('#transport').hidden=!!overlay;
+    $('#views').hidden=!story||!!overlay;
+    $('#geoSpot').hidden=$('#views').hidden||m.lens!==2;
+    if(document.activeElement!==$('#geoSpot'))$('#geoSpot').value=m.spot||'';
+    $('#lobbyControls').hidden=m.view!=='intro'||!!overlay;
+    $('#transport').hidden=!!overlay||m.view==='intro';
+    Array.from($('#views').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(m.lens===i)));
     $('[data-command=prev]').disabled=!m.prev;
     $('#nextTitle').textContent=byId.get(m.next)?.title||navigation[m.next]||'';
     $('#discuss').hidden=!story||!!overlay;

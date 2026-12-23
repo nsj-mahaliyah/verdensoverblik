@@ -454,7 +454,7 @@ body:hover .nav-arrow.show{opacity:.85}
 .ps-ask b{display:block;color:#fff;font-size:1.05rem;margin-bottom:.15rem}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="stage.css">
+<link rel="stylesheet" href="stage.css"><link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
 </head>
 <body>
 <button id="remote" title="Tilslut telefon" aria-label="Telefonstyring"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 18.5h4"/></svg>Telefon</button>
@@ -830,7 +830,7 @@ function show(view, id){
   if(view==="outro") renderOutro();
   if(view==="top5") renderTop5(); else { clearInterval(tick); tick=null; }
   if(view==="cat") renderCat(id);
-  if(view==="story"){ renderStory(id); requestAnimationFrame(placePins); if(id!==lastStory && cur && cur.view==="story") sceneCard(byId[id]); lastStory=id; } else { lastStory=null; }
+  if(view==="story"){ renderStory(id); viewed.add(id);studio.attach(byId[id]); requestAnimationFrame(placePins); if(id!==lastStory && cur && cur.view==="story") sceneCard(byId[id]); lastStory=id; } else { lastStory=null; }
   if(view==="home"||view==="intro"||view==="outro"||view==="top5") document.documentElement.style.setProperty("--c","#1FA971");
   $(".top").classList.toggle("hide", view==="intro");
   $("#outroBtn").style.display = view==="home"?"":"none";
@@ -841,6 +841,7 @@ function show(view, id){
   });
   $("#mapwrap").classList.remove("zoom"); $("#mapwrap svg").style.transform="";
   document.body.dataset.view=view;
+  if(view==="home")studio.mark([...viewed]);
   cur = {view,id}; crumbs(); if(view==="home") requestAnimationFrame(fitHome); document.querySelectorAll("#mnav [data-mv]").forEach(b=>b.classList.toggle("on", b.dataset.mv===(view==="cat"||view==="story"?"home":view)));
   document.querySelectorAll("#mnav [data-mstep]").forEach(b=>b.disabled = !(view==="cat"||view==="story")); $("#keys").style.opacity = view==="home"?.7:0;
 }
@@ -848,7 +849,7 @@ function route(){
   const h = decodeURIComponent((location.hash||"").slice(1));
   if(catBy[h]) show("cat",h); else if(byId[h]) show("story",h);
   else if(h==="afstemning"||h==="top5") show("top5",null);
-  else if(h==="overblik") show("home",null); else if(h==="afslutning") show("outro",null);
+  else if(h==="start") show("intro",null); else if(h==="overblik") show("home",null); else if(h==="afslutning") show("outro",null);
   else if(innerWidth<=700) show("top5",null); else show("intro",null);
 }
 function go(h){ if(location.hash==="#"+h) route(); else location.hash = h; }
@@ -1026,7 +1027,10 @@ document.addEventListener("keydown", e=>{
 }, true);
 psKick();
 
-buildHome(); route();
+buildHome();
+const studio=createStudio({D,img,esc,QRASK,monitor});
+const viewed=new Set();
+route();
 document.fonts.ready.then(()=>{fitHome();fitFocus();});
 const focusPanel=$("#focus");
 function fitFocus(){
@@ -1097,7 +1101,6 @@ window.addEventListener('keydown',e=>{
 },true);
 const order=CATS.flatMap(c=>inCat(c.id).map(s=>s.id));
 const labels={home:'Verdenskort',intro:'Åbning',outro:'Hovedpointer',top5:'Afstemning'};
-const viewed=new Set();
 let since=Date.now(), previousView='';
 function snapshot(){
   const {view,id}=cur;
@@ -1120,7 +1123,7 @@ function snapshot(){
     story:order[position+1]||'afslutning',top5:'overblik',outro:'overblik'})[view];
   const prev=({intro:null,home:'start',cat:'overblik',story:order[position-1]||'overblik',
     top5:'overblik',outro:'overblik'})[view];
-  return {view,id,title,overlay,base,question,banner,next,prev,position,count:order.length,
+  return {view,id,lens:studio.mode,spot:studio.spot,end:studio.end,title,overlay,base,question,banner,next,prev,position,count:order.length,
     viewed:[...viewed],since,elapsed:Math.floor((Date.now()-since)/1000),
     poll:view==='top5'?{votes,open:vstate.open,status:$('#vtLive')?.textContent}:null,
     slide:psOn?psIdx:null};
@@ -1136,6 +1139,9 @@ if(monitor){
       show(m.view,m.id);
       $('#scene').classList.remove('on');
     }
+    if(m.view==='story'&&(studio.mode!==m.lens||studio.spot!==m.spot))studio.select(m.lens,m.spot);
+    if(m.view==='home')studio.mark(m.viewed);
+    if(studio.end!==m.end)studio.timer(m.end);
     if(m.poll){
       votes=m.poll.votes;vstate.open=m.poll.open;
       paintVotes();paintState();liveState(m.poll.status,m.poll.open);
@@ -1157,6 +1163,11 @@ if(monitor){
 setupScreen({
   client:getSb,
   command(a){
+    if(a.type==='timer'&&cur.view==='intro'){
+      if([0,5,10,15].includes(a.minutes))studio.timer(a.minutes?Date.now()+a.minutes*60000:0);
+      return;
+    }
+    if(a.type==='lens'&&cur.view==='story'&&cur.id===a.id){studio.select(a.lens,a.spot);return;}
     if(a.type==='blank'){blank(true);return;}
     if(a.type==='return'){
       if($('#blank').classList.contains('on'))blank(false);
