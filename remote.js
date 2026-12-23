@@ -15,20 +15,60 @@ window.setupRemote = function(sb){
   const stories=window.VO.stories;
   const byId=new Map(stories.map(s=>[s.id,s]));
   const areas=Object.fromEntries(Array.from($('#regions').children,b=>[b.dataset.command,b.textContent]));
-  const navigation={overblik:'Verdenskort',start:'Åbning',afslutning:'Hovedpointer'};
+  const navigation={overblik:'Verdenskort',start:'Åbning',afslutning:'Afrunding'};
   const frame=$('#mirror iframe');
   let current=null, tab='stage', filter='', started=0, revision=0, lastFrame='';
-  ['Overblik','Foto','Geografi','Tidslinje','Nøgletal','Aktører','Perspektiv','Kilder'].forEach((label,lens)=>{
+  let staged=null;
+  const modes=['Overblik','Foto','Geografi','Tidslinje','Nøgletal','Aktører','Perspektiv','Kilder'];
+  function choose(id,lens=0,spot='',near=false){
+    if(!current||!byId.has(id))return;
+    if(!frame.contentWindow?.paintMonitor){
+      $('#receipt').textContent='Miniaturen indlæses. Prøv igen om lidt.';
+      return;
+    }
+    clearTimeout(receiptTimer);
+    $('#receipt').textContent='';
+    staged={id,lens,spot,near,from:current.since};
+    if(tab!=='stage')switchTab('stage');
+    reflect(current);
+    scrollTo(0,0);
+  }
+  function cancelPreview(){
+    staged=null;
+    if(current)reflect(current);
+  }
+  $('#discard').onclick=cancelPreview;
+  $('#present').onclick=()=>{
+    if(!staged||staged.from!==current.since)return;
+    const action={type:'present',...staged};
+    send(action);
+  };
+  modes.forEach((label,lens)=>{
     const b=document.createElement('button');
-    b.textContent=label;b.onclick=()=>send({type:'lens',id:current.id,lens});
+    b.textContent=label;b.onclick=()=>{
+      const selection=staged||current;
+      choose(selection.id,lens,lens===2?selection.spot:'',lens===2&&!!selection.near);
+    };
     $('#views').append(b);
   });
+  $('#near').onclick=()=>choose(staged.id,2,staged.spot,true);
+  $('#far').onclick=()=>choose(staged.id,2,staged.spot,false);
   document.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>send({type:'timer',minutes:Number(b.dataset.min)}));
   for(const [iso,[name]] of Object.entries(voPlaces).sort((a,b)=>a[1][0].localeCompare(b[1][0],'da'))){
     if(iso!=='world')$('#geoSpot').add(new Option(name,iso));
   }
-  $('#geoSpot').onchange=e=>send({type:'lens',id:current.id,lens:2,spot:e.target.value});
+  $('#geoSpot').onchange=e=>choose((staged||current).id,2,e.target.value,!!e.target.value);
   $('#beginMeeting').onclick=()=>send({type:'overblik'});
+  function enlarge(on){
+    document.body.classList.toggle('enlarged',on);
+    const button=$('#expandPreview');
+    button.setAttribute('aria-expanded',String(on));
+    button.setAttribute('aria-label',on?'Luk forstørrelse':'Forstør forhåndsvisning');
+    button.textContent=on?'×':'⤢';
+    resize();
+  }
+  $('#expandPreview').onclick=()=>enlarge(!document.body.classList.contains('enlarged'));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')enlarge(false);});
   function resize(){
     const width=$('#mirror').clientWidth;
     if(width)frame.style.transform='scale('+width/1280+')';
@@ -36,14 +76,17 @@ window.setupRemote = function(sb){
   new ResizeObserver(resize).observe($('#mirror'));
   function renderFrame(){
     if(!current||tab!=='stage'||!frame.contentWindow?.paintMonitor)return;
-    const key=JSON.stringify({...current,elapsed:0});
+    const model=staged?{...current,...staged,view:'story',question:null,overlay:'',banner:'',poll:null,slide:null}:current;
+    const key=JSON.stringify({...model,elapsed:0});
     if(key===lastFrame)return;
     lastFrame=key;
-    frame.contentWindow.paintMonitor(current);
+    frame.contentWindow.paintMonitor(model);
   }
   frame.onload=()=>{lastFrame='';resize();renderFrame();};
   frame.src='index.html?monitor';
   function switchTab(name){
+    if(name!=='stage'&&staged)cancelPreview();
+    if(name!=='stage')enlarge(false);
     tab=name;
     document.body.dataset.tab=name;
     for(const t of ['stage','library','editor'])$('#'+t).hidden=t!==name;
@@ -72,12 +115,12 @@ window.setupRemote = function(sb){
       if(![s.title,s.what,s.source,areas[s.cat],...s.background].join(' ').toLocaleLowerCase('da').includes(q))continue;
       const row=document.createElement('details');
       row.className='pick';row.dataset.story=s.id;
-      row.innerHTML='<summary><img alt=""><span><small></small><strong></strong></span></summary><p></p><div class="pad"><button>Til kladde</button><button class="pri">Vis på skærm</button></div>';
+      row.innerHTML='<summary><img alt=""><span><small></small><strong></strong></span></summary><p></p><div class="pad"><button>Til kladde</button><button class="pri">Se privat</button></div>';
       row.querySelector('img').src='img/sm/'+s.img;
       row.querySelector('strong').textContent=s.title;
       row.querySelector('p').textContent=s.what;
       row.querySelector('button').onclick=()=>prepare(s.id);
-      row.querySelector('.pri').onclick=()=>{send({type:'story',id:s.id});switchTab('stage');};
+      row.querySelector('.pri').onclick=()=>choose(s.id);
       list.append(row);
     }
     if(!list.children.length)list.textContent='Ingen sager fundet. Prøv et andet ord eller område.';
@@ -136,7 +179,7 @@ window.setupRemote = function(sb){
       for(const s of ranking){
         const b=document.createElement('button');
         b.textContent=(m.poll.votes[s.id]||0)+' · '+s.title;
-        b.onclick=()=>send({type:'story',id:s.id});
+        b.onclick=()=>choose(s.id);
         data.append(b);
       }
     }
@@ -145,6 +188,14 @@ window.setupRemote = function(sb){
   }
   function reflect(m){
     const changed=current?.since!==m.since;
+    if(staged&&staged.from!==m.since){
+      staged=null;
+      if(!pending){
+        $('#receipt').textContent='Storskærmen er skiftet. Forhåndsvisning lukket.';
+        clearTimeout(receiptTimer);
+        receiptTimer=setTimeout(()=>$('#receipt').textContent='',3500);
+      }
+    }
     current=m;
     if(changed)started=Date.now()-m.elapsed*1000;
     for(const key of m.viewed)seen.add(key);
@@ -163,12 +214,26 @@ window.setupRemote = function(sb){
     $('#pollTools').hidden=!$('#showPoll').hidden && $('#pollTools').dataset.open!=='true';
     $('#resume').hidden=!overlay;
     $('#resume').textContent=m.overlay==='blank'?'Tænd skærmen':m.overlay==='qr'||m.overlay==='pause'?'Fortsæt præsentationen':'Tilbage til '+m.base;
-    $('#views').hidden=!story||!!overlay;
-    $('#geoSpot').hidden=$('#views').hidden||m.lens!==2;
-    if(document.activeElement!==$('#geoSpot'))$('#geoSpot').value=m.spot||'';
+    const choice=staged||m;
+    const draft=staged&&byId.get(staged.id);
+    if(!staged&&document.body.classList.contains('enlarged'))enlarge(false);
+    document.body.classList.toggle('review',!!staged);
+    $('#monitorMode').textContent=staged?'PRIVAT FORHÅNDSVISNING':'PÅ STORSKÆRMEN';
+    $('#takeControls').hidden=$('#privateInfo').hidden=!staged;
+    $('#zoomChoice').hidden=choice.lens!==2;
+    $('#near').setAttribute('aria-pressed',String(!!choice.near));
+    $('#far').setAttribute('aria-pressed',String(!choice.near));
+    if(staged){
+      $('#takeName').textContent=modes[choice.lens]+' · '+draft.title;
+      $('#takeText').textContent=[draft.debate,draft.photo.title,choice.spot?voPlaces[choice.spot][0]:draft.actors.map(x=>voPlaces[x][0]).join(' · '),draft.what,draft.stat.v+' '+draft.stat.l,draft.follow,draft.islam.solution,draft.source][choice.lens];
+    }
+    $('#views').hidden=!staged&&(!story||!!overlay);
+    if(story&&!overlay)$('#context').textContent+=' · '+modes[m.lens];
+    $('#geoSpot').hidden=$('#views').hidden||choice.lens!==2;
+    $('#geoSpot').value=choice.spot||'';
     $('#lobbyControls').hidden=m.view!=='intro'||!!overlay;
     $('#transport').hidden=!!overlay||m.view==='intro';
-    Array.from($('#views').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(m.lens===i)));
+    Array.from($('#views').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(choice.lens===i)));
     $('[data-command=prev]').disabled=!m.prev;
     $('#nextTitle').textContent=byId.get(m.next)?.title||navigation[m.next]||'';
     $('#discuss').hidden=!story||!!overlay;
@@ -198,6 +263,7 @@ window.setupRemote = function(sb){
     status.classList.toggle('ready',connected);
     if(!connected) status.textContent=last?'Forbindelsen afbrudt · prøver igen …':'Godkend '+id.slice(0,8).toUpperCase()+' på computeren';
     if(connected)status.textContent='Forbundet';
+    if(!connected&&document.body.classList.contains('enlarged'))enlarge(false);
     deck.disabled=!connected;
     document.body.classList.toggle('lost',!connected);
     $('#nowLabel').textContent=connected?'På storskærmen':'Sidst bekræftet';
@@ -214,7 +280,10 @@ window.setupRemote = function(sb){
     last=Date.now();
     reflect(msg.state);
     seq=Math.max(seq,msg.seq||0);
-    if(pending && msg.seq===seq){pending=0;$('#receipt').textContent='Skærmen er opdateret';
+    if(pending && msg.seq===seq){
+      const same=staged&&current.view==='story'&&current.id===staged.id&&current.lens===staged.lens&&current.spot===staged.spot&&!!current.near===staged.near&&!current.overlay;
+      if(same)cancelPreview();
+      pending=0;$('#receipt').textContent=staged?'Kontrollér skærmen':'Skærmen er opdateret';
       receiptTimer=setTimeout(()=>$('#receipt').textContent='',1250);}
     paint();
   });
@@ -282,11 +351,12 @@ window.setupRemote = function(sb){
     const b=e.target.closest('[data-command]');
     if(b){
       const key=b.dataset.command;
+      if((key==='next'||key==='prev')&&byId.has(current[key])){choose(current[key]);return;}
       send({type:current?.overlay===key?'return':key});
       if(b.closest('.extra')){$('.extra').open=false;scrollTo(0,0);}
     }
   };
-  $('#showStory').onclick=()=>{send({type:'story',id:$('#storyChoice').value});switchTab('stage');};
+  $('#showStory').onclick=()=>choose($('#storyChoice').value);
   $('#full').onclick=()=>send({type:'question',...read()});
   $('#only').onclick=()=>{
     const {topic,place,question}=read();

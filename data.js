@@ -6,45 +6,45 @@ window.VO = {
   "pause": [
     {
       "id": "palaestina-2027",
-      "q": "Hvilket ansvar har vi for familierne i Gaza og på Vestbredden, når nøden varer ved?"
+      "q": "Hvem har i praksis magt til at få hjælpen frem til Gaza?"
     },
     {
       "id": "sudan-flugt",
-      "q": "Hvordan sikrer vi, at Sudan også får plads i vores indsamlinger og samtaler?"
+      "q": "Hvem har magt til at ændre vilkårene for familier på flugt i Sudan?"
     },
     {
       "id": "letland",
-      "q": "Hvilke spørgsmål bør vi som borgere stille til Danmarks militære engagement i Baltikum?"
+      "q": "Hvilke interesser ligger bag Danmarks militære tilstedeværelse i Letland?"
     },
     {
       "id": "usa-iran",
-      "q": "Hvordan kan vi vurdere et løfte om tilbageholdenhed, når civile stadig er udsatte?"
+      "q": "Hvordan kan vi skelne et politisk signal fra en ændring i amerikansk politik?"
     },
     {
       "id": "kina-chip",
-      "q": "Hvem mærker det i hverdagen, når stormagter begrænser adgangen til teknologi?"
+      "q": "Hvad forsøger USA at opnå ved at begrænse adgangen til chips?"
     }
   ],
   "top5": [
     {
       "id": "palaestina-2027",
-      "why": "Hvordan skal tre millioner mennesker nås med hjælp?"
+      "why": "Hvem har i praksis magt til at få hjælpen frem til Gaza?"
     },
     {
       "id": "sudan-flugt",
-      "why": "I Blå Nil er over 378.000 mennesker drevet på flugt i år."
+      "why": "Hvem har magt til at ændre vilkårene for familier på flugt i Sudan?"
     },
     {
       "id": "letland",
-      "why": "Hvad betyder det danske bidrag til NATO i Baltikum?"
+      "why": "Hvilke interesser ligger bag Danmarks militære tilstedeværelse i Letland?"
     },
     {
       "id": "usa-iran",
-      "why": "Hvad betyder præsidentens udmelding for regionen?"
+      "why": "Hvordan kan vi skelne et politisk signal fra en ændring i amerikansk politik?"
     },
     {
       "id": "kina-chip",
-      "why": "Hvem får adgang til de chips, som driver udviklingen af AI?"
+      "why": "Hvad forsøger USA at opnå ved at begrænse adgangen til chips?"
     }
   ],
   "intro": {
@@ -55,16 +55,16 @@ window.VO = {
   "outro": {
     "points": [
       {
-        "t": "Hvem får hjælp?",
-        "d": "FN vil nå tre millioner palæstinensere. I Sudan er hele samfund afskåret fra hjælp. Hvem kan vi støtte, og hvordan følger vi op?"
+        "t": "Hvem træffer beslutningen?",
+        "d": "Hvad lærte vi om forskellen mellem at have et formelt ansvar og at kunne handle i praksis?"
       },
       {
-        "t": "Hvad er der aftalt?",
-        "d": "En udmelding om Iran, en FN-styrkes afrejse og et amerikansk lovforslag er tre forskellige ting. Tjek, hvad der er besluttet, før vi deler nyheden."
+        "t": "Hvilke stemmer mangler?",
+        "d": "Hvad ville vi spørge familier i Sudan eller elever på skolerne i Nordsjælland om?"
       },
       {
-        "t": "Hvem kan vi hjælpe her?",
-        "d": "I Hillerød vokser antallet af job. I Rudersdal skifter akutplejen hænder. Hvem kan åbne en dør for en ung eller hjælpe en ældre nabo?"
+        "t": "Hvad vil vi følge op på?",
+        "d": "Hvilken kilde eller begivenhed kunne ændre vores vurdering inden næste møde?"
       }
     ],
     "ayah": "إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ",
@@ -81,7 +81,7 @@ window.VO = {
       ],
       "img": "dec-palaestina-2027.jpg",
       "title": "Gaza og Vestbredden: FN søger 4,6 mia. dollar",
-      "hook": "Hvilket ansvar har vi for familierne i Gaza og på Vestbredden, når nøden varer ved?",
+      "hook": "Hvem har i praksis magt til at få hjælpen frem til Gaza?",
       "date": "22. december",
       "stat": {
         "v": "3 mio.",
@@ -93,26 +93,12 @@ window.VO = {
         "I Gaza mangler mange familier privatliv og sikker bolig.",
         "På Vestbredden melder FN om flere voldelige bosætterangreb."
       ],
-      "consequences": [
-        {
-          "k": "Familier",
-          "t": "Planen når ikke alle med behov."
-        },
-        {
-          "k": "Sikkerhed",
-          "t": "Adgang til hjælp kræver beskyttelse."
-        },
-        {
-          "k": "Finansiering",
-          "t": "Beløbet er en appel. Pengene skal stadig findes."
-        }
-      ],
       "islam": {
-        "problem": "Et stort beløb kan skjule det enkelte menneskes behov for mad, tryghed og værdighed.",
-        "solution": "Undersøg, hvem der kan levere hjælpen, og følg op på, om den når frem.",
+        "problem": "Hvilken forskel er der på at love penge og at åbne en grænse?",
+        "solution": "Hvordan forstår vi ummahs ansvar, når andre kontrollerer adgangen?",
         "ref": "Til refleksion · Koranen 76:8–9"
       },
-      "debate": "Hvilket ansvar har vi for familierne i Gaza og på Vestbredden, når nøden varer ved?",
+      "debate": "Hvem har i praksis magt til at få hjælpen frem til Gaza?",
       "source": "UN News",
       "url": "https://news.un.org/en/story/2026/12/1169046",
       "photo": {
@@ -121,7 +107,8 @@ window.VO = {
         "url": "https://commons.wikimedia.org/wiki/File:Damage_in_Gaza_Strip_during_the_October_2023_-_29.jpg",
         "license": "CC BY-SA 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-      }
+      },
+      "follow": "Hvilken forskel er der på at love penge og at åbne en grænse?"
     },
     {
       "id": "libanon-unifil",
@@ -133,7 +120,7 @@ window.VO = {
       ],
       "img": "dec-libanon-unifil.jpg",
       "title": "Libanon: FN-styrkens mandat udløber",
-      "hook": "Hvem skal beskytte familier i det sydlige Libanon, når FN-styrken rejser?",
+      "hook": "Hvem får ansvaret i Sydlibanon, når FN-styrken rejser?",
       "date": "21. december",
       "stat": {
         "v": "31/12",
@@ -145,26 +132,12 @@ window.VO = {
         "Sikkerhedsrådet tillader visse opgaver under tilbagetrækningen.",
         "De omfatter minerydning og støtte til Libanons hær."
       ],
-      "consequences": [
-        {
-          "k": "Lokalt",
-          "t": "Miner kan hindre familier i at vende hjem."
-        },
-        {
-          "k": "Hæren",
-          "t": "Libanons styrker får et større ansvar."
-        },
-        {
-          "k": "Kontakt",
-          "t": "FN kan fortsat formidle kontakt mellem hærene."
-        }
-      ],
       "islam": {
-        "problem": "En aftale om sikkerhed kan kun vurderes i lyset af, hvad den betyder for dem, der bor der.",
-        "solution": "Spørg, hvordan parterne vil beskytte civile og overholde deres aftaler.",
+        "problem": "Hvad ved vi om forholdet mellem mandatet og sikkerheden i landsbyerne?",
+        "solution": "Hvordan kan befolkningen holde dem, der indgår aftaler, til ansvar?",
         "ref": "Til refleksion · Koranen 16:91"
       },
-      "debate": "Hvem skal beskytte familier i det sydlige Libanon, når FN-styrken rejser?",
+      "debate": "Hvem får ansvaret i Sydlibanon, når FN-styrken rejser?",
       "source": "UN News",
       "url": "https://news.un.org/en/story/2026/12/1169041",
       "photo": {
@@ -173,7 +146,8 @@ window.VO = {
         "url": "https://commons.wikimedia.org/wiki/File:Sisu_XA-180.jpg",
         "license": "CC BY 2.5",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.5/"
-      }
+      },
+      "follow": "Hvad ved vi om forholdet mellem mandatet og sikkerheden i landsbyerne?"
     },
     {
       "id": "iran-rettigheder",
@@ -184,7 +158,7 @@ window.VO = {
       ],
       "img": "dec-iran-rettigheder.jpg",
       "title": "FN-undersøgere advarer om øget undertrykkelse i Iran",
-      "hook": "Hvordan fastholder vi kravet om retfærdighed, også når vi føler os tæt på den ene part?",
+      "hook": "Hvordan kan vi efterprøve FN-missionens beskrivelse af protesterne?",
       "date": "23. december",
       "stat": {
         "v": "1 år",
@@ -196,26 +170,12 @@ window.VO = {
         "Missionen fremhæver nye straffebestemmelser og dødsdomme.",
         "Den kritiserer brugen af ydre konflikt til at begrænse kritik."
       ],
-      "consequences": [
-        {
-          "k": "Borgere",
-          "t": "Frygt kan få kritikere til at tie."
-        },
-        {
-          "k": "Familier",
-          "t": "Domme rammer også de pårørende."
-        },
-        {
-          "k": "Beviser",
-          "t": "Undersøgernes påstande kræver opfølgning."
-        }
-      ],
       "islam": {
-        "problem": "Politisk loyalitet kan gøre det svært at høre den, der fortæller om et overgreb.",
-        "solution": "Tag vidnesbyrd alvorligt og brug samme krav til dokumentation over for alle parter.",
+        "problem": "Hvilke stemmer fra Iran savner vi i beretningen?",
+        "solution": "Hvad kræver retfærdighed, når en anklage retter sig mod en magthaver?",
         "ref": "Til refleksion · Koranen 4:135"
       },
-      "debate": "Hvordan fastholder vi kravet om retfærdighed, også når vi føler os tæt på den ene part?",
+      "debate": "Hvordan kan vi efterprøve FN-missionens beskrivelse af protesterne?",
       "source": "UN News",
       "url": "https://news.un.org/en/story/2026/12/1169062",
       "photo": {
@@ -224,7 +184,8 @@ window.VO = {
         "url": "https://commons.wikimedia.org/wiki/File:EvinHouseofDetention_%28cropped%29.jpg",
         "license": "CC BY-SA 2.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
-      }
+      },
+      "follow": "Hvilke stemmer fra Iran savner vi i beretningen?"
     },
     {
       "id": "sudan-flugt",
@@ -235,7 +196,7 @@ window.VO = {
       ],
       "img": "dec-sudan-flugt.jpg",
       "title": "Sudan: Over 378.000 på flugt i Blå Nil",
-      "hook": "Hvordan sikrer vi, at Sudan også får plads i vores indsamlinger og samtaler?",
+      "hook": "Hvem har magt til at ændre vilkårene for familier på flugt i Sudan?",
       "date": "23. december",
       "stat": {
         "v": "378.000+",
@@ -247,26 +208,12 @@ window.VO = {
         "Kampe rammer også Darfur og Kordofan.",
         "Hele samfund er ifølge FN afskåret fra nødhjælp."
       ],
-      "consequences": [
-        {
-          "k": "Flugt",
-          "t": "Flere familier søger mod lejre."
-        },
-        {
-          "k": "Sundhed",
-          "t": "Klinikker kan blive svære at nå."
-        },
-        {
-          "k": "Adgang",
-          "t": "Forsyninger kræver sikre ruter."
-        }
-      ],
       "islam": {
-        "problem": "De mest synlige kriser får let hele vores opmærksomhed.",
-        "solution": "Giv plads til sudanesiske stemmer og spørg nødhjælpsorganisationer, hvor behovene er størst.",
+        "problem": "Hvad fortæller tallene om krigen, og hvad mangler vi at vide om dens årsager?",
+        "solution": "Hvilket ansvar har magthavere over for dem, der er drevet på flugt?",
         "ref": "Til refleksion · Koranen 90:14–16"
       },
-      "debate": "Hvordan sikrer vi, at Sudan også får plads i vores indsamlinger og samtaler?",
+      "debate": "Hvem har magt til at ændre vilkårene for familier på flugt i Sudan?",
       "source": "UN News",
       "url": "https://news.un.org/en/story/2026/12/1169061",
       "photo": {
@@ -275,7 +222,8 @@ window.VO = {
         "url": "https://commons.wikimedia.org/wiki/File:Screengrab_of_refugee_camp_from_Number_of_Refugees_Who_Fled_Sudan_for_Chad_Double_in_Week.jpg",
         "license": "Public domain",
         "licenseUrl": "https://commons.wikimedia.org/wiki/File:Screengrab_of_refugee_camp_from_Number_of_Refugees_Who_Fled_Sudan_for_Chad_Double_in_Week.jpg"
-      }
+      },
+      "follow": "Hvad fortæller tallene om krigen, og hvad mangler vi at vide om dens årsager?"
     },
     {
       "id": "ukraine-boern",
@@ -286,7 +234,7 @@ window.VO = {
       ],
       "img": "dec-ukraine-boern.jpg",
       "title": "Børn i Ukraine går i skole under jorden",
-      "hook": "Hvad har børn brug for ud over fysisk sikkerhed, når krig bliver hverdag?",
+      "hook": "Hvad betyder en skoledag under jorden for et barn?",
       "date": "22. december",
       "stat": {
         "v": "1.253",
@@ -298,26 +246,12 @@ window.VO = {
         "FN registrerede mindst 1.253 dræbte eller sårede børn på 11 måneder.",
         "Det er 79 procent flere end i samme periode i 2025."
       ],
-      "consequences": [
-        {
-          "k": "Skole",
-          "t": "Beskyttelsesrum bliver klasselokaler."
-        },
-        {
-          "k": "Trivsel",
-          "t": "Utryghed følger børnene ind i skoledagen."
-        },
-        {
-          "k": "Familier",
-          "t": "Søvn og leg må også foregå under jorden."
-        }
-      ],
       "islam": {
-        "problem": "Børn har også brug for omsorg og ro til at lære.",
-        "solution": "Tal med lokale familier om, hvordan foreningen kan hjælpe børn, der har oplevet krig.",
+        "problem": "Hvilke beslutninger ligger bag valget mellem skole og sikkerhed?",
+        "solution": "Hvad indebærer ansvaret for børn, når beskyttelse er ulige fordelt?",
         "ref": "Til refleksion · Koranen 4:36"
       },
-      "debate": "Hvad har børn brug for ud over fysisk sikkerhed, når krig bliver hverdag?",
+      "debate": "Hvad betyder en skoledag under jorden for et barn?",
       "source": "UN News",
       "url": "https://news.un.org/en/story/2026/12/1169054",
       "photo": {
@@ -326,7 +260,8 @@ window.VO = {
         "url": "https://commons.wikimedia.org/wiki/File:School_lessons_in_Kharkiv_Metro_during_Russian_invasion%2C_2023-09-04_%2807%29.jpg",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
-      }
+      },
+      "follow": "Hvilke beslutninger ligger bag valget mellem skole og sikkerhed?"
     },
     {
       "id": "kenya-ebola",
@@ -337,7 +272,7 @@ window.VO = {
       ],
       "img": "dec-kenya-ebola.jpg",
       "title": "Kenya erklærer ebolaudbruddet afsluttet",
-      "hook": "Hvordan taler vi om smitte uden at gøre en hel befolkningsgruppe til syndebuk?",
+      "hook": "Hvad skal der til, før en epidemi kan kaldes afsluttet?",
       "date": "23. december",
       "stat": {
         "v": "42 dage",
@@ -349,26 +284,12 @@ window.VO = {
         "Der gik 42 dage uden nye bekræftede tilfælde.",
         "WHO fremhæver både sundhedspersonale og lokale borgere."
       ],
-      "consequences": [
-        {
-          "k": "Borgere",
-          "t": "Udbruddet i Kenya regnes for afsluttet."
-        },
-        {
-          "k": "Regionen",
-          "t": "Andre områder har fortsat behov for støtte."
-        },
-        {
-          "k": "Tillid",
-          "t": "Præcis information kan mindske stigmatisering."
-        }
-      ],
       "islam": {
-        "problem": "Rygter om sygdom kan ramme mennesker, der intet har med et udbrud at gøre.",
-        "solution": "Tjek ophav og dato, før du sender en advarsel videre.",
+        "problem": "Hvem afgør, hvilke oplysninger der er tilstrækkelige?",
+        "solution": "Hvordan undersøger vi en melding, før vi giver den videre?",
         "ref": "Til refleksion · Koranen 49:6"
       },
-      "debate": "Hvordan taler vi om smitte uden at gøre en hel befolkningsgruppe til syndebuk?",
+      "debate": "Hvad skal der til, før en epidemi kan kaldes afsluttet?",
       "source": "UN News",
       "url": "https://news.un.org/en/story/2026/12/1169060",
       "photo": {
@@ -377,19 +298,20 @@ window.VO = {
         "url": "https://commons.wikimedia.org/wiki/File:Ebola_virus_virion.jpg",
         "license": "Public domain",
         "licenseUrl": "https://commons.wikimedia.org/wiki/File:Ebola_virus_virion.jpg"
-      }
+      },
+      "follow": "Hvem afgør, hvilke oplysninger der er tilstrækkelige?"
     },
     {
       "id": "letland",
       "cat": "danmark",
-      "main": true,
+      "main": false,
       "actors": [
         "208",
         "428"
       ],
       "img": "dec-letland.jpg",
-      "title": "Danske soldater i Letland: Hvad er opgaven?",
-      "hook": "Hvilke spørgsmål bør vi som borgere stille til Danmarks militære engagement i Baltikum?",
+      "title": "Danske soldater i Letland som led i NATO’s tilstedeværelse",
+      "hook": "Hvilke interesser ligger bag Danmarks militære tilstedeværelse i Letland?",
       "date": "9. december",
       "stat": {
         "v": "ca. 800",
@@ -401,26 +323,12 @@ window.VO = {
         "Det er femte hold danske soldater i Letland.",
         "Regeringen begrunder bidraget med truslen fra Rusland."
       ],
-      "consequences": [
-        {
-          "k": "Forsvar",
-          "t": "Danmark indgår i NATO’s afskrækkelse."
-        },
-        {
-          "k": "Familier",
-          "t": "Udsendelse betyder måneder væk hjemmefra."
-        },
-        {
-          "k": "Debat",
-          "t": "Hvilke mål skal indsatsen bedømmes på?"
-        }
-      ],
       "islam": {
-        "problem": "Opbakning til en alliance kan få os til at overse, hvordan beslutninger påvirker civile.",
-        "solution": "Vurder formål, risiko og muligheder for fred, også når det gælder vores eget land.",
+        "problem": "Hvilke tegn kunne vise, om indsatsen dæmper eller øger spændingerne?",
+        "solution": "Hvordan vurderer vi en alliances begrundelse for at bruge militær magt?",
         "ref": "Til refleksion · Koranen 8:61"
       },
-      "debate": "Hvilke spørgsmål bør vi som borgere stille til Danmarks militære engagement i Baltikum?",
+      "debate": "Hvilke interesser ligger bag Danmarks militære tilstedeværelse i Letland?",
       "source": "Statsministeriet",
       "url": "https://stm.dk/presse/pressemeddelelser/2026/statsministeren-besoeger-de-danske-styrker-i-letland/",
       "photo": {
@@ -429,7 +337,8 @@ window.VO = {
         "url": "https://commons.wikimedia.org/wiki/File:CROPPED_VERSION_OF_Daiga_Mieri%C5%86a_apmekl%C4%93_NATO_daudznacion%C4%81l%C4%81s_brig%C4%81des_m%C4%81c%C4%ABbu_paraugdemonstr%C4%93jumus_2024.gada_14.novembris_-_11.jpg",
         "license": "CC BY-SA 2.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
-      }
+      },
+      "follow": "Hvilke tegn kunne vise, om indsatsen dæmper eller øger spændingerne?"
     },
     {
       "id": "offentlig-saldo",
@@ -440,7 +349,7 @@ window.VO = {
       ],
       "img": "dec-offentlig-saldo.jpg",
       "title": "Det offentlige fik et overskud på 15,5 mia. kr.",
-      "hook": "Hvilke behov bør komme først, når politikerne diskuterer økonomisk råderum?",
+      "hook": "Hvad kan et offentligt overskud fortælle om borgernes vilkår?",
       "date": "21. december",
       "stat": {
         "v": "15,5 mia.",
@@ -452,26 +361,12 @@ window.VO = {
         "De første ni måneder gav samlet 64,5 mia. kr. i overskud.",
         "Udgifterne i tredje kvartal var 377,1 mia. kr."
       ],
-      "consequences": [
-        {
-          "k": "Budget",
-          "t": "Saldoen beskriver et afsluttet kvartal."
-        },
-        {
-          "k": "Prioritering",
-          "t": "Fremtidige udgifter kræver politiske valg."
-        },
-        {
-          "k": "Fordeling",
-          "t": "Tallene viser ikke, hvem der mangler hjælp."
-        }
-      ],
       "islam": {
-        "problem": "En samlet saldo fortæller lidt om vilkårene for de svagest stillede.",
-        "solution": "Spørg, hvem der får gavn af hvert forslag, og hvem der risikerer at blive overset.",
+        "problem": "Hvem bestemmer, hvilke behov der kommer først i budgettet?",
+        "solution": "Hvordan kan befolkningen holde forvalterne af fælles midler til ansvar?",
         "ref": "Til refleksion · Koranen 4:58"
       },
-      "debate": "Hvilke behov bør komme først, når politikerne diskuterer økonomisk råderum?",
+      "debate": "Hvad kan et offentligt overskud fortælle om borgernes vilkår?",
       "source": "Danmarks Statistik",
       "url": "https://www.dst.dk/nyt/52503",
       "photo": {
@@ -480,109 +375,92 @@ window.VO = {
         "url": "https://commons.wikimedia.org/wiki/File:Christiansborg_Slot_Copenhagen_2014_01.jpg",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
-      }
+      },
+      "follow": "Hvem bestemmer, hvilke behov der kommer først i budgettet?"
     },
     {
-      "id": "forbrugertillid",
+      "id": "boliglisten",
       "cat": "danmark",
-      "main": false,
+      "main": true,
       "actors": [
         "208"
       ],
-      "img": "dec-forbrugertillid.jpg",
-      "title": "Danskerne ser lidt lysere på økonomien",
-      "hook": "Hvordan gør vi det lettere at bede om økonomisk hjælp uden at miste ansigt?",
-      "date": "21. december",
+      "img": "dec-boliglisten.jpg",
+      "title": "Fire boligområder på statens liste over »parallelsamfund«",
+      "hook": "Hvad betyder det for en familie, at staten sætter en betegnelse på dens kvarter?",
+      "date": "1. december",
       "stat": {
-        "v": "−17,2",
-        "l": "viser forbrugertilliden i december"
+        "v": "4 områder",
+        "l": "På listen i 2026 mod fem året før"
       },
-      "what": "Forbrugertilliden steg fra minus 19,3 i november til minus 17,2 i december. De negative vurderinger er stadig i overtal.",
+      "what": "Sundparken i Horsens er udgået af listen. Ifølge ministeriet hænger det bl.a. sammen med, at færre beboere står uden for arbejdsmarkedet.",
       "background": [
-        "Fire af de fem delindikatorer steg.",
-        "Årsgennemsnittet for 2026 er minus 15,7.",
-        "I 2025 lå gennemsnittet på minus 16,7."
-      ],
-      "consequences": [
-        {
-          "k": "Hjemmet",
-          "t": "Gennemsnittet dækker forskellige vilkår."
-        },
-        {
-          "k": "Forbrug",
-          "t": "Usikkerhed kan få familier til at vente med køb."
-        },
-        {
-          "k": "Lokalt",
-          "t": "Behov for støtte kan være skjult."
-        }
+        "Ministeriet offentliggjorde årets lister 30. november.",
+        "Fagbladet Boligen gennemgik opgørelsen 1. december.",
+        "Listen bygger på kriterier for områder og siger ikke, hvordan den enkelte familie lever."
       ],
       "islam": {
-        "problem": "Nogle familier fortæller ikke andre, hvor stramt budgettet er.",
-        "solution": "Tilbyd en fortrolig vej til hjælp, og undgå at udstille modtageren.",
-        "ref": "Til refleksion · Koranen 2:271"
+        "ref": "Til refleksion · Koranen 49:13",
+        "problem": "Hvilke sider af hverdagen i området kan statistikken ikke vise?",
+        "solution": "Hvilken plads bør oprindelse have, når vi vurderer et lokalsamfund?"
       },
-      "debate": "Hvordan gør vi det lettere at bede om økonomisk hjælp uden at miste ansigt?",
-      "source": "Danmarks Statistik",
-      "url": "https://www.dst.dk/nyt/53360",
+      "debate": "Hvad betyder det for en familie, at staten sætter en betegnelse på dens kvarter?",
+      "source": "Fagbladet Boligen",
+      "url": "https://fagbladetboligen.dk/alle-nyheder/2026/december/ingen-nye-parallelsamfund/",
       "photo": {
-        "title": "Indkøbsvogn, 2020",
-        "author": "Christian Naccarato",
-        "url": "https://www.pexels.com/photo/a-shopping-cart-in-a-grocery-store-4124939/",
+        "title": "Illustrationsfoto · etageboliger, 2021",
+        "author": "Mia Vargas",
+        "url": "https://www.pexels.com/photo/apartment-building-against-blue-sky-9308434/",
         "license": "Pexels",
         "licenseUrl": "https://www.pexels.com/license/"
-      }
+      },
+      "extra": [
+        "Ministeriets opgørelse",
+        "https://baebm.dk/nyheder/nyhedsarkiv/2026/dec/parallelsamfund"
+      ],
+      "follow": "Hvilke sider af hverdagen i området kan statistikken ikke vise?"
     },
     {
-      "id": "hilleroed-job",
+      "id": "skoleloeft",
       "cat": "lokalt",
       "main": true,
       "actors": [
         "208"
       ],
-      "img": "dec-hilleroed-job.jpg",
-      "title": "Hillerød topper listen over jobvækst",
-      "hook": "Hvordan hjælper vi unge uden et netværk ind på de lokale arbejdspladser?",
-      "date": "15. december",
+      "img": "dec-skoleloeft.jpg",
+      "title": "Fire skoler i Halsnæs og Helsingør udvalgt til fagligt løft",
+      "hook": "Hvem bør afgøre, hvad børnene på de fire skoler har mest brug for?",
+      "date": "7. december",
       "stat": {
-        "v": "6,3 %",
-        "l": "flere beskæftigede fra november 2024 til november 2025"
+        "v": "1,5 mia. kr.",
+        "l": "Afsat til 100 skoler i hele landet over tre skoleår"
       },
-      "what": "Ifølge Hillerød Kommune steg antallet af beskæftigede på arbejdspladser i kommunen med 2.309 på et år.",
+      "what": "Ministeriet har udvalgt 100 skoler ud fra resultater i dansk og matematik. Fire af dem ligger i Halsnæs og Helsingør.",
       "background": [
-        "Opgørelsen sammenligner november 2024 med november 2025.",
-        "Væksten var 6,3 procent.",
-        "Tallene handler om arbejdspladser i kommunen, også for pendlere."
-      ],
-      "consequences": [
-        {
-          "k": "Unge",
-          "t": "Hvilke brancher søger lærlinge?"
-        },
-        {
-          "k": "Transport",
-          "t": "Flere arbejdspladser kan give flere pendlere."
-        },
-        {
-          "k": "Lokalt",
-          "t": "Jobvækst viser ikke, hvem der blev ansat."
-        }
+        "I Halsnæs står Frederiksværk Skole, Hundested Skole og Magleblik Skole på listen.",
+        "I Helsingør står Nordvestskolen på listen.",
+        "De første midler skal efter planen komme ved skolestart i 2027."
       ],
       "islam": {
-        "problem": "Personlige forbindelser kan betyde mere for den første jobsamtale, end vi tror.",
-        "solution": "Åbn netværket for andre. Tilbyd en samtale om praktik, og vurder ansøgere retfærdigt.",
-        "ref": "Til refleksion · Koranen 5:8"
+        "ref": "Til refleksion · Koranen 4:58",
+        "problem": "Hvad opdager vi, hvis vi spørger elever og forældre ud over at se på prøverne?",
+        "solution": "Hvad betyder ansvaret for børns dannelse for familier, lærere og myndigheder?"
       },
-      "debate": "Hvordan hjælper vi unge uden et netværk ind på de lokale arbejdspladser?",
-      "source": "Hillerød Kommune",
-      "url": "https://www.hillerod.dk/nyheder-og-fakta/nyheder/2026/hillerod-topper-listen-over-jobvaekst-i-danmark/",
+      "debate": "Hvem bør afgøre, hvad børnene på de fire skoler har mest brug for?",
+      "source": "Børne- og Undervisningsministeriet",
+      "url": "https://uvm.dk/aktuelt/nyheder/2026/december/261204-100-skoler-styrkes-med-halvanden-milliard/",
       "photo": {
-        "title": "Hillerød ved Slotssøen, 2012",
-        "author": "Андрей Романенко",
-        "url": "https://commons.wikimedia.org/wiki/File:Monument_to_Frederik_VII_in_front_of_Frederiksborg_Castle.JPG",
-        "license": "CC BY-SA 3.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-      }
+        "title": "Illustrationsfoto · tomt klasselokale, 2021",
+        "author": "Shawn",
+        "url": "https://www.pexels.com/photo/board-in-an-empty-classroom-7483131/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "extra": [
+        "Ministeriets skoleliste · PDF",
+        "https://uvm.dk/media/byfh1iq5/liste-over-de-folkeskoler-der-er-udvalgt-til-fagligt-loeft-af-100-folkeskoler.pdf"
+      ],
+      "follow": "Hvad opdager vi, hvis vi spørger elever og forældre ud over at se på prøverne?"
     },
     {
       "id": "akutteam",
@@ -593,7 +471,7 @@ window.VO = {
       ],
       "img": "dec-akutteam.jpg",
       "title": "Nyt ansvar for akut hjælp i hjemmet",
-      "hook": "Hvem hjælper en ældre nabo med at forstå et brev om ændringer i plejen?",
+      "hook": "Hvem kan en familie holde ansvarlig, når akutplejen skifter hænder?",
       "date": "22. december",
       "stat": {
         "v": "1/1",
@@ -605,26 +483,12 @@ window.VO = {
         "Sygeplejerskerne kan behandle borgere hjemme.",
         "Målet er blandt andet at undgå unødvendige indlæggelser."
       ],
-      "consequences": [
-        {
-          "k": "Borgere",
-          "t": "Ansvaret går fra kommuner til region."
-        },
-        {
-          "k": "Pårørende",
-          "t": "Tydelig information om kontaktveje er vigtig."
-        },
-        {
-          "k": "Personale",
-          "t": "Teamet får ny base på hospitalet."
-        }
-      ],
       "islam": {
-        "problem": "Det kan være svært at finde den rette hjælp, særligt hvis man står alene.",
-        "solution": "Tilbyd at læse brevet sammen, hvis naboen ønsker det. Respektér private oplysninger.",
+        "problem": "Hvad ville vi spørge patienterne om for at kunne vurdere ændringen?",
+        "solution": "Hvordan fordeles omsorgsansvaret mellem familie og samfund?",
         "ref": "Til refleksion · Koranen 4:36"
       },
-      "debate": "Hvem hjælper en ældre nabo med at forstå et brev om ændringer i plejen?",
+      "debate": "Hvem kan en familie holde ansvarlig, når akutplejen skifter hænder?",
       "source": "Rudersdal Kommune",
       "url": "https://rudersdal.dk/nyheder/akutteamet-har-flyttet-behandlingen-hjem-i-borgernes-stuer",
       "photo": {
@@ -633,58 +497,46 @@ window.VO = {
         "url": "https://www.pexels.com/photo/a-person-holding-a-stethoscope-8376307/",
         "license": "Pexels",
         "licenseUrl": "https://www.pexels.com/license/"
-      }
+      },
+      "follow": "Hvad ville vi spørge patienterne om for at kunne vurdere ændringen?"
     },
     {
-      "id": "skodsborgvej",
+      "id": "hilleroed-sms",
       "cat": "lokalt",
       "main": false,
       "actors": [
         "208"
       ],
-      "img": "dec-skodsborgvej.jpg",
-      "title": "Ny plan på vej for Skodsborgvej",
-      "hook": "Hvis vores børn og ældre skulle vælge, hvor ville de så gøre vejen tryggere?",
-      "date": "18. december",
+      "img": "dec-hilleroed-sms.jpg",
+      "title": "Databrud hos Hillerøds sms-leverandør",
+      "hook": "Hvem har ansvaret for vores oplysninger, når kommunen bruger private firmaer?",
+      "date": "10. december",
       "stat": {
-        "v": "1 plan",
-        "l": "skal samle udviklingen af hele strækningen"
+        "v": "22/10 – 21/11",
+        "l": "Perioden i 2026, som kommunens advarsel gælder"
       },
-      "what": "Rudersdal Kommunalbestyrelse har sat arbejdet med en helhedsplan i gang. Den skal gøre Skodsborgvej tryggere for gående og cyklister.",
+      "what": "Hillerød Kommune oplyser, at uvedkommende fik adgang til oplysninger om sms’er hos en underleverandør. Det er uvist, præcis hvilke borgere der er berørt.",
       "background": [
-        "Vejen bruges både til gennemkørsel og lokale ture.",
-        "Kommunen ønsker flere træer og bedre krydsninger.",
-        "Den konkrete udformning er endnu ikke på plads."
-      ],
-      "consequences": [
-        {
-          "k": "Børn",
-          "t": "Trygge skoleveje kan indgå i planen."
-        },
-        {
-          "k": "Trafik",
-          "t": "Biltrafikken skal fortsat kunne glide."
-        },
-        {
-          "k": "Naboer",
-          "t": "Lokale erfaringer kan vise farlige steder."
-        }
+        "Flere leverandører bruger samme underleverandør.",
+        "Beskederne kan handle om sundhedspleje, køreprøver eller andre aftaler.",
+        "Kommunen advarer mod falske opkald og beskeder."
       ],
       "islam": {
-        "problem": "Den, der krydser vejen til fods, ser andre problemer end den, der kører forbi.",
-        "solution": "Inddrag flere generationer og saml konkrete forslag til kommunen.",
-        "ref": "Til refleksion · Koranen 42:38"
+        "ref": "Til refleksion · Koranen 4:58",
+        "problem": "Hvad kan borgerne selv få indsigt i efter et databrud?",
+        "solution": "Hvad indebærer det at få betroet andre menneskers private oplysninger?"
       },
-      "debate": "Hvis vores børn og ældre skulle vælge, hvor ville de så gøre vejen tryggere?",
-      "source": "Rudersdal Kommune",
-      "url": "https://rudersdal.dk/nyheder/paa-vej-mod-en-tryggere-og-groennere-skodsborgvej",
+      "debate": "Hvem har ansvaret for vores oplysninger, når kommunen bruger private firmaer?",
+      "source": "Hillerød Kommune",
+      "url": "https://www.hillerod.dk/nyheder-og-fakta/nyheder/2026/sikkerhedsbrud-hos-sms-leverandor-kan-berore-borgere-i-hillerod-kommune/",
       "photo": {
-        "title": "Dansk cykelkryds, 2011",
-        "author": "heb @ Wikimedia Commons",
-        "url": "https://commons.wikimedia.org/wiki/File:Danish_bikelanes_in_intersection.jpg",
+        "title": "Hillerød ved Slotssøen, 2012",
+        "author": "Андрей Романенко",
+        "url": "https://commons.wikimedia.org/wiki/File:Monument_to_Frederik_VII_in_front_of_Frederiksborg_Castle.JPG",
         "license": "CC BY-SA 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-      }
+      },
+      "follow": "Hvad kan borgerne selv få indsigt i efter et databrud?"
     },
     {
       "id": "usa-iran",
@@ -697,7 +549,7 @@ window.VO = {
       ],
       "img": "dec-usa-iran.jpg",
       "title": "Trump om Iran: Ingen nye angreb planlagt lige nu",
-      "hook": "Hvordan kan vi vurdere et løfte om tilbageholdenhed, når civile stadig er udsatte?",
+      "hook": "Hvordan kan vi skelne et politisk signal fra en ændring i amerikansk politik?",
       "date": "23. december",
       "stat": {
         "v": "1. møde",
@@ -709,26 +561,12 @@ window.VO = {
         "Iran og Gaza stod centralt i omtalen af mødet.",
         "Trump sagde, at Eisenkot må afgøre tilgangen til afvæbning af Hamas."
       ],
-      "consequences": [
-        {
-          "k": "Iran",
-          "t": "Udtalelsen gælder den aktuelle situation."
-        },
-        {
-          "k": "Gaza",
-          "t": "Spørgsmålet om afvæbning står åbent."
-        },
-        {
-          "k": "Diplomati",
-          "t": "Der er forskel på en udtalelse og en aftale."
-        }
-      ],
       "islam": {
-        "problem": "Ord om fred kan have en anden betydning for statsledere end for familier i et konfliktområde.",
-        "solution": "Følg op på handlinger og spørg, hvilke konkrete skridt der beskytter civile.",
+        "problem": "Hvilke handlinger fra USA, Israel eller Iran ville ændre vores vurdering?",
+        "solution": "Hvordan kan vi vurdere løfter om fred ud fra følgerne for regionens befolkning?",
         "ref": "Til refleksion · Koranen 8:61"
       },
-      "debate": "Hvordan kan vi vurdere et løfte om tilbageholdenhed, når civile stadig er udsatte?",
+      "debate": "Hvordan kan vi skelne et politisk signal fra en ændring i amerikansk politik?",
       "source": "BBC News",
       "url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o",
       "photo": {
@@ -737,7 +575,8 @@ window.VO = {
         "url": "https://commons.wikimedia.org/wiki/File:Donald_Trump_by_Gage_Skidmore_5.jpg",
         "license": "CC BY-SA 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-      }
+      },
+      "follow": "Hvilke handlinger fra USA, Israel eller Iran ville ændre vores vurdering?"
     },
     {
       "id": "usa-fond",
@@ -748,7 +587,7 @@ window.VO = {
       ],
       "img": "dec-usa-fond.jpg",
       "title": "Trumps biblioteksfond vil købe historisk bygning",
-      "hook": "Hvilke krav bør gælde, når en magthaver har forbindelse til begge sider af en handel?",
+      "hook": "Hvordan afgør man, om en handel mellem staten og en privat fond er rimelig?",
       "date": "22. december",
       "stat": {
         "v": "25 mio.",
@@ -760,26 +599,12 @@ window.VO = {
         "Trump vil skaffe mere arbejdsplads til Det Hvide Hus.",
         "Demokrater vil blokere handlen. Den ansvarlige myndighed siger, at loven er fulgt."
       ],
-      "consequences": [
-        {
-          "k": "Ejerskab",
-          "t": "En privat fond står som køber."
-        },
-        {
-          "k": "Pris",
-          "t": "Kritikere betvivler værdiansættelsen."
-        },
-        {
-          "k": "Tillid",
-          "t": "Forbindelsen til præsidenten rejser spørgsmål."
-        }
-      ],
       "islam": {
-        "problem": "Den, der forvalter fælles ejendom, har fået et ansvar på andres vegne.",
-        "solution": "Bed om en uafhængig vurdering, klare roller og adgang til beslutningsgrundlaget.",
+        "problem": "Hvem fastsætter prisen, og hvilke dokumenter ville vi bede om?",
+        "solution": "Hvilke krav bør gælde, når en magthaver selv har interesse i en beslutning?",
         "ref": "Til refleksion · Koranen 4:58"
       },
-      "debate": "Hvilke krav bør gælde, når en magthaver har forbindelse til begge sider af en handel?",
+      "debate": "Hvordan afgør man, om en handel mellem staten og en privat fond er rimelig?",
       "source": "BBC News",
       "url": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo",
       "photo": {
@@ -788,7 +613,8 @@ window.VO = {
         "url": "https://commons.wikimedia.org/wiki/File:American_Red_Cross_headquarters.JPG",
         "license": "CC BY-SA 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-      }
+      },
+      "follow": "Hvem fastsætter prisen, og hvilke dokumenter ville vi bede om?"
     },
     {
       "id": "usa-banker",
@@ -799,7 +625,7 @@ window.VO = {
       ],
       "img": "dec-usa-banker.jpg",
       "title": "USA fastholder ekstra kapitalkrav til storbanker",
-      "hook": "Hvem bør bære risikoen, når en stor bank tjener på at tage chancer?",
+      "hook": "Hvem bærer risikoen, hvis en stor bank kommer i vanskeligheder?",
       "date": "21. december",
       "stat": {
         "v": "2027",
@@ -811,26 +637,12 @@ window.VO = {
         "Kapital skal kunne absorbere tab.",
         "Det ekstra krav er en del af reglerne for bankernes robusthed."
       ],
-      "consequences": [
-        {
-          "k": "Banker",
-          "t": "Bankerne kender kravet for det kommende år."
-        },
-        {
-          "k": "Kunder",
-          "t": "Meddelelsen fastsætter ingen kunderenter."
-        },
-        {
-          "k": "Samfund",
-          "t": "Hvem bærer tabene i en bankkrise?"
-        }
-      ],
       "islam": {
-        "problem": "Ansvar for tab og ret til gevinst bør drøftes sammen.",
-        "solution": "Undersøg, hvem der har accepteret risikoen, og om vilkårene er tydelige for begge parter.",
+        "problem": "Hvorfor kan banker, kunder og myndigheder have forskellige interesser?",
+        "solution": "Hvilke spørgsmål rejser islamisk økonomi om forholdet mellem gevinst og risiko?",
         "ref": "Til refleksion · Koranen 4:29"
       },
-      "debate": "Hvem bør bære risikoen, når en stor bank tjener på at tage chancer?",
+      "debate": "Hvem bærer risikoen, hvis en stor bank kommer i vanskeligheder?",
       "source": "Federal Reserve",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
       "photo": {
@@ -839,7 +651,8 @@ window.VO = {
         "url": "https://commons.wikimedia.org/wiki/File:Eccles_Building_%2826088200676%29.jpg",
         "license": "Public domain",
         "licenseUrl": "https://commons.wikimedia.org/wiki/File:Eccles_Building_%2826088200676%29.jpg"
-      }
+      },
+      "follow": "Hvorfor kan banker, kunder og myndigheder have forskellige interesser?"
     },
     {
       "id": "kina-chip",
@@ -851,7 +664,7 @@ window.VO = {
       ],
       "img": "dec-kina-chip.jpg",
       "title": "USA’s chipforslag kan ramme Kinas AI-industri",
-      "hook": "Hvem mærker det i hverdagen, når stormagter begrænser adgangen til teknologi?",
+      "hook": "Hvad forsøger USA at opnå ved at begrænse adgangen til chips?",
       "date": "23. december",
       "stat": {
         "v": "2",
@@ -863,26 +676,12 @@ window.VO = {
         "Det kommer under en skrøbelig handelsvåbenhvile.",
         "Analytikere peger på mulige kinesiske modsvar."
       ],
-      "consequences": [
-        {
-          "k": "Teknologi",
-          "t": "Adgangen til chips kan blive begrænset."
-        },
-        {
-          "k": "Handel",
-          "t": "Leverandører kan møde nye krav."
-        },
-        {
-          "k": "Usikkerhed",
-          "t": "Kinas mulige modsvar er en prognose."
-        }
-      ],
       "islam": {
-        "problem": "En handelskonflikt mellem regeringer kan også ramme mennesker uden indflydelse på den.",
-        "solution": "Undersøg følgerne for patienter, studerende og små virksomheder på begge sider.",
+        "problem": "Hvad taler for sikkerhedshensyn, og hvad taler for økonomisk rivalisering?",
+        "solution": "Hvilken betydning har teknologisk afhængighed for muslimske samfund?",
         "ref": "Til refleksion · Koranen 5:8"
       },
-      "debate": "Hvem mærker det i hverdagen, når stormagter begrænser adgangen til teknologi?",
+      "debate": "Hvad forsøger USA at opnå ved at begrænse adgangen til chips?",
       "source": "South China Morning Post",
       "url": "https://www.scmp.com/economy/china-economy/article/3379143/new-cold-war-ai-how-us-chip-bill-could-threaten-trade-truce-prompt-chinese-response",
       "photo": {
@@ -891,7 +690,8 @@ window.VO = {
         "url": "https://www.pexels.com/photo/chipset-computer-cyber-hardware-2105927/",
         "license": "Pexels",
         "licenseUrl": "https://www.pexels.com/license/"
-      }
+      },
+      "follow": "Hvad taler for sikkerhedshensyn, og hvad taler for økonomisk rivalisering?"
     },
     {
       "id": "kina-mineraler",
@@ -903,7 +703,7 @@ window.VO = {
       ],
       "img": "dec-kina-mineraler.jpg",
       "title": "Kina giver bøder for eksport af gallium",
-      "hook": "Hvilket ansvar har en virksomhed, når det er dyrt at overholde reglerne?",
+      "hook": "Hvilken politisk magt kan kontrollen over et råstof give?",
       "date": "23. december",
       "stat": {
         "v": "518 mio.+",
@@ -915,26 +715,12 @@ window.VO = {
         "Kina kontrollerer eksporten af udvalgte råstoffer.",
         "Virksomhederne blev straffet for at omgå kontrollen."
       ],
-      "consequences": [
-        {
-          "k": "Virksomheder",
-          "t": "Tilladelser får stor økonomisk betydning."
-        },
-        {
-          "k": "Industri",
-          "t": "Købere kan søge alternative leverandører."
-        },
-        {
-          "k": "Politik",
-          "t": "Råstoffer spiller en rolle i handelsstriden."
-        }
-      ],
       "islam": {
-        "problem": "Presset for at levere kan friste en virksomhed til at skjule oplysninger.",
-        "solution": "Spørg, hvordan en aftale kan være gennemsigtig for både køber og sælger.",
+        "problem": "Hvilke oplysninger ville skelne en handelstvist fra en bredere politisk strategi?",
+        "solution": "Hvem bør have gavn af et samfunds naturressourcer?",
         "ref": "Til refleksion · Koranen 83:1–3"
       },
-      "debate": "Hvilket ansvar har en virksomhed, når det er dyrt at overholde reglerne?",
+      "debate": "Hvilken politisk magt kan kontrollen over et råstof give?",
       "source": "South China Morning Post",
       "url": "https://www.scmp.com/economy/global-economy/article/3379150/china-imposes-hefty-fines-japanese-firms-illegal-critical-mineral-exports",
       "photo": {
@@ -943,7 +729,8 @@ window.VO = {
         "url": "https://commons.wikimedia.org/wiki/File:Gallium_crystals.jpg",
         "license": "CC BY-SA 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-      }
+      },
+      "follow": "Hvilke oplysninger ville skelne en handelstvist fra en bredere politisk strategi?"
     },
     {
       "id": "kina-parkinson",
@@ -955,7 +742,7 @@ window.VO = {
       ],
       "img": "dec-kina-parkinson.jpg",
       "title": "Kinesisk Parkinson-behandling må testes i USA",
-      "hook": "Hvad bør vi tjekke, før vi deler en lovende nyhed med en syg slægtning?",
+      "hook": "Hvad kan vi udlede af en tilladelse til at afprøve en behandling?",
       "date": "23. december",
       "stat": {
         "v": "ALC01",
@@ -967,26 +754,12 @@ window.VO = {
         "Forskerne brugte en digital model af stamceller.",
         "Tilladelsen gælder forsøg. Effekten hos patienter er endnu ukendt."
       ],
-      "consequences": [
-        {
-          "k": "Patienter",
-          "t": "Der er endnu ingen dokumenteret gevinst."
-        },
-        {
-          "k": "Forskning",
-          "t": "Forsøgene skal undersøge behandlingen."
-        },
-        {
-          "k": "Formidling",
-          "t": "Overskrifter kan skabe store forventninger."
-        }
-      ],
       "islam": {
-        "problem": "Håb kan gøre det svært at skelne et tidligt forsøg fra en godkendt behandling.",
-        "solution": "Læs, hvad myndighederne faktisk har givet tilladelse til, før du deler nyheden.",
+        "problem": "Hvor går grænsen mellem en lovende idé og et dokumenteret resultat?",
+        "solution": "Hvilket ansvar har vi, når vi deler sundhedsnyheder med mennesker, der håber på hjælp?",
         "ref": "Til refleksion · Koranen 49:6"
       },
-      "debate": "Hvad bør vi tjekke, før vi deler en lovende nyhed med en syg slægtning?",
+      "debate": "Hvad kan vi udlede af en tilladelse til at afprøve en behandling?",
       "source": "South China Morning Post",
       "url": "https://www.scmp.com/tech/tech-trends/article/3379154/experimental-parkinsons-therapy-built-alibaba-ai-model-cleared-us-clinical-trials",
       "photo": {
@@ -995,7 +768,8 @@ window.VO = {
         "url": "https://www.pexels.com/photo/a-white-microscope-9574397/",
         "license": "Pexels",
         "licenseUrl": "https://www.pexels.com/license/"
-      }
+      },
+      "follow": "Hvor går grænsen mellem en lovende idé og et dokumenteret resultat?"
     }
   ]
 };

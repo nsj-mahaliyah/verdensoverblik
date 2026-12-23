@@ -454,7 +454,7 @@ body:hover .nav-arrow.show{opacity:.85}
 .ps-ask b{display:block;color:#fff;font-size:1.05rem;margin-bottom:.15rem}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="stage.css"><link rel="stylesheet" href="studio.css"><script src="studio.js"></script>
+<link rel="stylesheet" href="stage.css"><link rel="stylesheet" href="studio.css"><script src="studio.js"></script><script defer src="assets/geo.js"></script><script defer src="assets/land.js"></script><script defer src="globe.js"></script>
 </head>
 <body>
 <button id="remote" title="Tilslut telefon" aria-label="Telefonstyring"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 18.5h4"/></svg>Telefon</button>
@@ -480,7 +480,7 @@ body:hover .nav-arrow.show{opacity:.85}
   <nav class="crumbs" id="crumbs"></nav>
   <span class="sp"></span>
   <button class="pill top5-btn" id="top5Btn" data-top5>Afstemning</button>
-  <button class="pill outro-btn" id="outroBtn" data-outro>Hovedpointer</button>
+  <button class="pill outro-btn" id="outroBtn" data-outro>Afrunding</button>
   <button class="askmini" id="askMini" data-askbig title="Stil et anonymt spørgsmål (Q)"><span class="aq">{{QRASK}}</span><span class="at"><b>Spørg anonymt</b>Scan koden</span></button>
   <a class="pill askpill" href="spoerg.html">Spørg</a>
   <button class="ibtn" id="fs" title="Fuld skærm (F)" aria-label="Fuld skærm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -502,11 +502,10 @@ body:hover .nav-arrow.show{opacity:.85}
   <div class="h-main">
   <div class="h-head">
     <div><div class="kick" id="kick"></div><h1><span>Månedens<br><em>Verdensoverblik</em></span></h1></div>
-    <figure class="quote"><div class="q-k">Hvorfor følger vi politik?</div>
-      <div class="q-row no"><span>✕</span><p><b>Ikke</b> som journalisten – bare for at være opdateret.</p></div>
-      <div class="q-row yes"><span>✓</span><p><b>Men</b> for at se begivenhederne ud fra islam – og tage stilling til dem.</p></div>
-      <blockquote>„…for at anskue disse begivenheder ud fra den særlige vinkel for at nedfælde den dom over dem, som man kommer frem til.“</blockquote>
-      <figcaption>Hizb Ut Tahrirs Politiske Opfattelser, s. 314</figcaption></figure>
+    <figure class="quote"><div class="q-k">Hvem har ansvaret?</div>
+      <div class="q-row yes"><p>Hvordan kan vi forstå dagens begivenheder i lyset af islam?</p></div>
+      <blockquote>Hvilke oplysninger ville få os til at ændre vores første vurdering?</blockquote>
+      <figcaption><a href="metode.html" target="_blank" rel="noopener">Om vores kildelæsning ↗</a></figcaption></figure>
     <button class="askhome" data-askbig aria-label="Stil et anonymt spørgsmål"><span class="aq">{{QRASK}}</span><span class="at"><b>Har du et spørgsmål?</b>Scan og spørg anonymt</span></button>
   </div>
   <div class="mapwrap" id="mapwrap">{{MAP}}</div>
@@ -536,7 +535,7 @@ body:hover .nav-arrow.show{opacity:.85}
 
 <script src="config.js?v=20261223b"></script>
 <script src="assets/supabase.js"></script>
-<script src="data.js?v=20261223b"></script>
+<script src="data.js?v=20261223c"></script>
 <script src="assets/qrcode.js"></script><script src="places.js"></script><script src="link.js"></script><script src="screen.js"></script>
 <script>
 (function(){
@@ -583,7 +582,7 @@ $("#i-ayah").textContent = D.intro.ayah; $("#i-tr").textContent = "“"+D.intro.
 $("#i-month").textContent = D.month;
 function renderOutro(){
   const o = D.outro;
-  $("#outro").innerHTML = `<div class="outro-wrap"><div class="kick">${D.month} · Afrunding</div><h1>Månedens hovedpointer</h1>
+  $("#outro").innerHTML = `<div class="outro-wrap"><div class="kick">${D.month} · Afrunding</div><h1>Spørgsmål at tage med</h1>
     <div class="pts">${o.points.map((p,i)=>`<div class="pt"><b>0${i+1}</b><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div>`).join("")}</div>
     <div class="outro-ayah"><div class="ayah">${o.ayah}</div><div class="ayah-tr">“${esc(o.tr)}”</div><div class="ayah-ref">${esc(o.ref)}</div></div></div>`;
 }
@@ -604,6 +603,18 @@ function buildHome(){
     </button>`}).join("");
   // markører
   const svg = $("#mapwrap svg");
+  const relief=document.createElementNS(svg.namespaceURI,'image');
+  relief.setAttribute('href','assets/relief.jpg');
+  relief.setAttribute('width','1000');relief.setAttribute('height','470');
+  relief.setAttribute('clip-path','url(#coasts)');
+  const clip=document.createElementNS(svg.namespaceURI,'clipPath');
+  clip.id='coasts';
+  for(const path of svg.querySelectorAll('path.c')){
+    const edge=document.createElementNS(svg.namespaceURI,'path');
+    edge.setAttribute('d',path.getAttribute('d'));clip.appendChild(edge);
+  }
+  relief.addEventListener('load',()=>svg.classList.add('terrain'));
+  svg.prepend(clip,relief);
   const FL = {danmark:["#C8102E","dk"],usa:["#B22234","us"],kina:["#DE2910","cn"]};
   const lab = {lokalt:{dx:12,dy:-20,txt:"Nordsjælland"},danmark:{dx:-112,dy:16,txt:"Danmark",fl:"dk"},mellemosten:{dx:12,dy:-4,txt:"Mellemøsten"},usa:{dx:12,dy:-4,txt:"USA",fl:"us"},kina:{dx:12,dy:-4,txt:"Kina",fl:"cn"},globalt:{dx:12,dy:-4,txt:"Globalt"}};
   let g = "";
@@ -693,15 +704,16 @@ function paintState(){
 async function syncState(){
   if(!sb) return;
   const { data,error } = await sb.from("vo_state").select("open,round").eq("poll", POLL).maybeSingle();
-  if(error){ liveState("Tjek forbindelsen"); return; }
+  if(error){ liveState("Tjek forbindelsen"); return false; }
   const ns = data || {open:false, round:1};
   const changed = ns.open!==vstate.open || ns.round!==vstate.round;
-  vstate = ns; if(changed){ paintState(); syncVotes(); }
+  vstate = ns; if(changed||$("#vtLive")?.textContent==="Tjek forbindelsen"){ paintState(); syncVotes(); }return true;
 }
 async function syncVotes(){
   if(!sb) return;
+  const round=vstate.round;
   const { data, error } = await sb.from("votes").select("story").eq("poll", POLL).eq("round", vstate.round).limit(5000);
-  if(error) return;
+  if(error||round!==vstate.round) return;
   votes = {}; (data||[]).forEach(r=>{ votes[r.story]=(votes[r.story]||0)+1; }); paintVotes();
 }
 setInterval(()=>{ if(!monitor && cur && cur.view==="top5") syncState(); }, 2000);
@@ -711,7 +723,7 @@ async function startVotes(){
   if(!CFG.supabaseUrl || !CFG.supabaseAnonKey || !window.supabase){ liveState("Afstemningen er ikke sat op endnu"); return; }
   try{
     sb = sb || window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
-    await syncState(); await syncVotes(); paintState();
+    if(await syncState()){await syncVotes(); paintState();}
     voteSub = sb.channel("votes-"+POLL)
       .on("postgres_changes",{event:"*",schema:"public",table:"votes",filter:"poll=eq."+POLL}, ()=>syncVotes())
       .on("postgres_changes",{event:"*",schema:"public",table:"vo_state",filter:"poll=eq."+POLL}, p=>{ if(p.new&&p.new.poll){ const ch = p.new.round!==vstate.round; vstate={open:p.new.open,round:p.new.round}; paintState(); if(ch||!vstate.open) syncVotes(); } })
@@ -755,58 +767,20 @@ function renderCat(id){
   </div>`;
 }
 
-/* ── one-pager ── */
-/* mini-kort med involverede lande */
-const PINS = {{PINS}};
-const LAND = {"208":"Danmark","364":"Iran","804":"Ukraine","643":"Rusland","840":"USA","784":"Emiraterne","004":"Afghanistan","792":"Tyrkiet","634":"Qatar","376":"Israel","275":"Palæstina","156":"Kina"};
-for(const [id,[name,x,y]] of Object.entries(window.voPlaces)){
-  LAND[id] ??= name;
-  PINS[id] ??= [x,y];
-}
-function miniMap(s){
-  if(!s.actors||!s.actors.length) return "";
-  const src = $("#mapwrap svg"); if(!src) return "";
-  const paths = [...src.querySelectorAll("path.c")].map(p=>{
-    const iso=p.dataset.iso, on=s.actors.includes(iso), all=s.actors.includes("*");
-    return `<path class="c${on?" act":(all?" part":"")}" data-iso="${iso}" d="${p.getAttribute("d")}"/>`;
-  }).join("");
-  return `<div class="mm"><b>Involverede lande</b>
-    <svg viewBox="40 28 920 392" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Kort over involverede lande: ${esc(s.actorNote||s.actors.filter(a=>a!=="*").map(a=>LAND[a]||a).join(", "))}">${paths}<g class="pins"></g></svg>
-    <div class="mm-l">${esc(s.actorNote||s.actors.filter(a=>a!=="*").map(a=>LAND[a]||a).join(" · "))}</div></div>`;
-}
-function placePins(){
-  const svg = document.querySelector("#story .mm svg"); if(!svg) return;
-  const s = byId[cur.id]; if(!s||!s.actors) return;
-  svg.querySelector(".pins").innerHTML = s.actors.filter(a=>PINS[a]).map(a=>{const [x,y]=PINS[a];
-    return `<circle class="pr" cx="${x}" cy="${y}" r="7"/><circle class="pin" cx="${x}" cy="${y}" r="6"/>`}).join("");
-}
-
-
 function renderStory(id){
-  const s = byId[id], c = catBy[s.cat], list = inCat(s.cat), idx = list.indexOf(s);
-  document.documentElement.style.setProperty("--c", c.c);
-  $("#story").innerHTML = `<div class="op" style="--c:${c.c}">
-    <div class="op-img" style="background-image:url('${img(s.img)}')">
-      <span class="credit">${s.photo?`Arkivfoto · <a target="_blank" rel="noopener noreferrer" href="${esc(s.photo.url)}">${esc(s.photo.title)}</a> · <a href="fotos.html#${s.id}" target="_blank" rel="noopener">Fotokilde</a>`:""}</span>
-      ${s.debate?`<div class="debate"><b>💬 Til debat</b><p>${esc(s.debate)}</p></div>`:""}
-      ${miniMap(s)}
-      <span class="tag">${c.ic} ${c.name}</span>
+  const s=byId[id],c=catBy[s.cat];
+  document.documentElement.style.setProperty("--c",c.c);
+  $("#story").innerHTML=`<article class="op opening">
+    <figure><img src="${img(s.img)}" alt="${esc(s.photo.title)}">
+      <figcaption><a href="fotos.html#${s.id}" target="_blank" rel="noopener">${esc(s.photo.title)} · Fotokilde ↗</a></figcaption>
+    </figure>
+    <div class="openingText">
+      <div class="eyebrow">${esc(c.name)}　 /　 ${esc(s.date)} 2026</div>
       <h1>${esc(s.title)}</h1>
-      <div class="op-date">${esc(s.date)} 2026</div>
-      <div class="bigstat"><b>${esc(s.stat.v)}</b><span>${esc(s.stat.l)}</span></div>
+      <p>${esc(s.debate)}</p>
+      <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Kilde · ${esc(s.source)} ↗</a>
     </div>
-    <div class="op-body">
-      <div class="blk"><h3><i>1</i>Hvad skete der?</h3><p class="what">${esc(s.what)}</p></div>
-      <div class="blk"><h3><i>2</i>Baggrund</h3><ul class="bg-list">${s.background.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>
-      <div class="blk"><h3><i>3</i>Mulige følger</h3><div class="cons">${s.consequences.map(k=>`<div class="con"><b>${esc(k.k)}</b><p>${esc(k.t)}</p></div>`).join("")}</div></div>
-      <div class="isl"><h3><i>4</i>Islamisk refleksion</h3>
-        <div class="isl-row"><b>Overvej</b><p>${esc(s.islam.problem)}</p></div>
-        <div class="isl-row sol"><b>I praksis</b><p>${esc(s.islam.solution)}</p></div>
-        <div class="ref">${esc(s.islam.ref)}</div></div>
-      <div class="op-foot"><span>Kilde · ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.source)} ↗</a>` : esc(s.source)}</span><span class="sp"></span>
-        <div class="dots">${list.map((x,i)=>`<button class="${i===idx?"on":""}" data-open="${x.id}" aria-label="${esc(x.title)}"></button>`).join("")}</div></div>
-    </div>
-  </div>`;
+  </article>`;
 }
 
 /* ── navigation ── */
@@ -830,7 +804,7 @@ function show(view, id){
   if(view==="outro") renderOutro();
   if(view==="top5") renderTop5(); else { clearInterval(tick); tick=null; }
   if(view==="cat") renderCat(id);
-  if(view==="story"){ renderStory(id); viewed.add(id);studio.attach(byId[id]); requestAnimationFrame(placePins); if(id!==lastStory && cur && cur.view==="story") sceneCard(byId[id]); lastStory=id; } else { lastStory=null; }
+  if(view==="story"){renderStory(id);viewed.add(id);studio.attach(byId[id]);}
   if(view==="home"||view==="intro"||view==="outro"||view==="top5") document.documentElement.style.setProperty("--c","#1FA971");
   $(".top").classList.toggle("hide", view==="intro");
   $("#outroBtn").style.display = view==="home"?"":"none";
@@ -846,8 +820,8 @@ function show(view, id){
   document.querySelectorAll("#mnav [data-mstep]").forEach(b=>b.disabled = !(view==="cat"||view==="story")); $("#keys").style.opacity = view==="home"?.7:0;
 }
 function route(){
-  const h = decodeURIComponent((location.hash||"").slice(1));
-  if(catBy[h]) show("cat",h); else if(byId[h]) show("story",h);
+  let h=location.hash.slice(1);try{h=decodeURIComponent(h);}catch{h="overblik";}
+  if(Object.hasOwn(catBy,h)) show("cat",h); else if(Object.hasOwn(byId,h)) show("story",h);
   else if(h==="afstemning"||h==="top5") show("top5",null);
   else if(h==="start") show("intro",null); else if(h==="overblik") show("home",null); else if(h==="afslutning") show("outro",null);
   else if(innerWidth<=700) show("top5",null); else show("intro",null);
@@ -914,7 +888,12 @@ $("#prev").onclick = ()=>step(-1); $("#next").onclick = ()=>step(1);
 function fullscreen(){ try{ if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen(); }catch(e){} }
 $("#fs").onclick = fullscreen;
 document.addEventListener("keydown", e=>{
-  if(e.target.matches("input,textarea")) return;
+  if(e.target.matches("input,textarea,select")) return;
+  if($("#askBig").classList.contains("on")){
+    if(e.key==="Escape"){e.preventDefault();askBig(false);}
+    return;
+  }
+  if(e.key==="Escape" && cur.view==="story" && studio.mode){studio.select(0);return;}
   if(e.key==="ArrowRight"||e.key==="PageDown"){ e.preventDefault(); step(1); }
   else if(e.key==="ArrowLeft"||e.key==="PageUp"){ e.preventDefault(); step(-1); }
   else if(e.key==="Escape"||e.key==="Backspace"){ back(); }
@@ -925,20 +904,11 @@ document.addEventListener("keydown", e=>{
 });
 window.addEventListener("hashchange", route);
 /*Q*/
-/* sceneskift: kort titelkort når taleren skifter sag */
-let lastStory = null, scT = null;
-function sceneCard(s){
-  if(innerWidth<=700 || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-  const c = catBy[s.cat]; const el = $("#scene");
-  el.style.setProperty("--sc", c.c);
-  $("#scTag").innerHTML = `${c.ic} ${esc(c.name)}`; $("#scT").textContent = s.title;
-  clearTimeout(scT); el.classList.add("on"); scT = setTimeout(()=>el.classList.remove("on"), 1300);
-}
 /* tavs skærm: B slår til/fra */
 function blank(on){ const b=$("#blank"); b.classList.toggle("on", on===undefined ? !b.classList.contains("on") : on); }
 $("#blank").addEventListener("click", e=>{ e.stopPropagation(); blank(false); });
 document.addEventListener("keydown", e=>{
-  if(e.target.matches("input,textarea")) return;
+  if(e.target.matches("input,textarea,select")) return;
   if($("#blank").classList.contains("on")){ e.preventDefault(); e.stopImmediatePropagation(); blank(false); return; }
   if(e.key==="b"||e.key==="B"){ e.preventDefault(); e.stopImmediatePropagation(); blank(true); }
 }, true);
@@ -958,20 +928,22 @@ function getSb(){ if(!qsb && CFG.supabaseUrl && CFG.supabaseAnonKey && window.su
 async function syncQuestion(){
   if(monitor)return;
   const c = getSb(); if(!c) return;
-  const { data } = await c.from("vo_state").select("shown_q").eq("poll", POLL).maybeSingle();
+  const { data,error } = await c.from("vo_state").select("shown_q").eq("poll", POLL).maybeSingle();
+  if(error)return;
   const id = data && data.shown_q || null;
   if(id === qsId) return;
   qsId = id;
   if(!id){ $("#qshow").classList.remove("on"); return; }
   const { data: q } = await c.from("vo_questions").select("id,text").eq("id", id).maybeSingle();
-  if(!q){ $("#qshow").classList.remove("on"); return; }
+  if(id!==qsId)return;
+  if(!q){ qsId=null; $("#qshow").classList.remove("on"); return; }
   $("#qsText").textContent = q.text;
   if(qsHidden !== id){ $("#qshow").classList.remove("on"); void $("#qshow").offsetWidth; $("#qshow").classList.add("on"); }
 }
 $("#qsX").addEventListener("click", e=>{ e.stopPropagation(); qsHidden = qsId; try{ localStorage.setItem("vo-qs-hidden", String(qsId||"")); }catch(_){} $("#qshow").classList.remove("on"); });
 function askBig(on){ $("#askBig").classList.toggle("on", on===undefined ? !$("#askBig").classList.contains("on") : on); }
 $("#askBig").addEventListener("click", e=>{ e.stopPropagation(); askBig(false); });
-document.addEventListener("keydown", e=>{ if(e.target.matches("input,textarea")) return; if(e.key==="q"||e.key==="Q"){ e.stopImmediatePropagation(); askBig(); } }, true);
+document.addEventListener("keydown", e=>{ if(e.target.matches("input,textarea,select")) return; if(e.key==="q"||e.key==="Q"){ e.stopImmediatePropagation(); askBig(); } }, true);
 setTimeout(()=>{
   if(monitor)return;
   const c = getSb(); if(!c) return;
@@ -1022,6 +994,7 @@ $("#pause").addEventListener("click", e=>{ e.stopPropagation(); psStop(); psKick
 ["mousemove","mousedown","touchstart","wheel"].forEach(ev=>document.addEventListener(ev, ()=>{ if(!psOn) psKick(); }, {passive:true}));
 document.addEventListener("keydown", e=>{
   if(psOn){ e.preventDefault(); e.stopImmediatePropagation(); psStop(); psKick(); return; }
+  if(e.target.matches("input,textarea,select"))return;
   if(e.key==="p"||e.key==="P"){ clearTimeout(psIdleT); psStart(); e.stopImmediatePropagation(); return; }
   psKick();
 }, true);
@@ -1065,8 +1038,8 @@ function project(a){
     const [iso,[name,px,py]]=place;
     const [x,y]=iso==='world'?[500,235]:[px,py];
     const map=$("#mapwrap svg").cloneNode(true);
-    map.removeAttribute('style');
-    map.querySelectorAll('.mk').forEach(n=>n.remove());
+    map.removeAttribute('style');map.classList.remove('terrain');
+    map.querySelectorAll('.mk,clipPath,image').forEach(n=>n.remove());
     map.querySelectorAll('path').forEach(n=>n.classList.toggle('selected',n.dataset.iso===iso || (iso==='region'&&n.dataset.r==='mellemosten') || (iso==='local'&&n.dataset.iso==='208')));
     const span=iso==='world'?1130:iso==='643'?760:iso==='840'?530:340;
     map.setAttribute('viewBox',[x-span/2,y-span*.42,span,span*.84].join(' '));
@@ -1100,7 +1073,7 @@ window.addEventListener('keydown',e=>{
   }
 },true);
 const order=CATS.flatMap(c=>inCat(c.id).map(s=>s.id));
-const labels={home:'Verdenskort',intro:'Åbning',outro:'Hovedpointer',top5:'Afstemning'};
+const labels={home:'Verdenskort',intro:'Åbning',outro:'Afrunding',top5:'Afstemning'};
 let since=Date.now(), previousView='';
 function snapshot(){
   const {view,id}=cur;
@@ -1115,7 +1088,7 @@ function snapshot(){
   }:null;
   const banner=!overlay && on('#qshow')?$('#qsText').textContent:'';
   const title={blank:'Sort skærm',pause:PS[psIdx]?.q,qr:'Spørge-QR',question:question?.question}[overlay]||banner||base;
-  const key=[view,id,overlay,title].join('|');
+  const key=[view,id,overlay,title,view==='story'?[studio.mode,studio.spot,studio.near].join('-'):''].join('|');
   if(key!==previousView){since=Date.now();previousView=key;}
   if(view==='story'&&!overlay) viewed.add(id);
   const position=order.indexOf(id);
@@ -1123,7 +1096,7 @@ function snapshot(){
     story:order[position+1]||'afslutning',top5:'overblik',outro:'overblik'})[view];
   const prev=({intro:null,home:'start',cat:'overblik',story:order[position-1]||'overblik',
     top5:'overblik',outro:'overblik'})[view];
-  return {view,id,lens:studio.mode,spot:studio.spot,end:studio.end,title,overlay,base,question,banner,next,prev,position,count:order.length,
+  return {view,id,lens:studio.mode,spot:studio.spot,near:studio.near,end:studio.end,title,overlay,base,question,banner,next,prev,position,count:order.length,
     viewed:[...viewed],since,elapsed:Math.floor((Date.now()-since)/1000),
     poll:view==='top5'?{votes,open:vstate.open,status:$('#vtLive')?.textContent}:null,
     slide:psOn?psIdx:null};
@@ -1139,7 +1112,7 @@ if(monitor){
       show(m.view,m.id);
       $('#scene').classList.remove('on');
     }
-    if(m.view==='story'&&(studio.mode!==m.lens||studio.spot!==m.spot))studio.select(m.lens,m.spot);
+    if(m.view==='story'&&(studio.mode!==m.lens||studio.spot!==m.spot||studio.near!==!!m.near))studio.select(m.lens,m.spot,m.near);
     if(m.view==='home')studio.mark(m.viewed);
     if(studio.end!==m.end)studio.timer(m.end);
     if(m.poll){
@@ -1167,7 +1140,16 @@ setupScreen({
       if([0,5,10,15].includes(a.minutes))studio.timer(a.minutes?Date.now()+a.minutes*60000:0);
       return;
     }
-    if(a.type==='lens'&&cur.view==='story'&&cur.id===a.id){studio.select(a.lens,a.spot);return;}
+    if(a.type==='present'&&Object.hasOwn(byId,a.id)&&Number.isInteger(a.lens)&&a.lens>=0&&a.lens<8){
+      if(a.from!==snapshot().since)return;
+      dismiss();
+      if(cur.view!=='story'||cur.id!==a.id){
+        history.pushState(null,'','#'+a.id);
+        show('story',a.id);
+      }
+      studio.select(a.lens,a.spot,a.near);
+      return;
+    }
     if(a.type==='blank'){blank(true);return;}
     if(a.type==='return'){
       if($('#blank').classList.contains('on'))blank(false);

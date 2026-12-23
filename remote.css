@@ -110,3 +110,27 @@ button:active:not(:disabled){transform:scale(.97)}
 #views button,#lobbyControls .pad button{padding:.35rem .1rem;font-size:clamp(.65rem,3vw,.89rem);min-height:46px}
 #views button[aria-pressed=true]{color:#08171d;background:#80e7c4}
 #lobbyControls .pri{width:100%}
+.review #stage>:is(#transport,#shortcuts,#resume,#lobbyControls,#showPoll,#pollTools,#notes,#discuss,.extra){display:none!important}
+.review #monitorMode{color:#ffda8b}
+.review #mirror{box-shadow:0 0 0 2px #e7b961}
+.review #views button[aria-pressed=true],#zoomChoice button[aria-pressed=true]{background:#ffda8b;color:#0b1521}
+#privateInfo{margin:1rem 0;font-size:1rem;line-height:1.35}
+#takeName{font-weight:700;color:#ffda8b;margin-bottom:.35rem}
+#takeText{color:#e2ecf6;max-height:5.6rem;overflow:auto}
+.review #showing{border-left:3px solid #61d7ba;margin:.9rem 0;padding:.1rem .7rem}
+.review #context:before{content:'Live · '}
+.review #currentTitle{font-size:.86rem;color:#c1cedc;margin-top:.17rem}
+.takeRow{display:grid;grid-template-columns:1fr 1.8fr;gap:.45rem;margin-top:.8rem}
+.takeRow button{font-size:.92rem;padding:.75rem .4rem;min-height:3.3rem}
+#geoSpot{width:100%;margin-top:.25rem;font-size:1rem}
+#zoomChoice{grid-template-columns:1fr 1fr}
+#takeControls{position:sticky;bottom:calc(5.2rem + env(safe-area-inset-bottom));background:#0b141f;padding:.25rem 0 .45rem}
+#geoSpot{color-scheme:dark;min-height:44px;background:#102234;color:#f5fbff;border:1px solid #425769;border-radius:.7rem;padding:.65rem}
+#expandPreview{display:none;position:absolute;right:.3rem;bottom:.3rem;background:#081925ed;color:white;border:1px solid #fff8;border-radius:50%;width:2.6rem;height:2.6rem;font-size:1.55rem;padding:0;line-height:1}
+.review #expandPreview{display:block}
+body.enlarged{overflow:hidden}
+.enlarged #mirror{position:fixed;left:50%;top:50%;width:min(97vw,171vh);transform:translate(-50%,-50%);z-index:110;box-shadow:0 0 0 2px #e7b961,0 0 0 150vmax #04101a}
+.enlarged #expandPreview{right:.55rem;bottom:.55rem}
+@media (orientation:portrait){
+ .enlarged #mirror{width:min(94dvh,168vw);transform:translate(-50%,-50%) rotate(90deg)}
+}

@@ -70,3 +70,53 @@
 #story .isl{padding:.75rem 1rem}
 #story .blk h3{margin-bottom:.4rem}
 }
+#mapwrap image{pointer-events:none;filter:saturate(.7) brightness(.92)}
+#mapwrap svg.terrain path.c:not(.hl){fill:#092e3d20;stroke:#0c2434;stroke-width:.4}
+#story .opening{grid-template-columns:45fr 55fr;gap:0;align-items:stretch;overflow:hidden;border-radius:1.55rem;background:linear-gradient(115deg,#112a36,#0c1926);box-shadow:inset 0 0 0 1px #ffffff12}
+.opening figure{position:relative;min-width:0;min-height:0;margin:0}
+.opening figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.opening figcaption{position:absolute;inset:auto 0 0;padding:4rem 1.7rem 1.4rem;background:linear-gradient(transparent,#030e19e6);font-size:.98rem}
+.opening a{color:#c4d5df;text-decoration:none}
+.opening a:hover{text-decoration:underline}
+.openingText{display:flex;flex-direction:column;justify-content:center;align-items:start;padding:2vh 4.2vw;gap:3.6vh}
+.openingText h1{color:#e4edf3;font-size:min(2.15vw,4vh);font-weight:550;line-height:1.24;text-wrap:balance}
+.openingText p{font:700 min(3.1vw,5.6vh)/1.2 Poppins,Inter,sans-serif;letter-spacing:-.03em;color:#fff;text-wrap:balance}
+.openingText p:before{content:'';display:block;width:3.6rem;height:.22rem;background:#71debb;margin-bottom:3.6vh}
+.openingText a{font-size:1.06rem}
+body:hover .nav-arrow.show:not(:hover){opacity:.25}
+.lenses{gap:.15rem}
+.lenses button{border:0;background:transparent;color:#9eb4c3}
+.lenses button[aria-pressed=true]{background:#1b3d40;color:#98fada}
+.lens2{background:radial-gradient(ellipse at center,#164060,#051420 67%,#050e17);isolation:isolate}
+.planet,.orbit,.orbit canvas{position:absolute;inset:0;width:100%;height:100%}
+.orbit canvas{filter:drop-shadow(0 0 .4rem #60cfffaa) drop-shadow(0 0 2.4rem #389deb66)}
+.orbit{animation:land .82s cubic-bezier(.15,.7,.25,1)}
+@keyframes land{from{transform:scale(.88);opacity:.2}}
+.geoLabel{position:absolute;width:.9rem;height:.9rem;transform:translate(-50%,-50%);background:#ffd47c;box-shadow:0 0 0 .4rem #f7c75852,0 0 1rem #000;border:2px solid #fff9d8;border-radius:50%}
+.geoLabel b{position:absolute;top:calc(-.85rem + var(--shift));left:1.7rem;white-space:nowrap;font-size:1.16rem;padding:.54rem .8rem;background:#06131ff2;border:1px solid #f4d29399;border-radius:.5rem;color:white}
+.geoLabel.west b{left:auto;right:1.7rem}
+.mapSwitch{position:absolute;right:2rem;top:2rem;z-index:2}
+.mapSwitch button{background:#102637;color:#d9fff3;padding:.75rem 1.3rem;border:1px solid #7ae9c877;border-radius:2rem;font-size:1rem}
+.lens2 .caption{max-width:73%;font-size:1.08rem;bottom:1.2rem}
+.edition .atlasCredit{position:absolute;right:2rem;bottom:1.8rem;font-size:.88rem;color:#c4d4de}
+.evidence .method{font-size:1rem;color:#83ecc6}
+.lens7{padding:2.6vw}
+.lens7 h2{font-size:min(2.8vw,5.1vh)}
+.lens7 .entry{margin:1rem 0}
+.lens7 p{margin:.5rem 0 0;line-height:1.1}
+@media(max-width:900px),(max-aspect-ratio:5/4){
+ #story .opening{grid-template-columns:1fr}
+ .opening figure{height:30vh}
+ .openingText{padding:2rem 1.5rem;gap:1.25rem}
+ .openingText h1,.lens7 h2{font-size:1.45rem}
+ .openingText p{font-size:1.7rem}
+ .openingText p:before{margin-bottom:1.3rem}
+ .edition .atlasCredit{bottom:.45rem;right:.8rem}
+ .lens2 .eyebrow{display:none}
+ .lens2 .caption{left:.65rem;bottom:1.8rem;max-width:94%;font-size:.88rem}
+ .lens2 .geoLabel b{font-size:.84rem}
+ .lens7{padding:1.5rem}
+}
+@media(prefers-reduced-motion:reduce){.orbit{animation:none}}
+.quote figcaption a{color:inherit;text-decoration:none}
+.review .nav-arrow{display:none}

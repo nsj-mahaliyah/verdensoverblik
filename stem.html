@@ -48,7 +48,7 @@ h1{font:800 1.75rem/1.1 Poppins,sans-serif}
 </main>
 <script src="config.js?v=20261223b"></script>
 <script src="assets/supabase.js"></script>
-<script src="data.js?v=20261223b"></script>
+<script src="data.js?v=20261223c"></script>
 <script>
 (function(){
 const D=window.VO, CFG=window.VO_CONFIG||{}, POLL=D.pollId||D.month;
@@ -68,26 +68,31 @@ $("#list").innerHTML=L.map(r=>`<button disabled class="opt" style="--c:${COL[r.s
   <span class="tx"><span class="ct">${NAME[r.s.cat]}</span><b>${esc(r.s.title)}</b>
   <span class="bar"><span style="width:0%"></span></span><span class="pct">0 %</span></span></button>`).join("");
 function msg(t,cls){ const m=$("#msg"); m.textContent=t; m.className="msg "+(cls||""); }
+let connected=false;
 function paint(){
   const ids=L.map(r=>r.s.id), tot=ids.reduce((a,i)=>a+(votes[i]||0),0), max=Math.max(1,...ids.map(i=>votes[i]||0));
   document.querySelectorAll(".opt").forEach(b=>{ const id=b.dataset.id, v=votes[id]||0;
     b.querySelector(".bar span").style.width=(tot?v/max*100:0)+"%";
     b.querySelector(".pct").textContent=(tot?Math.round(v/tot*100):0)+" % · "+v+(v===1?" stemme":" stemmer");
-    b.classList.toggle("mine",id===mine); b.disabled = !st.open; });
+    b.classList.toggle("mine",id===mine); b.disabled = !connected||!st.open; });
   $("#app").classList.toggle("voted",!!mine);
   $("#app").classList.toggle("closed",!st.open && !mine);
+  if(!connected){msg("Afventer forbindelse til afstemningen …","wait");return;}
   if(mine && st.open) msg("Tak – din stemme er talt. Tryk på en anden sag, hvis du vil skifte.","ok");
   else if(mine) msg("Tak – din stemme er talt. Afstemningen er lukket.","ok");
   else if(!st.open) msg("Afstemningen er lukket. Siden opdateres automatisk, hvis den åbner.","wait");
   else msg("Afstemningen er åben – tryk på en sag.","open");
 }
 async function syncState(){
-  const {data}=await sb.from("vo_state").select("open,round").eq("poll",POLL).maybeSingle();
+  const {data,error}=await sb.from("vo_state").select("open,round").eq("poll",POLL).maybeSingle();
+  connected=!error; if(!connected){paint();return;}
   const ns=data||{open:false,round:1}; const rc=ns.round!==st.round;
   st=ns; if(rc){ votes={}; } loadMine(); paint(); if(rc||mine) syncVotes();
 }
 async function syncVotes(){
-  const {data}=await sb.from("votes").select("story").eq("poll",POLL).eq("round",st.round).limit(5000);
+  const round=st.round;
+  const {data,error}=await sb.from("votes").select("story").eq("poll",POLL).eq("round",st.round).limit(5000);
+  if(error||round!==st.round)return;
   votes={}; (data||[]).forEach(r=>{votes[r.story]=(votes[r.story]||0)+1}); paint();
 }
 if(!CFG.supabaseUrl||!CFG.supabaseAnonKey||!window.supabase){ msg("Afstemningen er ikke sat op endnu.","err"); return; }
@@ -103,12 +108,12 @@ sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);
   document.addEventListener("visibilitychange",()=>{ if(!document.hidden) syncState(); });
 })();
 document.addEventListener("click",async e=>{
-  const b=e.target.closest(".opt"); if(!b||busy||!st.open) return;
+  const b=e.target.closest(".opt"); if(!b||busy||!connected||!st.open) return;
   const id=b.dataset.id;
   if(id===mine) return;
-  busy=true;
+  busy=true;const round=st.round;
   const {error}=await sb.rpc("vo_vote",{p_poll:POLL,p_round:st.round,p_story:id,p_device:dev});
-  busy=false;
+  busy=false; if(round!==st.round)return;
   if(error){
     await syncState(); if(!st.open) paint(); else msg("Stemmen kunne ikke sendes – prøv igen.","err");
     return; }

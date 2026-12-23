@@ -19,3 +19,7 @@ Se [startvejledningen](START-HER.md) for privat parring, telefonstyring og spør
 - `places.js` bruger Natural Earth 110m med samme projektion som kortet. Placeringer er omtrentlige. Enkelte byer er tilføjet manuelt. Se også `src/pins.mjs`.
 - `assets/` indeholder lokale skrifttyper, supabase-js 2.121.0 og qrcode-generator 2.0.4. Licenser følger med.
 - Test med en kørende lokal server og Python med playwright, Pillow, zxing-cpp og Playwright Chromium. Kør `python tests/meeting.py`. Miljøvariablerne CHROMIUM og SHOTS kan angive browsersti og en eksisterende billedmappe. Testen bruger loopback og simulerede spørgsmål uden adgang til den rigtige database.
+
+## Kort og kildelæsning
+
+Den interaktive globus i `globe.js` anvender Natural Earth I 1:50m med skyggerelief (NE1_50M_SR_W), World Atlas 50m, D3 Geo og topojson-client. Se [metoden](metode.html) og [licenser](assets/geo-LICENSE.txt). Globussen har et lokalt SVG-kort som reserve. Ved månedsskift skal kildehenvisninger, stedmarkører, årstal og roller kontrolleres sammen med sagerne.

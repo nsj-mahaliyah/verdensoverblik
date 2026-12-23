@@ -50,8 +50,9 @@ a{color:#7FF0BE}
     </header>
     <fieldset id="controls" disabled>
       <div id="stage">
-        <div class="monitorLabel"><span>PÅ STORSKÆRMEN</span><span id="duration" title="Tid på denne visning">00:00</span></div>
-        <div id="mirror"><iframe title="Miniature af storskærm" tabindex="-1" inert></iframe></div>
+        <div class="monitorLabel"><span id="monitorMode">PÅ STORSKÆRMEN</span><span id="duration" title="Tid på denne visning">00:00</span></div>
+        <div id="mirror"><iframe title="Miniature af storskærm" tabindex="-1" inert></iframe><button type="button" id="expandPreview" aria-label="Forstør forhåndsvisning" aria-expanded="false">⤢</button></div>
+        <div id="privateInfo" hidden><div id="takeName"></div><div id="takeText"></div></div>
         <div id="showing"><div id="context"></div><h2 id="currentTitle"></h2></div>
         <button data-command="return" id="resume" class="pri" hidden></button>
         <div id="lobbyControls" hidden>
@@ -60,6 +61,10 @@ a{color:#7FF0BE}
         </div>
         <div id="views" hidden></div>
         <select id="geoSpot" aria-label="Fremhæv et sted på kortet" hidden><option value="">Vis alle sagens lande</option></select>
+        <div id="takeControls" hidden>
+          <div class="pad" id="zoomChoice"><button id="far">Globus</button><button id="near">Nærkort</button></div>
+          <div class="takeRow"><button id="discard">Annuller</button><button id="present" class="pri">Vis på storskærm</button></div>
+        </div>
         <div id="transport">
           <button data-command="prev" aria-label="Forrige"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Forrige</button>
           <button data-command="next" class="pri"><span><small>NÆSTE</small><span id="nextTitle"></span></span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -80,7 +85,7 @@ a{color:#7FF0BE}
         <button id="discuss" hidden>Forbered sagens debatspørgsmål</button>
         <details class="extra"><summary>Flere skærmvalg</summary>
           <div class="pad"><button data-command="start">Åbning</button>
-          <button data-command="afslutning">Hovedpointer</button></div>
+          <button data-command="afslutning">Afrunding</button></div>
           <div class="pad" id="regions"></div>
         </details>
       </div>
@@ -91,7 +96,7 @@ a{color:#7FF0BE}
       </div>
       <details class="card" id="editor" open><summary>Privat kladde</summary>
         <label>Hent indhold fra en sag<select id="storyChoice"><option value="">Vælg en af månedens sager</option></select></label>
-        <button id="showStory" disabled>Vis hele sagen</button>
+        <button id="showStory" disabled>Se sagen privat</button>
         <div class="pad">
           <label>Emne<select id="topic"><option>Åbent spørgsmål</option><option>Islam</option><option>Politik</option><option>Samfund</option><option>Andet</option></select></label>
           <label>Kort<select id="place"><option value="">Uden sted</option></select></label>
@@ -150,7 +155,7 @@ a{color:#7FF0BE}
 </main>
 <script src="config.js?v=20261223b"></script>
 <script src="assets/supabase.js"></script>
-<script src="data.js?v=20261223b"></script>
+<script src="data.js?v=20261223c"></script>
 <script src="link.js"></script><script src="places.js"></script><script src="remote.js"></script>
 <script>
 (function(){
