@@ -1,7 +1,7 @@
 /* Månedens Verdensoverblik – virker uden internet.
    HTML/JS hentes friskt når der er net (så månedens opdatering slår igennem), ellers fra gemt kopi.
    Billeder og skrifttyper gemmes og vises fra gemt kopi. */
-const VERSION = "vo-2026-12-v5";
+const VERSION = "vo-2026-12-v6";
 const CORE = [
   "studio.css",
   "studio.js",

@@ -30,6 +30,7 @@ with sync_playwright() as pw:
         return zxingcpp.read_barcode(image).text
 
     screen.goto('http://localhost:8787/?lokal')
+    expect(screen.locator('#intro .drift svg.terrain image')).to_be_visible()
     snap(screen,'aabning')
     screen.click('.start')
     snap(screen,'kort')

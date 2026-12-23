@@ -30,6 +30,14 @@ window.createStudio=({D,esc,img,QRASK,monitor})=>{
   intro.querySelector('.start').textContent='Start møde  →';
   intro.querySelector('div').className='welcome';
   intro.insertAdjacentHTML('afterbegin','<div class="drift">'+base+'</div>');
+  // Keep the coastline in the visible SVG while the overview is hidden.
+  const backdrop=intro.querySelector('.drift svg');
+  const coast=$('#coasts').cloneNode(true);
+  coast.id='welcomeCoasts';
+  const relief=$('#mapwrap image').cloneNode();
+  relief.setAttribute('clip-path','url(#welcomeCoasts)');
+  relief.addEventListener('load',()=>backdrop.classList.add('terrain'));
+  backdrop.prepend(coast,relief);
   intro.insertAdjacentHTML('beforeend',`<aside class="lobby"><div id="dates"></div><strong id="until"></strong>
     <div class="agenda">01　Verdensoverblik<br>02　Afstemning og debat<br>03　Spørgsmål fra salen</div>
     <div class="invite"><div>${QRASK}</div><span>Stil dit spørgsmål<small>Scan med kameraet</small></span></div></aside>
