@@ -79,7 +79,7 @@ window.VO = {
       "actors": [
         "275"
       ],
-      "img": "gaza.jpg",
+      "img": "dec-palaestina-2027.jpg",
       "title": "Gaza og Vestbredden: FN søger 4,6 mia. dollar",
       "hook": "Hvilket ansvar har vi for familierne i Gaza og på Vestbredden, når nøden varer ved?",
       "date": "22. december",
@@ -114,7 +114,14 @@ window.VO = {
       },
       "debate": "Hvilket ansvar har vi for familierne i Gaza og på Vestbredden, når nøden varer ved?",
       "source": "UN News",
-      "url": "https://news.un.org/en/story/2026/12/1169046"
+      "url": "https://news.un.org/en/story/2026/12/1169046",
+      "photo": {
+        "title": "Gaza by, 2023",
+        "author": "WAFA / APAimages",
+        "url": "https://commons.wikimedia.org/wiki/File:Damage_in_Gaza_Strip_during_the_October_2023_-_29.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
     },
     {
       "id": "libanon-unifil",
@@ -124,7 +131,7 @@ window.VO = {
         "422",
         "376"
       ],
-      "img": "israel.jpg",
+      "img": "dec-libanon-unifil.jpg",
       "title": "Libanon: FN-styrkens mandat udløber",
       "hook": "Hvem skal beskytte familier i det sydlige Libanon, når FN-styrken rejser?",
       "date": "21. december",
@@ -159,7 +166,14 @@ window.VO = {
       },
       "debate": "Hvem skal beskytte familier i det sydlige Libanon, når FN-styrken rejser?",
       "source": "UN News",
-      "url": "https://news.un.org/en/story/2026/12/1169041"
+      "url": "https://news.un.org/en/story/2026/12/1169041",
+      "photo": {
+        "title": "FN-køretøj i Sydlibanon, 1998",
+        "author": "H. Dahlmo",
+        "url": "https://commons.wikimedia.org/wiki/File:Sisu_XA-180.jpg",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5/"
+      }
     },
     {
       "id": "iran-rettigheder",
@@ -168,7 +182,7 @@ window.VO = {
       "actors": [
         "364"
       ],
-      "img": "icc.jpg",
+      "img": "dec-iran-rettigheder.jpg",
       "title": "FN-undersøgere advarer om øget undertrykkelse i Iran",
       "hook": "Hvordan fastholder vi kravet om retfærdighed, også når vi føler os tæt på den ene part?",
       "date": "23. december",
@@ -203,7 +217,14 @@ window.VO = {
       },
       "debate": "Hvordan fastholder vi kravet om retfærdighed, også når vi føler os tæt på den ene part?",
       "source": "UN News",
-      "url": "https://news.un.org/en/story/2026/12/1169062"
+      "url": "https://news.un.org/en/story/2026/12/1169062",
+      "photo": {
+        "title": "Evin-fængslet i Teheran, 2008",
+        "author": "Ehsan Iran",
+        "url": "https://commons.wikimedia.org/wiki/File:EvinHouseofDetention_%28cropped%29.jpg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+      }
     },
     {
       "id": "sudan-flugt",
@@ -212,7 +233,7 @@ window.VO = {
       "actors": [
         "729"
       ],
-      "img": "trivsel.jpg",
+      "img": "dec-sudan-flugt.jpg",
       "title": "Sudan: Over 378.000 på flugt i Blå Nil",
       "hook": "Hvordan sikrer vi, at Sudan også får plads i vores indsamlinger og samtaler?",
       "date": "23. december",
@@ -247,7 +268,14 @@ window.VO = {
       },
       "debate": "Hvordan sikrer vi, at Sudan også får plads i vores indsamlinger og samtaler?",
       "source": "UN News",
-      "url": "https://news.un.org/en/story/2026/12/1169061"
+      "url": "https://news.un.org/en/story/2026/12/1169061",
+      "photo": {
+        "title": "Flygtningelejr i Tchad, 2023",
+        "author": "Henry Wilkins / VOA (videostill)",
+        "url": "https://commons.wikimedia.org/wiki/File:Screengrab_of_refugee_camp_from_Number_of_Refugees_Who_Fled_Sudan_for_Chad_Double_in_Week.jpg",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Screengrab_of_refugee_camp_from_Number_of_Refugees_Who_Fled_Sudan_for_Chad_Double_in_Week.jpg"
+      }
     },
     {
       "id": "ukraine-boern",
@@ -256,7 +284,7 @@ window.VO = {
       "actors": [
         "804"
       ],
-      "img": "trivsel.jpg",
+      "img": "dec-ukraine-boern.jpg",
       "title": "Børn i Ukraine går i skole under jorden",
       "hook": "Hvad har børn brug for ud over fysisk sikkerhed, når krig bliver hverdag?",
       "date": "22. december",
@@ -291,7 +319,14 @@ window.VO = {
       },
       "debate": "Hvad har børn brug for ud over fysisk sikkerhed, når krig bliver hverdag?",
       "source": "UN News",
-      "url": "https://news.un.org/en/story/2026/12/1169054"
+      "url": "https://news.un.org/en/story/2026/12/1169054",
+      "photo": {
+        "title": "Undervisning i Kharkivs metro, 2023",
+        "author": "Ministry of Internal Affairs of Ukraine",
+        "url": "https://commons.wikimedia.org/wiki/File:School_lessons_in_Kharkiv_Metro_during_Russian_invasion%2C_2023-09-04_%2807%29.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
     },
     {
       "id": "kenya-ebola",
@@ -300,7 +335,7 @@ window.VO = {
       "actors": [
         "404"
       ],
-      "img": "drikkevand.jpg",
+      "img": "dec-kenya-ebola.jpg",
       "title": "Kenya erklærer ebolaudbruddet afsluttet",
       "hook": "Hvordan taler vi om smitte uden at gøre en hel befolkningsgruppe til syndebuk?",
       "date": "23. december",
@@ -335,7 +370,14 @@ window.VO = {
       },
       "debate": "Hvordan taler vi om smitte uden at gøre en hel befolkningsgruppe til syndebuk?",
       "source": "UN News",
-      "url": "https://news.un.org/en/story/2026/12/1169060"
+      "url": "https://news.un.org/en/story/2026/12/1169060",
+      "photo": {
+        "title": "Ebolavirus, farvelagt elektronmikrofoto",
+        "author": "CDC / Cynthia Goldsmith",
+        "url": "https://commons.wikimedia.org/wiki/File:Ebola_virus_virion.jpg",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Ebola_virus_virion.jpg"
+      }
     },
     {
       "id": "letland",
@@ -345,7 +387,7 @@ window.VO = {
         "208",
         "428"
       ],
-      "img": "screening.jpg",
+      "img": "dec-letland.jpg",
       "title": "Danske soldater i Letland: Hvad er opgaven?",
       "hook": "Hvilke spørgsmål bør vi som borgere stille til Danmarks militære engagement i Baltikum?",
       "date": "9. december",
@@ -380,7 +422,14 @@ window.VO = {
       },
       "debate": "Hvilke spørgsmål bør vi som borgere stille til Danmarks militære engagement i Baltikum?",
       "source": "Statsministeriet",
-      "url": "https://stm.dk/presse/pressemeddelelser/2026/statsministeren-besoeger-de-danske-styrker-i-letland/"
+      "url": "https://stm.dk/presse/pressemeddelelser/2026/statsministeren-besoeger-de-danske-styrker-i-letland/",
+      "photo": {
+        "title": "NATO-øvelse i Letland, 2024",
+        "author": "Saeima",
+        "url": "https://commons.wikimedia.org/wiki/File:CROPPED_VERSION_OF_Daiga_Mieri%C5%86a_apmekl%C4%93_NATO_daudznacion%C4%81l%C4%81s_brig%C4%81des_m%C4%81c%C4%ABbu_paraugdemonstr%C4%93jumus_2024.gada_14.novembris_-_11.jpg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+      }
     },
     {
       "id": "offentlig-saldo",
@@ -389,7 +438,7 @@ window.VO = {
       "actors": [
         "208"
       ],
-      "img": "fed.jpg",
+      "img": "dec-offentlig-saldo.jpg",
       "title": "Det offentlige fik et overskud på 15,5 mia. kr.",
       "hook": "Hvilke behov bør komme først, når politikerne diskuterer økonomisk råderum?",
       "date": "21. december",
@@ -424,7 +473,14 @@ window.VO = {
       },
       "debate": "Hvilke behov bør komme først, når politikerne diskuterer økonomisk råderum?",
       "source": "Danmarks Statistik",
-      "url": "https://www.dst.dk/nyt/52503"
+      "url": "https://www.dst.dk/nyt/52503",
+      "photo": {
+        "title": "Christiansborg, 2014",
+        "author": "Julian Herzog",
+        "url": "https://commons.wikimedia.org/wiki/File:Christiansborg_Slot_Copenhagen_2014_01.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
     },
     {
       "id": "forbrugertillid",
@@ -433,7 +489,7 @@ window.VO = {
       "actors": [
         "208"
       ],
-      "img": "benzin.jpg",
+      "img": "dec-forbrugertillid.jpg",
       "title": "Danskerne ser lidt lysere på økonomien",
       "hook": "Hvordan gør vi det lettere at bede om økonomisk hjælp uden at miste ansigt?",
       "date": "21. december",
@@ -468,7 +524,14 @@ window.VO = {
       },
       "debate": "Hvordan gør vi det lettere at bede om økonomisk hjælp uden at miste ansigt?",
       "source": "Danmarks Statistik",
-      "url": "https://www.dst.dk/nyt/53360"
+      "url": "https://www.dst.dk/nyt/53360",
+      "photo": {
+        "title": "Indkøbsvogn, 2020",
+        "author": "Christian Naccarato",
+        "url": "https://www.pexels.com/photo/a-shopping-cart-in-a-grocery-store-4124939/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/"
+      }
     },
     {
       "id": "hilleroed-job",
@@ -477,7 +540,7 @@ window.VO = {
       "actors": [
         "208"
       ],
-      "img": "nojsomhed.jpg",
+      "img": "dec-hilleroed-job.jpg",
       "title": "Hillerød topper listen over jobvækst",
       "hook": "Hvordan hjælper vi unge uden et netværk ind på de lokale arbejdspladser?",
       "date": "15. december",
@@ -512,7 +575,14 @@ window.VO = {
       },
       "debate": "Hvordan hjælper vi unge uden et netværk ind på de lokale arbejdspladser?",
       "source": "Hillerød Kommune",
-      "url": "https://www.hillerod.dk/nyheder-og-fakta/nyheder/2026/hillerod-topper-listen-over-jobvaekst-i-danmark/"
+      "url": "https://www.hillerod.dk/nyheder-og-fakta/nyheder/2026/hillerod-topper-listen-over-jobvaekst-i-danmark/",
+      "photo": {
+        "title": "Hillerød ved Slotssøen, 2012",
+        "author": "Андрей Романенко",
+        "url": "https://commons.wikimedia.org/wiki/File:Monument_to_Frederik_VII_in_front_of_Frederiksborg_Castle.JPG",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
     },
     {
       "id": "akutteam",
@@ -521,7 +591,7 @@ window.VO = {
       "actors": [
         "208"
       ],
-      "img": "nojsomhed.jpg",
+      "img": "dec-akutteam.jpg",
       "title": "Nyt ansvar for akut hjælp i hjemmet",
       "hook": "Hvem hjælper en ældre nabo med at forstå et brev om ændringer i plejen?",
       "date": "22. december",
@@ -556,7 +626,14 @@ window.VO = {
       },
       "debate": "Hvem hjælper en ældre nabo med at forstå et brev om ændringer i plejen?",
       "source": "Rudersdal Kommune",
-      "url": "https://rudersdal.dk/nyheder/akutteamet-har-flyttet-behandlingen-hjem-i-borgernes-stuer"
+      "url": "https://rudersdal.dk/nyheder/akutteamet-har-flyttet-behandlingen-hjem-i-borgernes-stuer",
+      "photo": {
+        "title": "Sundhedspersonale, 2021",
+        "author": "Tima Miroshnichenko",
+        "url": "https://www.pexels.com/photo/a-person-holding-a-stethoscope-8376307/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/"
+      }
     },
     {
       "id": "skodsborgvej",
@@ -565,7 +642,7 @@ window.VO = {
       "actors": [
         "208"
       ],
-      "img": "benzin.jpg",
+      "img": "dec-skodsborgvej.jpg",
       "title": "Ny plan på vej for Skodsborgvej",
       "hook": "Hvis vores børn og ældre skulle vælge, hvor ville de så gøre vejen tryggere?",
       "date": "18. december",
@@ -600,7 +677,14 @@ window.VO = {
       },
       "debate": "Hvis vores børn og ældre skulle vælge, hvor ville de så gøre vejen tryggere?",
       "source": "Rudersdal Kommune",
-      "url": "https://rudersdal.dk/nyheder/paa-vej-mod-en-tryggere-og-groennere-skodsborgvej"
+      "url": "https://rudersdal.dk/nyheder/paa-vej-mod-en-tryggere-og-groennere-skodsborgvej",
+      "photo": {
+        "title": "Dansk cykelkryds, 2011",
+        "author": "heb @ Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Danish_bikelanes_in_intersection.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
     },
     {
       "id": "usa-iran",
@@ -611,7 +695,7 @@ window.VO = {
         "376",
         "364"
       ],
-      "img": "midtvejsvalg.jpg",
+      "img": "dec-usa-iran.jpg",
       "title": "Trump om Iran: Ingen nye angreb planlagt lige nu",
       "hook": "Hvordan kan vi vurdere et løfte om tilbageholdenhed, når civile stadig er udsatte?",
       "date": "23. december",
@@ -646,7 +730,14 @@ window.VO = {
       },
       "debate": "Hvordan kan vi vurdere et løfte om tilbageholdenhed, når civile stadig er udsatte?",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o"
+      "url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o",
+      "photo": {
+        "title": "Donald Trump, 2016",
+        "author": "Gage Skidmore",
+        "url": "https://commons.wikimedia.org/wiki/File:Donald_Trump_by_Gage_Skidmore_5.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
     },
     {
       "id": "usa-fond",
@@ -655,7 +746,7 @@ window.VO = {
       "actors": [
         "840"
       ],
-      "img": "icc.jpg",
+      "img": "dec-usa-fond.jpg",
       "title": "Trumps biblioteksfond vil købe historisk bygning",
       "hook": "Hvilke krav bør gælde, når en magthaver har forbindelse til begge sider af en handel?",
       "date": "22. december",
@@ -690,7 +781,14 @@ window.VO = {
       },
       "debate": "Hvilke krav bør gælde, når en magthaver har forbindelse til begge sider af en handel?",
       "source": "BBC News",
-      "url": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo"
+      "url": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo",
+      "photo": {
+        "title": "Røde Kors i Washington, 2008",
+        "author": "APK",
+        "url": "https://commons.wikimedia.org/wiki/File:American_Red_Cross_headquarters.JPG",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
     },
     {
       "id": "usa-banker",
@@ -699,7 +797,7 @@ window.VO = {
       "actors": [
         "840"
       ],
-      "img": "fed.jpg",
+      "img": "dec-usa-banker.jpg",
       "title": "USA fastholder ekstra kapitalkrav til storbanker",
       "hook": "Hvem bør bære risikoen, når en stor bank tjener på at tage chancer?",
       "date": "21. december",
@@ -734,7 +832,14 @@ window.VO = {
       },
       "debate": "Hvem bør bære risikoen, når en stor bank tjener på at tage chancer?",
       "source": "Federal Reserve",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm"
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+      "photo": {
+        "title": "Federal Reserve, Washington, 2011",
+        "author": "Federal Reserve",
+        "url": "https://commons.wikimedia.org/wiki/File:Eccles_Building_%2826088200676%29.jpg",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Eccles_Building_%2826088200676%29.jpg"
+      }
     },
     {
       "id": "kina-chip",
@@ -744,7 +849,7 @@ window.VO = {
         "156",
         "840"
       ],
-      "img": "eksport.jpg",
+      "img": "dec-kina-chip.jpg",
       "title": "USA’s chipforslag kan ramme Kinas AI-industri",
       "hook": "Hvem mærker det i hverdagen, når stormagter begrænser adgangen til teknologi?",
       "date": "23. december",
@@ -779,7 +884,14 @@ window.VO = {
       },
       "debate": "Hvem mærker det i hverdagen, når stormagter begrænser adgangen til teknologi?",
       "source": "South China Morning Post",
-      "url": "https://www.scmp.com/economy/china-economy/article/3379143/new-cold-war-ai-how-us-chip-bill-could-threaten-trade-truce-prompt-chinese-response"
+      "url": "https://www.scmp.com/economy/china-economy/article/3379143/new-cold-war-ai-how-us-chip-bill-could-threaten-trade-truce-prompt-chinese-response",
+      "photo": {
+        "title": "Computerchip, 2019",
+        "author": "Jimmy Chan",
+        "url": "https://www.pexels.com/photo/chipset-computer-cyber-hardware-2105927/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/"
+      }
     },
     {
       "id": "kina-mineraler",
@@ -789,7 +901,7 @@ window.VO = {
         "156",
         "392"
       ],
-      "img": "handel.jpg",
+      "img": "dec-kina-mineraler.jpg",
       "title": "Kina giver bøder for eksport af gallium",
       "hook": "Hvilket ansvar har en virksomhed, når det er dyrt at overholde reglerne?",
       "date": "23. december",
@@ -824,7 +936,14 @@ window.VO = {
       },
       "debate": "Hvilket ansvar har en virksomhed, når det er dyrt at overholde reglerne?",
       "source": "South China Morning Post",
-      "url": "https://www.scmp.com/economy/global-economy/article/3379150/china-imposes-hefty-fines-japanese-firms-illegal-critical-mineral-exports"
+      "url": "https://www.scmp.com/economy/global-economy/article/3379150/china-imposes-hefty-fines-japanese-firms-illegal-critical-mineral-exports",
+      "photo": {
+        "title": "Galliumkrystaller, 2004",
+        "author": "foobar",
+        "url": "https://commons.wikimedia.org/wiki/File:Gallium_crystals.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
     },
     {
       "id": "kina-parkinson",
@@ -834,7 +953,7 @@ window.VO = {
         "156",
         "840"
       ],
-      "img": "eksport.jpg",
+      "img": "dec-kina-parkinson.jpg",
       "title": "Kinesisk Parkinson-behandling må testes i USA",
       "hook": "Hvad bør vi tjekke, før vi deler en lovende nyhed med en syg slægtning?",
       "date": "23. december",
@@ -869,7 +988,14 @@ window.VO = {
       },
       "debate": "Hvad bør vi tjekke, før vi deler en lovende nyhed med en syg slægtning?",
       "source": "South China Morning Post",
-      "url": "https://www.scmp.com/tech/tech-trends/article/3379154/experimental-parkinsons-therapy-built-alibaba-ai-model-cleared-us-clinical-trials"
+      "url": "https://www.scmp.com/tech/tech-trends/article/3379154/experimental-parkinsons-therapy-built-alibaba-ai-model-cleared-us-clinical-trials",
+      "photo": {
+        "title": "Laboratoriemikroskop, 2021",
+        "author": "Tima Miroshnichenko",
+        "url": "https://www.pexels.com/photo/a-white-microscope-9574397/",
+        "license": "Pexels",
+        "licenseUrl": "https://www.pexels.com/license/"
+      }
     }
   ]
 };

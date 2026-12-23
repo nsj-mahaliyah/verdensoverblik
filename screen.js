@@ -30,24 +30,29 @@ window.setupScreen = function({client,command,describe}){
     if(!candidate) return;
     const id=candidate;
     close();
-    let seq=0;
-    const update=()=> {
+    let seq=0, revision=0, sent="", lastSent=0;
+    const update=(force=false)=> {
       const connected=Date.now()-last<8000;
       button.classList.toggle('connected',connected);
       button.title=connected?'Telefon tilsluttet':'Venter på telefon';
-      control?.send({status:describe(),seq});
+      const state=describe();
+      const fingerprint=JSON.stringify({...state,elapsed:0});
+      if(!force && sent===fingerprint && Date.now()-lastSent<2500)return;
+      sent=fingerprint;
+      lastSent=Date.now();
+      control?.send({status:state.title,state,seq,revision:++revision});
     };
     last=0;
     control=open(id,client(),msg=>{
-      if(msg?.ping){ last=Date.now(); update(); }
+      if(msg?.ping){ last=Date.now(); update(true); }
       if(Number.isSafeInteger(msg?.seq) && msg.seq>seq && msg.action){
         seq=msg.seq;
         last=Date.now();
         command(msg.action);
-        setTimeout(update,100);
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{if(candidate===null && control)update(true);}));
       }
     });
-    heartbeat=setInterval(update,3000);
+    heartbeat=setInterval(update,220);
   };
   button.onclick=async()=>{
     reset();

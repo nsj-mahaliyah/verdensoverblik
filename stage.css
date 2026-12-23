@@ -115,3 +115,9 @@ body[data-view=home] .askmini{display:none}
 .op-foot a{color:#8ce4c7;text-underline-offset:.22em}
 .bigstat b{font-size:2.85rem}
 @media(max-width:700px){.bigstat{flex-wrap:wrap;gap:.45rem}.bigstat b{font-size:2.3rem}}
+.monitor *{animation:none!important;transition:none!important}
+.monitor #remote{display:none}
+.op-img .credit{font-size:.77rem;color:#c1cedd}
+.tile::before{background:linear-gradient(#050c1810 20%,#050c18dd 64%,#050c18 100%)}
+.keys a,.credit a{color:inherit}
+.op-img .credit{font-size:.77rem;line-height:1.15;right:1rem;text-align:right;max-width:93%}

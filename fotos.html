@@ -1,0 +1,22 @@
+<!doctype html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fotokilder · Verdensoverblik</title><link rel="stylesheet" href="assets/type.css">
+<style>
+body{background:#09131d;color:#eef6ff;font:16px/1.55 Inter,system-ui;margin:2rem auto;max-width:48rem;padding:0 1rem}
+a{color:#74e4bc}article{display:flex;align-items:center;gap:1rem;border-top:1px solid #293847;padding:1rem 0;scroll-margin:20vh}
+article:target{background:#153734}img{width:26%;aspect-ratio:1.35;object-fit:cover;border-radius:.5rem}h2{font-size:1.05rem;margin:0}p{color:#c7d4e5}small{display:block;color:#aac0d7}
+</style><a href="./#overblik">Verdensoverblik</a><h1>Fotokilder</h1>
+<p>Arkivfotos og illustrationsfotos viser sagens emne. Tid og sted kan afvige fra nyheden. Billederne er skaleret og komprimeret, og udsnittet afhænger af skærmen. Hvert foto følger den angivne licens.</p>
+<main></main><script src="data.js?v=20261223b"></script><script>
+for(const story of VO.stories){
+ const p=story.photo;
+ if(!p)continue;
+ const row=document.createElement('article');
+ row.id=story.id;
+ const img=new Image();img.src='img/sm/'+story.img;img.alt=p.title;
+ const info=document.createElement('div');
+ for(const [tag,text,href] of [['h2',story.title],['a',p.title,p.url],['small',p.author],['a',p.license,p.licenseUrl]]){
+  const node=document.createElement(tag);node.textContent=text;if(href)node.href=href;info.append(node);
+ }
+ row.append(img,info);document.querySelector('main').append(row);
+}
+</script></html>

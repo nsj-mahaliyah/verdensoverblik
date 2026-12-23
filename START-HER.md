@@ -10,8 +10,11 @@
 
 ## Under mødet
 
+- **Styring** viser en miniature af storskærmen. Brug pilene til at skifte sag. Åbn **Talepunkter** for at læse baggrund og debatspørgsmål privat på telefonen.
+- Under **Sager** kan du søge, filtrere og se, hvilke sager der allerede har været på skærmen. Find [fotokilder og licenser](fotos.html) før mødet, hvis du vil forklare, hvornår et arkivfoto er taget.
+
 - **Spørge-QR** er til publikum. Den åbner spørgesiden for december. Publikum kan også stille spørgsmål mundtligt.
-- På telefonen kan du skrive direkte i **Spørgsmål**. Vælg et emne og eventuelt et sted. Hent indhold fra en af månedens sager for at udfylde situation, baggrund og kilde. Et manuelt skrevet eller indsendt spørgsmål bevares, når du tilføjer en sag. Tjek altid den nye sammenhæng.
+- Åbn **Kladde** på telefonen, og skriv dit spørgsmål. Vælg et emne og eventuelt et sted. Hent indhold fra en af månedens sager for at udfylde situation, baggrund og kilde. Et manuelt skrevet eller indsendt spørgsmål bevares, når du tilføjer en sag. Tjek altid den nye sammenhæng.
 - Åbn **Fra salen** og log ind med den eksisterende adminkode for at se indsendte spørgsmål. **Forbered privat** kopierer teksten til din kladde uden at ændre køens status. **Godkend og vis** bruger det oprindelige banner med det samme. Brug kun denne knap, hvis teksten allerede er klar til publikum.
 - Gennemse den private kladde. Tryk **Vis spørgsmål** og derefter **Vis med baggrund**. Hold teksten kort til storskærmen. Tryk **Verdenskort** for at slutte drøftelsen. **Ryd kladde** ændrer kun telefonen.
 - Under **Flere skærmvalg** kan du vælge et område, åbning, afstemning, hovedpointer, pause eller sort skærm. Brug **Fortsæt** efter en pause. På computeren virker også Q for spørgekoden, Esc for at lukke spørgsmålet og B for sort skærm.

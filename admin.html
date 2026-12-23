@@ -44,21 +44,40 @@ a{color:#7FF0BE}
   <div class="top"><div><div class="kick" id="month">Styring</div><h1>Styring</h1></div><a href="./#afstemning" target="_blank" rel="noopener">Åbn storskærm ↗</a></div>
 
   <section id="desk" hidden>
-    <div id="connection" role="status"></div>
+    <header id="liveBar">
+      <div class="line"><strong>Verdensoverblik</strong><span id="connection" role="status"></span></div>
+      <button id="now" data-tab="stage"><span id="nowLabel">På storskærmen</span><strong id="nowTitle">Venter på skærmen</strong></button>
+    </header>
     <fieldset id="controls" disabled>
-      <div class="pad">
-        <button data-command="overblik" class="mapBtn">Verdenskort</button>
-        <button data-command="qr">Spørge-QR</button>
-        <button data-command="prev">← Forrige</button>
-        <button data-command="next">Næste →</button>
+      <div id="stage">
+        <div class="monitorLabel"><span>PÅ STORSKÆRMEN</span><span id="duration" title="Tid på denne visning">00:00</span></div>
+        <div id="mirror"><iframe title="Miniature af storskærm" tabindex="-1" inert></iframe></div>
+        <div id="showing"><div id="context"></div><h2 id="currentTitle"></h2></div>
+        <button data-command="return" id="resume" class="pri" hidden></button>
+        <div id="transport">
+          <button data-command="prev" aria-label="Forrige"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Forrige</button>
+          <button data-command="next" class="pri"><span><small>NÆSTE</small><span id="nextTitle"></span></span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div id="shortcuts">
+          <button data-command="overblik"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Kort</button>
+          <button data-command="qr"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4m-7 4h3m4-8v1m0 7h-1"/></svg>Spørge-QR</button>
+          <button data-command="pause"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>Pause</button>
+          <button data-command="blank"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 2 18 20"/></svg>Sort skærm</button>
+        </div>
+        <details id="notes" hidden><summary>Talepunkter</summary><div id="points"></div></details>
+        <button id="discuss" hidden>Forbered sagens debatspørgsmål</button>
+        <details class="extra"><summary>Flere skærmvalg</summary>
+          <div class="pad"><button data-command="start">Åbning</button><button data-command="afstemning">Afstemning</button>
+          <button data-command="afslutning">Hovedpointer</button></div>
+          <div class="pad" id="regions"></div>
+        </details>
       </div>
-      <details class="extra"><summary>Flere skærmvalg</summary>
-        <div class="pad"><button data-command="start">Åbning</button><button data-command="afstemning">Afstemning</button>
-        <button data-command="afslutning">Hovedpointer</button><button data-command="blank">Sort skærm</button>
-        <button data-command="pause">Pause</button><button data-command="return">Fortsæt</button></div>
-        <div class="pad" id="regions"></div>
-      </details>
-      <details class="card" id="editor" open><summary>Spørgsmål til salen</summary>
+      <div id="library" hidden>
+        <div class="line"><h2>Månedens sager</h2><span id="progress"></span></div>
+        <input type="search" id="find" placeholder="Søg efter emne, sted eller kilde" aria-label="Søg i sager">
+        <div id="filters"></div><div id="list"></div>
+      </div>
+      <details class="card" id="editor" open><summary>Privat kladde</summary>
         <label>Hent indhold fra en sag<select id="storyChoice"><option value="">Vælg en af månedens sager</option></select></label>
         <button id="showStory" disabled>Vis hele sagen</button>
         <div class="pad">
@@ -74,10 +93,16 @@ a{color:#7FF0BE}
         <button id="clear">Ryd kladde</button>
       </details>
     </fieldset>
+    <nav id="tabs" aria-label="Mødeleder">
+      <button data-tab="stage"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4m-5 0h10"/></svg>Styring</button>
+      <button data-tab="library"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>Sager</button>
+      <button data-tab="editor"><svg viewBox="0 0 24 24"><path d="M19 13v7H4V5h8M9 15l1-4L19 2l3 3-9 9z"/></svg>Kladde</button>
+      <button data-tab="hall"><svg viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4zm4 5h8m-8 4h5"/></svg>Fra salen<b id="inbox"></b></button>
+    </nav>
     <div role="status" id="receipt"></div>
   </section>
   <section class="card" id="login">
-    <h2>Log ind</h2>
+    <h2>Spørgsmål og afstemning</h2><p class="empty" id="pairHint">Vil du styre skærmen? Tryk Telefon på computeren, og scan QR-koden med mobilen.</p>
     <input id="code" type="password" inputmode="numeric" autocomplete="off" placeholder="Kode">
     <button class="pri" id="loginBtn">Log ind og slå notifikationer til</button>
     <div class="err" id="loginErr"></div>
@@ -111,9 +136,9 @@ a{color:#7FF0BE}
     <div class="err" id="err"></div>
   </div>
 </main>
-<script src="config.js?v=20261223a"></script>
+<script src="config.js?v=20261223b"></script>
 <script src="assets/supabase.js"></script>
-<script src="data.js?v=20261223a"></script>
+<script src="data.js?v=20261223b"></script>
 <script src="link.js"></script><script src="places.js"></script><script src="remote.js"></script>
 <script>
 (function(){
@@ -128,7 +153,7 @@ for(const [key,name] of Object.entries({lokalt:'Lokalt',danmark:'Danmark',global
   const b=document.createElement('button'); b.dataset.command=key;b.textContent=name;$('#regions').append(b);
 }
 setupRemote(sb);
-$('#backDesk').hidden=$('#desk').hidden;
+$('#backDesk').hidden=true;
 let code=null, list=[], st={open:false,round:1,shown_q:null}, seen=new Set(), first=true, ac=null;
 try{ code=sessionStorage.getItem("vo-admin"); }catch(e){}
 const tm=d=>new Date(d).toLocaleTimeString("da-DK",{hour:"2-digit",minute:"2-digit"});
@@ -179,6 +204,7 @@ function qCard(q,kind){
 function render(){
   const nw=list.filter(q=>q.status==="afventer").sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
   const ok=list.filter(q=>q.status==="godkendt"), no=list.filter(q=>q.status==="afvist");
+  $("#inbox").textContent=nw.length||"";
   $("#nNew").textContent=nw.length; $("#nNew").classList.toggle("zero",!nw.length);
   document.title=(nw.length?`(${nw.length}) `:"")+"Styring – Verdensoverblik";
   $("#new").innerHTML = nw.length ? nw.map(q=>qCard(q,"new")).join("") : '<p class="empty">Ingen nye spørgsmål. Du får en lyd og en notifikation, når der kommer et.</p>';
