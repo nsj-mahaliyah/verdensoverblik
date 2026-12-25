@@ -184,3 +184,7 @@ window.voPlaces={"100":["Bulgarien",564.5,133],
 "Bahrain":["Bahrain",637.6,187.7],
 "Singapore":["Singapore",791.8,268.1],
 "Maldiverne":["Maldiverne",706.5,258.9]};
+/* Sagens visninger i fast rækkefølge. Storskærm og telefon bruger samme liste. En visning uden indhold skjules. */
+window.voModes=['Overblik','Foto','Geografi','Tidslinje','Nøgletal','Aktører','Konsekvenser','Perspektiv','Løsning','Kilder','Salen'];
+window.voLens=name=>voModes.indexOf(name);
+window.voHas=(s,n)=>{const m=voModes[n];return m==='Konsekvenser'?!!s.effects?.length:m==='Løsning'?!!s.islam?.quote:m==='Salen'?s.poll?.options?.length>1:!!m;};

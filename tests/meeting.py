@@ -1,6 +1,7 @@
 """Start node meeting.mjs, then run with Python, Playwright, Pillow and zxing-cpp."""
 import io
 import os
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
@@ -9,13 +10,15 @@ import zxingcpp
 
 shots = Path(os.environ.get("SHOTS","/tmp"))
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'))
+    browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'),
+        args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     errors = []
     def page(w,h):
         tab = browser.new_page(viewport={"width":w,"height":h},reduced_motion="reduce")
         tab.on('pageerror',lambda e: errors.append(str(e)))
-        tab.route('https://**',lambda route:route.abort())
-        tab.route_web_socket('**',lambda ws:None)
+        # Et regulært udtryk fanger også adresser med spørgsmålstegn, så databasen aldrig kontaktes.
+        tab.route(re.compile(r'^https://'),lambda route:route.abort())
+        tab.route_web_socket(re.compile('.*'),lambda ws:None)
         tab.set_default_timeout(10000)
         return tab
 
@@ -30,11 +33,11 @@ with sync_playwright() as pw:
         return zxingcpp.read_barcode(image).text
 
     screen.goto('http://localhost:8787/?lokal')
-    expect(screen.locator('#intro .drift svg.terrain image')).to_be_visible()
+    expect(screen.locator('#intro .drift img, #intro .drift.live .klode')).to_be_visible()
     snap(screen,'aabning')
     screen.click('.start')
     snap(screen,'kort')
-    assert decode('.askhome .aq').endswith('/spoerg.html')
+    assert re.search(r'/salen\.html#[a-z0-9]{10}$',decode('.askhome .aq'))
     screen.click('#remote')
     link = decode('#pair a svg')
     assert link == screen.locator('#pair a').get_attribute('href')
@@ -52,12 +55,14 @@ with sync_playwright() as pw:
     mirror=phone.frame_locator('#mirror iframe')
     expect(mirror.locator('#home')).to_be_visible()
     snap(phone,'telefon')
+    # Ingen af de elleve visningsknapper må klippe sit navn, heller ikke på en lille telefon.
+    CLIPPED="""()=>[...document.querySelectorAll('#views button')].filter(b=>{const r=document.createRange();r.selectNodeContents(b);const t=r.getBoundingClientRect(),k=b.getBoundingClientRect();return k.width&&(t.left<k.left+3||t.right>k.right-3)}).map(b=>b.textContent)"""
     phone.click('.extra summary')
     phone.click('[data-command=start]')
     phone.click('[data-min="5"]')
     expect(screen.locator('#until')).to_contain_text('Vi starter om')
     expect(screen.locator('#home')).to_be_hidden()
-    assert decode('.invite svg').endswith('/spoerg.html')
+    assert '/salen.html#' in decode('.invite [data-qr]')
     phone.click('#beginMeeting')
     expect(mirror.locator('#home')).to_be_visible()
     phone.click('[data-command=next]')
@@ -67,7 +72,7 @@ with sync_playwright() as pw:
     expect(screen.locator('#story')).to_be_visible()
     expect(mirror.locator('#story')).to_be_visible()
     expect(phone.locator('#currentTitle')).to_have_text(screen.inner_text('#story h1'))
-    for n in (1,2,3,4,5,6,7,0):
+    for n in (1,2,3,4,5,6,7,8,9,0):
         phone.locator('#views button').nth(n).click()
         expect(mirror.locator('[data-lens="'+str(n)+'"]')).to_have_attribute('aria-pressed','true')
         expect(screen.locator('[data-lens="0"]')).to_have_attribute('aria-pressed','true')
@@ -82,7 +87,7 @@ with sync_playwright() as pw:
             expect(phone.locator('#expandPreview')).to_have_attribute('aria-expanded','false')
     phone.click('#discard')
     expect(phone.locator('#present')).to_be_hidden()
-    for n in (2,7,0):
+    for n in (2,9,0):
         phone.locator('#views button').nth(n).click()
         if n==2:
             phone.select_option('#geoSpot','Hormuzstrædet')
@@ -92,10 +97,24 @@ with sync_playwright() as pw:
         expect(phone.locator('#present')).to_be_hidden()
         if n==2:
             expect(screen.locator('.edition .caption')).to_contain_text('Hormuzstrædet')
-        if n==7:
+        if n==9:
             assert decode('.evidence svg')==screen.evaluate('VO.stories.find(s=>s.title===document.querySelector("#story h1").textContent).url')
+    for width in (320,360,390):
+        phone.set_viewport_size({'width':width,'height':844})
+        assert not phone.evaluate(CLIPPED),(width,phone.evaluate(CLIPPED))
+    # Problemet vises alene, til taleren viser løsningen
+    expect(phone.locator('#solveNow')).to_be_hidden()
+    phone.locator('#views button').nth(8).click(); phone.click('#present')
+    expect(screen.locator('.solve .prob')).to_be_visible(); expect(screen.locator('.solve .sol')).to_be_hidden()
+    expect(mirror.locator('.solveBtn')).to_be_visible()
+    phone.click('#solveNow')
+    expect(screen.locator('.solve.solved .sol')).to_be_visible(); expect(screen.locator('.solve.solved .word')).to_be_visible()
+    expect(mirror.locator('.solve.solved .sol')).to_be_visible(); expect(phone.locator('#solveNow')).to_be_hidden()
+    phone.locator('#views button').nth(0).click(); phone.click('#present')
+    expect(screen.locator('[data-lens="0"]')).to_have_attribute('aria-pressed','true')
     phone.click('#notes summary')
-    expect(phone.locator('#points')).to_contain_text('Islamisk refleksion')
+    expect(phone.locator('#points')).to_contain_text('Konsekvenser')
+    expect(phone.locator('#points')).to_contain_text('Løsningen')
     expect(screen.locator('#focus')).to_be_hidden()
     phone.click('#notes summary')
     phone.wait_for_timeout(1400)
@@ -167,7 +186,7 @@ with sync_playwright() as pw:
         assert screen.locator('#focus article').evaluate('e=>e.scrollHeight<=e.clientHeight+1 && e.scrollWidth<=e.clientWidth+1')
     tab('stage')
     phone.click('[data-command=qr]')
-    assert decode('.ab-qr').endswith('/spoerg.html')
+    assert '/salen.html#' in decode('.ab-qr')
     voter=page(390,844)
     voter.goto('http://localhost:8787/spoerg.html')
     voter.route('**/rest/v1/rpc/vo_ask',lambda route:route.fulfill(json=True))
@@ -195,7 +214,7 @@ with sync_playwright() as pw:
     voter.goto('http://localhost:8787/stem.html')
     expect(voter.locator('.opt').first).to_be_disabled()
     phone.click('[data-command=afstemning]')
-    assert decode('.vt-qr .qr').endswith('/stem.html')
+    assert '/salen.html#' in decode('.vt-qr .qr')
     expect(mirror.locator('#top5')).to_be_visible()
     expect(phone.locator('#pollToggle')).to_have_text('Start afstemning')
     phone.click('#pollToggle')

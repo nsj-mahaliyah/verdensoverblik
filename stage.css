@@ -34,12 +34,6 @@ body{background:radial-gradient(ellipse at 68% 32%,#112c36,transparent 58%),var(
 .askhome .at{font-size:.96rem;color:#91e7ca}
 .askhome .at b{font-size:1.18rem;letter-spacing:-.02em}
 body[data-view=home] .askmini{display:none}
-.mapwrap>svg{filter:drop-shadow(0 1.1rem 1rem #0005)}
-.mapwrap .c{stroke:#0b1c29;stroke-width:.7}
-.mapwrap .r-globalt:not(.hl){fill:#294451}
-.mapwrap .r-usa:not(.hl){fill:#635da0}
-.mapwrap .r-kina:not(.hl){fill:#a85743}
-.mapwrap .r-mellemosten:not(.hl){fill:#ad8644}
 .mk>rect{fill:#091521;stroke-width:1.25}
 .mk text{font:650 13px Inter,sans-serif}
 .tiles{gap:.85rem;height:13.6rem}
@@ -88,6 +82,7 @@ body[data-view=home] .askmini{display:none}
   #remote{display:none}
   .top{padding:0 .8rem;height:4rem}
   #home{padding:5rem 1rem 6rem}
+  #mapwrap{--pad:1rem!important}
   #home .h-head{gap:1rem}
   #home .h-head h1{font-size:clamp(23px,8.5vw,3rem)!important}
   .mapwrap{order:-1}

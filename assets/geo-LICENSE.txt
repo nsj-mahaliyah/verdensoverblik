@@ -89,3 +89,57 @@ INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
 OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
+
+----------------------------------------------------------------
+earcut 3.3.0
+ISC License
+
+Copyright (c) 2026, Mapbox
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+----------------------------------------------------------------
+Danske kommunegrænser (assets/detaljer.js)
+Kilde: Geodatastyrelsen, Danmarks Administrative Geografiske Inddeling (DAGI), 1:500.000, 2014.
+Hentet via https://github.com/Neogeografen/dagi og forenklet til skærmvisning.
+Nabolande og Levanten/Golfen: Natural Earth 1:10m via world-atlas (public domain).
+
+----------------------------------------------------------------
+Arabisk tekst i ayat.js
+The Noble Qur'an Encyclopedia (https://quranenc.com) via npm-pakken quran-json 3.1.2 (CC BY-SA 4.0).
+
+----------------------------------------------------------------
+Satellitbilleder (assets/jord/, assets/verden*.webp, assets/earth*.jpg)
+NASA Blue Marble Next Generation, 2004 (Reto Stöckli, NASA Earth Observatory). Hentet fra NASA GIBS. Fri brug med angivelse af NASA.
+  We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science
+  Data and Information System (ESDIS).
+Nærbilleder (assets/jord/5-9 og de fliser, siden henter fra tiles.maps.eox.at):
+  EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)
+  Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+  Ændringer: dis er fjernet, farverne er tilpasset Blue Marble, og havet er farvet efter dybde.
+Bylys (assets/bylys.webp): NASA Black Marble 2016 (VIIRS), hentet fra NASA GIBS. Måneskin er fjernet.
+Skyer (assets/skyer.webp): Solar System Scope, https://www.solarsystemscope.com/textures/, CC BY 4.0. Formindsket.
+
+----------------------------------------------------------------
+Højder (assets/hojder.webp og terrænskyggerne): Terrain Tiles, https://registry.opendata.aws/terrain-tiles/ (Tilezen/Mapzen)
+* ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691, and 1542736;
+* Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017;
+* Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich;
+* Canada terrain data contains information licensed under the Open Government Licence – Canada;
+* Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers;
+* Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration
+* Mexico terrain data source: INEGI, Continental relief, 2016;
+* New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand Government (All rights reserved);
+* Norway terrain data © Kartverket;
+* United Kingdom terrain data © Environment Agency copyright and/or database right 2015. All rights reserved;
+* United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.

@@ -51,7 +51,8 @@ a{color:#7FF0BE}
     <fieldset id="controls" disabled>
       <div id="stage">
         <div class="monitorLabel"><span id="monitorMode">PÅ STORSKÆRMEN</span><span id="duration" title="Tid på denne visning">00:00</span></div>
-        <div id="mirror"><iframe title="Miniature af storskærm" tabindex="-1" inert></iframe><button type="button" id="expandPreview" aria-label="Forstør forhåndsvisning" aria-expanded="false">⤢</button></div>
+        <div id="mirror"><iframe title="Miniature af storskærm" tabindex="-1" inert></iframe><div id="touch"></div><button type="button" id="expandPreview" aria-label="Forstør forhåndsvisning" aria-expanded="false">⤢</button></div>
+        <div id="mirrorTools"><button id="peger" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>Pegepind</button><span id="spinHint" hidden>Træk på billedet for at dreje kloden. Knib for at zoome.</span></div>
         <div id="privateInfo" hidden><div id="takeName"></div><div id="takeText"></div></div>
         <div id="showing"><div id="context"></div><h2 id="currentTitle"></h2></div>
         <button data-command="return" id="resume" class="pri" hidden></button>
@@ -60,6 +61,7 @@ a{color:#7FF0BE}
           <div class="pad"><button data-min="5">5 min</button><button data-min="10">10 min</button><button data-min="15">15 min</button><button data-min="0">Ryd tid</button></div>
         </div>
         <div id="views" hidden></div>
+        <button id="solveNow" class="pri" hidden>Vis løsningen på skærmen</button>
         <select id="geoSpot" aria-label="Fremhæv et sted på kortet" hidden><option value="">Vis alle sagens lande</option></select>
         <div id="takeControls" hidden>
           <div class="pad" id="zoomChoice"><button id="far">Globus</button><button id="near">Nærkort</button></div>
@@ -71,10 +73,21 @@ a{color:#7FF0BE}
         </div>
         <div id="shortcuts">
           <button data-command="overblik"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Kort</button>
-          <button data-command="qr"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4m-7 4h3m4-8v1m0 7h-1"/></svg>Spørge-QR</button>
+          <button data-command="qr"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4m-7 4h3m4-8v1m0 7h-1"/></svg>QR-kode</button>
           <button data-command="pause"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>Pause</button>
           <button data-command="blank"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 2 18 20"/></svg>Sort skærm</button>
         </div>
+        <section class="panel" id="hallCard" hidden>
+          <div class="line"><strong>Spørg salen</strong><span id="hallJoined"></span></div>
+          <p id="hallQ"></p><div id="hallBars"></div><p id="hallNote"></p>
+          <button class="pri" id="hallNext"></button>
+          <div class="pad"><button id="hallLive">Vis på skærmen</button><button id="hallReset">Begynd forfra</button></div>
+        </section>
+        <section class="panel" id="talkCard" hidden>
+          <div class="line"><strong>Tal med sidemanden</strong><span>Før salen taler højt</span></div>
+          <div id="talkStart" class="four"><button data-snak="1">1 min</button><button data-snak="2">2 min</button><button data-snak="3">3 min</button><button data-snak="5">5 min</button></div>
+          <div id="talkRun" hidden><b id="talkLeft"></b><button id="talkMore">+1 min</button><button id="talkStop" class="dng">Afslut</button></div>
+        </section>
         <button data-command="afstemning" id="showPoll">Vis afstemning på storskærmen</button>
         <div id="pollTools" hidden>
           <label id="pollAuth">Adminkode<input type="password" id="pollCode" inputmode="numeric" autocomplete="off"></label>
@@ -84,13 +97,22 @@ a{color:#7FF0BE}
         <details id="notes" hidden><summary>Talepunkter</summary><div id="points"></div></details>
         <button id="discuss" hidden>Forbered sagens debatspørgsmål</button>
         <details class="extra"><summary>Flere skærmvalg</summary>
+          <div class="pad"><button data-command="film" class="gold wide">▶ Månedens rejse</button></div>
           <div class="pad"><button data-command="start">Åbning</button>
           <button data-command="afslutning">Afrunding</button></div>
+          <label class="switch"><input type="checkbox" id="calm" checked>Flyv over kloden mellem sagerne</label>
+          <label class="switch"><input type="checkbox" id="trial">Prøvesal med 36 opdigtede svar</label>
           <div class="pad" id="regions"></div>
         </details>
       </div>
       <div id="library" hidden>
         <div class="line"><h2>Månedens sager</h2><span id="progress"></span></div>
+        <section class="panel" id="ruteCard">
+          <div class="line"><strong>Aftenens rute</strong><span id="ruteCount"></span></div>
+          <p id="ruteEmpty">Vælg de sager, I vil nå. Så følger »Næste« din rækkefølge, og skærmen viser, hvor langt I er.</p>
+          <ol id="rute"></ol>
+          <div class="pad" id="ruteTools" hidden><button id="ruteVotes">Sortér efter stemmer</button><button id="ruteClear">Ryd ruten</button></div>
+        </section>
         <input type="search" id="find" placeholder="Søg efter emne, sted eller kilde" aria-label="Søg i sager">
         <div id="filters"></div><div id="list"></div>
       </div>
@@ -145,6 +167,11 @@ a{color:#7FF0BE}
       <div id="ok"></div>
       <details><summary>Afviste spørgsmål</summary><div id="no" style="margin-top:.6rem;display:flex;flex-direction:column;gap:.6rem"></div></details>
     </section>
+    <section class="card" id="copyReport" hidden role="button" tabindex="0">
+      <h2>Kopiér aftenens svar</h2>
+      <p class="empty">Salens svar før og efter debatten som tekst. De ligger kun på mødets computer.</p>
+      <textarea id="reportText" hidden rows="8" readonly></textarea>
+    </section>
     <section class="card">
       <h2>Ryd spørgsmål</h2>
       <p class="empty">Sletter alle spørgsmål for denne måned – nye, godkendte og afviste – og fjerner spørgsmålet fra skærmen.</p>
@@ -153,10 +180,10 @@ a{color:#7FF0BE}
     <div class="err" id="err"></div>
   </div>
 </main>
-<script src="config.js?v=20261223b"></script>
+<script src="config.js?v=20261224"></script>
 <script src="assets/supabase.js"></script>
-<script src="data.js?v=20261223c"></script>
-<script src="link.js"></script><script src="places.js"></script><script src="remote.js"></script>
+<script src="data.js?v=20261224"></script>
+<script src="ayat.js"></script><script src="link.js"></script><script src="places.js"></script><script src="remote.js"></script>
 <script>
 (function(){
 const D=window.VO, CFG=window.VO_CONFIG||{}, POLL=D.pollId||D.month;

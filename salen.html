@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08111b">
+<meta name="robots" content="noindex">
+<title>Vær med · Månedens Verdensoverblik</title>
+<link rel="stylesheet" href="assets/type.css">
+<style>
+:root{--bg:#08111b;--panel:#101e2b;--line:#ffffff1c;--mint:#7fe8c3;--gold:#eac67e;--muted:#a9bdca;--c:#7fe8c3}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:radial-gradient(ellipse at 50% -10%,#123a3b,transparent 26rem),var(--bg);color:#fff;font:16px/1.5 Inter,system-ui,sans-serif;min-height:100vh;min-height:100dvh;padding:0 1rem calc(6.2rem + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+a{color:var(--mint)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:.6rem}
+header{display:flex;align-items:center;gap:.7rem;max-width:32rem;margin:0 auto;padding:calc(1rem + env(safe-area-inset-top)) 0 1rem}
+header svg{width:2.1rem;height:2.1rem;padding:.35rem;border-radius:50%;background:#133d39;color:#72edc2;flex:none}
+header b{font:700 1.05rem/1.1 Poppins,sans-serif;display:block}
+#live{font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:.4rem}
+#live:before{content:'';width:.5rem;height:.5rem;border-radius:50%;background:#7a8c99}
+#live.on{color:var(--mint)}#live.on:before{background:var(--mint);box-shadow:0 0 0 .25rem #7fe8c326}
+main{max-width:32rem;margin:0 auto;display:flex;flex-direction:column;gap:1rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:1.2rem;padding:1.15rem}
+.kick{font-size:.78rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--c)}
+h1{font:700 1.65rem/1.18 Poppins,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+h2{font:700 1.2rem/1.25 Poppins,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+p{color:#cfdde6}
+.muted{color:var(--muted);font-size:.92rem}
+.ask{display:flex;flex-direction:column;gap:.8rem;border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent)}
+.opts{display:grid;gap:.6rem}
+.opt{position:relative;overflow:hidden;display:flex;align-items:center;gap:.85rem;width:100%;min-height:3.7rem;padding:.7rem 1rem;border-radius:.95rem;border:1.5px solid #ffffff2e;background:#0b1723;text-align:left;font-weight:600;font-size:1.05rem;line-height:1.25;transition:transform .1s,border-color .2s,background .2s}
+.opt:active:not(:disabled){transform:scale(.985)}
+.opt:before{content:'';flex:none;width:1.15rem;height:1.15rem;border-radius:50%;border:2px solid var(--o);position:relative;z-index:1}
+.opt[aria-pressed=true]{border-color:var(--o);background:color-mix(in srgb,var(--o) 16%,#0b1723)}
+.opt[aria-pressed=true]:before{background:var(--o);box-shadow:inset 0 0 0 3px #0b1723}
+.opt:disabled{cursor:default}
+.opt span,.opt em{position:relative;z-index:1}
+.opt em{margin-left:auto;font:700 1.05rem Poppins,sans-serif;font-style:normal;color:var(--o)}
+.opt i{position:absolute;inset:0 auto 0 0;width:var(--w,0%);background:color-mix(in srgb,var(--o) 22%,transparent);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.note{font-size:.92rem;color:var(--mint);min-height:1.4em}.note.bad{color:#ffb0a0}
+.story img{display:block;width:calc(100% + 2.3rem);margin:-1.15rem -1.15rem 1rem;aspect-ratio:16/9;object-fit:cover;border-radius:1.15rem 1.15rem 0 0;background:#0b1723}
+.story h2{margin:.35rem 0 .5rem}.story .num{display:flex;align-items:baseline;gap:.7rem;margin:.9rem 0;padding-top:.9rem;border-top:1px solid var(--line)}
+.num b{font:800 1.7rem/1 Poppins,sans-serif;color:var(--c);white-space:nowrap}.num span{color:var(--muted);font-size:.95rem;line-height:1.35}
+.story ul{list-style:none;display:grid;gap:.45rem;margin:.8rem 0}.story li{padding-left:1.1rem;position:relative;color:#cfdde6}.story li:before{content:'';position:absolute;left:0;top:.6em;width:.4rem;height:.4rem;border-radius:50%;background:var(--c)}
+.src{display:inline-block;font-weight:600;padding:.35rem 0}
+.story h3{font-size:1rem;margin:1rem 0 .2rem;color:#fff}.story ul a{font-weight:600}
+.story details{margin:1rem 0 .4rem;border-top:1px solid var(--line);padding-top:.7rem}.story summary{cursor:pointer;font-weight:600;padding:.45rem 0;min-height:44px;display:flex;align-items:center;justify-content:space-between}.story summary:after{content:'+';font-size:1.5rem;font-weight:400;color:var(--c,#4fdc9b)}.story details[open] summary:after{content:'–'}.story summary small{font-weight:400;color:#a9bdca}.story details p{margin:0}
+.story .cite{margin-top:1.1rem!important;padding:1rem;border-radius:.9rem;background:#0b1723}.story .cite span{display:block;font:1.5rem/1.9 Amiri,serif;color:#fff;margin-bottom:.5rem}.story .cite small{display:block;margin-top:.45rem;color:#e6c281}
+.clock{display:flex;align-items:center;gap:1rem}.clock b{font:800 2.6rem/1 Poppins,sans-serif;font-variant-numeric:tabular-nums;color:var(--mint)}
+ol{padding-left:1.3rem;display:grid;gap:.4rem;color:#dce8ef}
+.pri{min-height:3.3rem;padding:0 1.2rem;border-radius:.95rem;background:var(--mint);color:#06241b;font-weight:700;width:100%}
+.pri:disabled{opacity:.45;cursor:default}
+.sec{min-height:3rem;padding:0 1.1rem;border-radius:.95rem;border:1px solid #ffffff36;font-weight:600;width:100%}
+textarea{width:100%;min-height:8.5rem;padding:1rem;border-radius:1rem;border:1.5px solid #ffffff2e;background:#0b1723;color:#fff;font:500 1.05rem/1.45 Inter,sans-serif;resize:vertical}
+textarea:focus{outline:none;border-color:var(--mint)}
+label{font-weight:600}
+.row{display:flex;justify-content:space-between;color:var(--muted);font-size:.86rem}
+.list{display:grid;gap:.6rem}
+.item{display:flex;gap:.85rem;align-items:center;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:.6rem;color:#fff}
+.item img{width:4.4rem;height:4.4rem;object-fit:cover;border-radius:.65rem;flex:none}.item b{display:block;font-weight:600;line-height:1.3}.item .kick{font-size:.68rem}
+.item.seen{border-color:#7fe8c36b}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);max-width:34rem;margin:0 auto;padding:.4rem .6rem calc(.4rem + env(safe-area-inset-bottom));background:#0c1824f5;border-top:1px solid var(--line);z-index:5}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-height:3.4rem;border-radius:.8rem;color:var(--muted);font-size:.8rem;font-weight:600;position:relative}
+nav svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current=page]{background:#173830;color:var(--mint)}
+nav .dot:after{content:'';position:absolute;top:.4rem;left:calc(50% + .7rem);width:.6rem;height:.6rem;border-radius:50%;background:#ffb35c}
+.foot{font-size:.84rem;color:#8ea3b1;text-align:center;padding:.4rem 0 1rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><div><b>Verdensoverblik</b><span id="live" role="status">Forbinder …</span></div></header>
+
+<main id="nu" aria-live="polite"></main>
+
+<main id="spoerg" hidden>
+  <div class="kick">Uden navn</div>
+  <h1>Stil et spørgsmål</h1>
+  <p>Spørg om sagen på skærmen, om islam og politik eller om noget andet. Mødelederen læser det først og vælger, om det vises.</p>
+  <label for="q">Dit spørgsmål eller din pointe</label>
+  <textarea id="q" maxlength="300" placeholder="Fx: Hvad kan muslimer i Danmark konkret gøre ved …"></textarea>
+  <div class="row"><span id="cnt">0 / 300</span><span>Skriv ikke navne eller private oplysninger</span></div>
+  <button class="pri" id="send" disabled>Send anonymt</button>
+  <p class="note" id="qmsg" role="status"></p>
+</main>
+
+<main id="sager" hidden>
+  <div class="kick" id="maaned"></div>
+  <h1>Månedens sager</h1>
+  <p class="muted" id="sagerInfo">Tryk på en sag for at læse mere og åbne kilden.</p>
+  <button class="sec" id="del" hidden>Del kilderne fra i aften</button>
+  <div class="list" id="liste"></div>
+</main>
+
+<p class="foot" id="foot">Svar på salens spørgsmål sendes uden navn og gemmes ikke i databasen.</p>
+<nav aria-label="Vælg side">
+  <button data-tab="nu"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2.5"/><path d="M12 17v4m-4 0h8"/></svg>Nu</button>
+  <button data-tab="spoerg"><svg viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4z"/><path d="M9.6 8.4a2.4 2.4 0 1 1 3.4 2.2c-.7.3-1 .8-1 1.5"/></svg>Spørg</button>
+  <button data-tab="sager"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Sager</button>
+</nav>
+
+<script src="config.js?v=20261224"></script>
+<script src="assets/supabase.js"></script>
+<script src="data.js?v=20261224"></script>
+<script src="link.js?v=20261224"></script>
+<script>
+(function(){
+const D=window.VO,CFG=window.VO_CONFIG||{},POLL=D.pollId||D.month,near=meetingLink.near;
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const COL={lokalt:'#4fdc9b',danmark:'#ff8a8e',globalt:'#8fb2ff',mellemosten:'#ecc968',usa:'#ada3ff',kina:'#ff9f7a'};
+const NAME={lokalt:'Lokalt',danmark:'Danmark',globalt:'Globalt',mellemosten:'Mellemøsten',usa:'USA',kina:'Kina'};
+const OPT=['#5fe6b6','#f3c96f','#86aeff','#ff9076','#d59bff'];
+const byId=Object.fromEntries(D.stories.map(s=>[s.id,s]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d;}catch{return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch{}}};
+const letters=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
+const room=(/^#([a-z0-9]{10})$/.exec(location.hash)||[])[1]||'';
+/* Eget tilfældigt id til salen, så svarene ikke kan kobles til afstemningen eller spørgsmålene. */
+let me=store.get('vo-sal-id','');if(!/^[a-z0-9]{16}$/.test(me)){me=letters(16);store.set('vo-sal-id',me);}
+let device='';try{device=localStorage.getItem('vo-device')||'';if(!device){device=crypto.randomUUID?crypto.randomUUID():letters(24);localStorage.setItem('vo-device',device);}}catch{device=letters(24);}
+const answers=store.get('vo-svar-'+room,{}),shown=new Set(store.get('vo-set-'+room,[]));
+const sb=!near&&CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey):null;
+let state=null,tab='nu',open='',online=false,heard=0,lastAt=0,busy=false;
+$('#maaned').textContent=D.month;
+
+/* ── forbindelsen til skærmen ── */
+function status(){
+  const on=online&&state&&Date.now()-heard<70000,n=$('#live');
+  n.classList.toggle('on',!!on);
+  n.textContent=!room?'Scan koden på skærmen for at følge med':on?'Følger skærmen':online?'Venter på skærmen':'Forbinder …';
+}
+const hello=()=>meetingLink.post('op-'+room,{t:'hej',d:me}).catch(()=>{});
+function receive(m){
+  if(!m||typeof m.v!=='string'||!(m.at>=lastAt))return;
+  lastAt=m.at;heard=Date.now();
+  const before=state?.sal;
+  const s=m.sal&&byId[m.sal.id]?.poll?{id:m.sal.id,p:m.sal.p?1:0,open:!!m.sal.open,shown:!!m.sal.shown,n:+m.sal.n||0,res:Array.isArray(m.sal.res)?m.sal.res.map(Number):null}:null;
+  state={v:m.v,id:byId[m.id]?m.id:'',o:String(m.o||''),sal:s,end:m.snak?Date.now()+Math.max(0,+m.snak.left||0):0};
+  if(state.v==='story'&&state.id&&!shown.has(state.id)){shown.add(state.id);store.set('vo-set-'+room,[...shown]);if(tab==='sager')list();}
+  if(s?.open&&!(before?.open&&before.id===s.id&&before.p===s.p)&&!document.hidden)try{navigator.vibrate?.(45);}catch{}
+  status();paint();
+}
+if(room&&(near||sb)){
+  try{meetingLink.open('ned-'+room,sb,receive,ok=>{online=ok;status();if(ok)hello();},near);}catch{}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-heard>4000)hello();});
+  setInterval(()=>{status();if(!document.hidden&&online&&Date.now()-heard>45000)hello();},9000);
+}
+status();
+
+/* ── hvad skærmen viser lige nu ── */
+const card=(html,cls='',c='')=>`<section class="card ${cls}"${c?` style="--c:${c}"`:''}>${html}</section>`;
+function story(s,full){
+  return card(`<img src="img/sm/${s.img}" alt="${esc(s.photo?.title||'')}"><div class="kick">${NAME[s.cat]} · ${esc(s.date)}</div><h2>${esc(s.title)}</h2><p>${esc(s.what)}</p>
+    <div class="num"><b>${esc(s.stat.v)}</b><span>${esc(s.stat.l)}</span></div>${full?`<ul>${s.background.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>${s.effects?`<h3>Konsekvenser</h3><ul>${s.effects.map(x=>`<li><b>${esc(x.k)}:</b> ${esc(x.t)}${x.src?` <a href="${esc(x.src[1])}" target="_blank" rel="noopener noreferrer">${esc(x.src[0])} ↗</a>`:''}</li>`).join('')}</ul>`:''}${s.islam?.quote?`<details><summary><span>Problem og løsning <small>· vores vurdering</small></span></summary><h3>Problemet</h3><p>${esc(s.islam.problem)}</p><h3>Løsningen</h3><p>${esc(s.islam.solution)}</p><p class="cite"><span lang="ar" dir="rtl">${esc(s.islam.quote.ar)}</span>»${esc(s.islam.quote.da)}«<small>${esc(s.islam.quote.by)}${s.islam.quote.note?' · '+esc(s.islam.quote.note):''}</small></p></details>`:''}`:''}
+    <a class="src" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Læs kilden hos ${esc(s.source)} ↗</a>`,'story',COL[s.cat]);
+}
+function hall(){
+  const q=state.sal,s=byId[q.id],mine=answers[q.id]?.[q.p],total=(q.res||[]).reduce((a,b)=>a+b,0);
+  return card(`<div class="kick">${q.shown?'Salens svar':q.p?'Efter debatten':'Salen bliver spurgt'}</div><h1>${esc(s.poll.q)}</h1>
+    <div class="opts">${s.poll.options.map((o,i)=>`<button class="opt" data-c="${i}" style="--o:${OPT[i]};--w:${q.res&&total?Math.round(q.res[i]/total*100):0}%" aria-pressed="${mine===i}" ${q.open?'':'disabled'}><i></i><span>${esc(o)}</span>${q.res&&total?`<em>${Math.round(q.res[i]/total*100)} %</em>`:''}</button>`).join('')}</div>
+    <p class="note" id="amsg" role="status">${q.open?(mine===undefined?(q.p&&answers[q.id]?.[0]!==undefined?'Før debatten svarede du »'+esc(s.poll.options[answers[q.id][0]])+'«. Hvad siger du nu?':'Tryk på dit svar. Det vises uden navn.'):'Dit svar er sendt. Du kan skifte, så længe der er åbent.')
+      :q.shown?(mine===undefined?'':'Du svarede »'+esc(s.poll.options[mine])+'«.'):'Svarene er lukket. Se skærmen.'}</p>`,'ask',COL[s.cat]);
+}
+let drawn='';
+function paint(){
+  $('[data-tab=nu]').classList.toggle('dot',!!state?.sal?.open&&tab!=='nu'&&answers[state.sal.id]?.[state.sal.p]===undefined);
+  const x=state,late=x?.end>0;
+  let html='';
+  if(late)html=card(`<div class="kick">Vend dig mod sidemanden</div><div class="clock"><b id="tid"></b><p>Tal sammen om spørgsmålet på skærmen.</p></div><ol><li>Hvad hælder du til?</li><li>Hvad bygger du det på?</li><li>Hvad kunne få dig til at skifte mening?</li></ol>`,'ask','#eac67e')+'<button class="sec" data-tab="spoerg">Send jeres pointe anonymt</button>';
+  else if(x?.o==='blank'||x?.o==='film'||x?.o==='pause')html=card(`<h1>${x.o==='blank'?'Taleren har ordet':'Se op på skærmen'}</h1><p>Telefonen følger selv med igen om lidt.</p>`);
+  else if(x?.o==='question')html=card('<div class="kick">Spørgsmål fra salen</div><h1>Se spørgsmålet på skærmen</h1><p>Har du et svar, så ræk hånden op. Du kan også skrive det uden navn.</p>','','#eac67e')+'<button class="sec" data-tab="spoerg">Skriv et svar anonymt</button>';
+  else if(x?.v==='story'&&x.id)html=(x.sal&&(x.sal.open||x.sal.shown)?hall():'')+story(byId[x.id]);
+  else if(x?.v==='top5')html='<div id="stem"></div>';
+  else if(x?.v==='outro')html=card(`<div class="kick">Tak for i aften</div><h1>Tag kilderne med hjem</h1><p>Under »Sager« ligger de sager, vi talte om, med link til kilderne.</p>`,'','#eac67e')+'<button class="pri" data-tab="sager">Se aftenens sager</button>';
+  else html=card(`<div class="kick">${esc(D.month)}</div><h1>${room?'Du er med':'Månedens Verdensoverblik'}</h1><p>${room?'Læg telefonen foran dig. Den følger skærmen og åbner selv, når salen bliver spurgt.':'Scan QR-koden på skærmen til mødet, så følger telefonen med. Du kan allerede læse sagerne og stille et spørgsmål.'}</p>`)+'<div id="stem"></div>';
+  if(html!==drawn){drawn=html;$('#nu').innerHTML=html;}
+  tick();vote();
+}
+function tick(){
+  const n=$('#tid');if(!n||!state?.end)return;
+  const s=Math.max(0,Math.ceil((state.end-Date.now())/1000));
+  n.textContent=s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'Tid!';
+}
+setInterval(tick,250);
+$('#nu').addEventListener('click',async e=>{
+  const b=e.target.closest('.opt[data-c]'),q=state?.sal;if(!b||!q?.open||busy)return;
+  const c=+b.dataset.c,old=answers[q.id]?.slice()||[];
+  answers[q.id]=old.slice();answers[q.id][q.p]=c;paint();
+  busy=true;let ok=false;try{ok=await meetingLink.post('op-'+room,{t:'svar',d:me,id:q.id,p:q.p,c});}catch{}busy=false;
+  if(ok)store.set('vo-svar-'+room,answers);
+  else{answers[q.id]=old;drawn='';paint();const n=$('#amsg');if(n){n.textContent='Svaret kom ikke afsted. Prøv igen.';n.classList.add('bad');}}
+});
+
+/* ── afstemning om første emne (samme database som før) ── */
+let poll={open:false,round:1},known=false,mineVote='',tally={};
+const vkey=()=>'vo-voted-'+POLL+'-r'+poll.round;
+async function pollState(){
+  if(!sb)return;
+  const {data,error}=await sb.from('vo_state').select('open,round').eq('poll',POLL).maybeSingle();
+  known=!error;if(error){vote();return;}
+  poll=data||{open:false,round:1};try{mineVote=localStorage.getItem(vkey())||'';}catch{mineVote='';}
+  if(mineVote||!poll.open){const r=await sb.from('votes').select('story').eq('poll',POLL).eq('round',poll.round).limit(5000);if(!r.error){tally={};r.data.forEach(v=>tally[v.story]=(tally[v.story]||0)+1);}}
+  vote();
+}
+let votePainted='';
+function vote(){
+  const box=$('#stem');if(!box){votePainted='';return;}
+  const active=state?.v==='top5';
+  if(!known||(!poll.open&&!active)){box.innerHTML=active?card('<h1>Afstemning</h1><p>Venter på forbindelse til afstemningen …</p>'):'';votePainted='';return;}
+  const total=D.top5.reduce((a,t)=>a+(tally[t.id]||0),0),see=mineVote||!poll.open;
+  const html=card(`<div class="kick">Afstemning</div><h1>Hvilken sag skal vi starte med?</h1><div class="opts">${D.top5.map(t=>{const s=byId[t.id],p=total?Math.round((tally[t.id]||0)/total*100):0;return `<button class="opt" data-vote="${t.id}" style="--o:${COL[s.cat]};--w:${see?p:0}%" aria-pressed="${mineVote===t.id}" ${poll.open?'':'disabled'}><i></i><span>${esc(s.title)}</span>${see&&total?`<em>${p} %</em>`:''}</button>`;}).join('')}</div>
+    <p class="note" role="status">${poll.open?(mineVote?'Din stemme er talt. Du kan skifte, så længe der er åbent.':'Tryk på en sag. Din stemme er anonym.'):'Afstemningen er lukket lige nu.'}</p>`,'ask');
+  if(html!==votePainted){votePainted=html;box.innerHTML=html;}
+}
+$('#nu').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-vote]');if(!b||busy||!poll.open||b.dataset.vote===mineVote)return;
+  busy=true;const id=b.dataset.vote,round=poll.round;
+  const {error}=await sb.rpc('vo_vote',{p_poll:POLL,p_round:round,p_story:id,p_device:device});
+  busy=false;
+  if(error){await pollState();const n=$('#stem .note');if(n){n.textContent='Stemmen kom ikke afsted. Prøv igen.';n.classList.add('bad');}votePainted='';return;}
+  mineVote=id;try{localStorage.setItem(vkey(),id);}catch{}
+  pollState();
+});
+if(sb){pollState();setInterval(()=>{if(!document.hidden&&$('#stem'))pollState();},4000);}
+
+/* ── spørg ── */
+const q=$('#q'),send=$('#send');
+q.addEventListener('input',()=>{$('#cnt').textContent=q.value.length+' / 300';send.disabled=q.value.trim().length<3||!sb;});
+send.onclick=async()=>{
+  const n=$('#qmsg');send.disabled=q.readOnly=true;send.textContent='Sender …';n.className='note';
+  const {error}=await sb.rpc('vo_ask',{p_poll:POLL,p_text:q.value,p_device:device});
+  q.readOnly=false;send.textContent='Send anonymt';
+  if(error){n.textContent=error.code==='54000'?'Du har sendt flere for nylig. Vent et par minutter.':'Det kom ikke afsted. Prøv igen.';n.classList.add('bad');send.disabled=false;return;}
+  q.value='';$('#cnt').textContent='0 / 300';n.textContent='Tak. Mødelederen har fået det.';
+};
+if(!sb){$('#qmsg').textContent='Spørgsmål kræver internet. Ræk hånden op i stedet.';q.readOnly=true;}
+
+/* ── sager og kilder ── */
+function list(){
+  if(open){
+    $('#liste').innerHTML=story(byId[open],true)+'<button class="sec" data-back>‹ Alle sager</button>';
+    return;
+  }
+  const seen=D.stories.filter(s=>shown.has(s.id)),rest=D.stories.filter(s=>!shown.has(s.id));
+  $('#del').hidden=!seen.length;
+  $('#sagerInfo').textContent=seen.length?'De markerede har været på skærmen i aften.':'Tryk på en sag for at læse mere og åbne kilden.';
+  $('#liste').innerHTML=[...seen,...rest].map(s=>`<button class="item ${shown.has(s.id)?'seen':''}" data-open="${s.id}" style="--c:${COL[s.cat]}"><img src="img/sm/${s.img}" alt="" loading="lazy"><span><span class="kick">${NAME[s.cat]} · ${esc(s.source)}</span><b>${esc(s.title)}</b></span></button>`).join('');
+}
+$('#liste').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){open=o.dataset.open;list();scrollTo(0,0);}else if(e.target.closest('[data-back]')){open='';list();}});
+$('#del').onclick=async()=>{
+  const text='Kilder fra Månedens Verdensoverblik · '+D.month+'\n\n'+D.stories.filter(s=>shown.has(s.id)).map(s=>s.title+'\n'+s.source+': '+s.url).join('\n\n');
+  try{if(navigator.share)await navigator.share({title:'Kilder fra Månedens Verdensoverblik',text});else{await navigator.clipboard.writeText(text);$('#del').textContent='Kopieret';setTimeout(()=>$('#del').textContent='Del kilderne fra i aften',1800);}}catch{}
+};
+function go(name){
+  tab=name;open='';
+  for(const t of ['nu','spoerg','sager'])$('#'+t).hidden=t!==name;
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.tab===name?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $('#foot').hidden=name==='sager';
+  if(name==='sager')list();
+  if(name==='nu')paint();
+  scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab);});
+addEventListener('hashchange',()=>location.reload());
+go('nu');
+})();
+</script>
+</body>
+</html>

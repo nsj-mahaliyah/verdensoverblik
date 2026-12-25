@@ -1,4 +1,4 @@
-window.setupScreen = function({client,command,describe}){
+window.setupScreen = function({client,command,describe,point,pose}){
   const {local,open,valid,token}=meetingLink;
   const dialog=document.querySelector('#pair');
   const button=document.querySelector('#remote');
@@ -36,7 +36,7 @@ window.setupScreen = function({client,command,describe}){
       button.classList.toggle('connected',connected);
       button.title=connected?'Telefon tilsluttet':'Venter på telefon';
       const state=describe();
-      const fingerprint=JSON.stringify({...state,elapsed:0});
+      const fingerprint=JSON.stringify({...state,elapsed:0,now:0});
       if(!force && sent===fingerprint && Date.now()-lastSent<2500)return;
       sent=fingerprint;
       lastSent=Date.now();
@@ -44,6 +44,9 @@ window.setupScreen = function({client,command,describe}){
     };
     last=0;
     control=open(id,client(),msg=>{
+      // Pegepind og klode sendes ofte og uden kvittering.
+      if(msg && 'point' in msg){ last=Date.now(); point(msg.point); return; }
+      if(msg?.pose){ last=Date.now(); pose(msg.pose); return; }
       if(msg?.ping){ last=Date.now(); update(true); }
       if(Number.isSafeInteger(msg?.seq) && msg.seq>seq && msg.action){
         seq=msg.seq;

@@ -1,3 +1,4 @@
+// Fast reservekort, når klode.js ikke kan bruges (ingen WebGL2).
 // Orthographic relief, local Natural Earth raster and world-atlas boundaries.
 // The inverse projection matches the existing Natural Earth 1 map in src/build.mjs.
 window.drawGlobe=(()=>{
@@ -16,15 +17,6 @@ window.drawGlobe=(()=>{
     });
     return texture;
   }
-  const places={
-    'sudan-flugt':[[34.35,11.8,'Blå Nil']],
-    'skoleloeft':[[11.95,55.98,'Halsnæs'],[12.56,56.03,'Helsingør']],
-    'hilleroed-sms':[[12.30,55.93,'Hillerød']],
-    'akutteam':[[12.48,55.82,'Rudersdal']],
-    'palaestina-2027':[[34.36,31.43,'Gaza'],[35.24,32.0,'Vestbredden']],
-    'boliglisten':[[9.85,55.86,'Horsens']],
-    'usa-fond':[[-77.04,38.89,'Washington D.C.']]
-  };
   return async function draw(root,s,spot,near,monitor){
     const G=window.GlobeGeo;
     if(!G||!window.worldData)return;
@@ -33,7 +25,7 @@ window.drawGlobe=(()=>{
     if(!root.isConnected)return;
     const inverse=G.geoNaturalEarth1().scale(185.01300522314244).translate([500,272.52070856552155]);
     const ids=spot?[spot]:s.actors;
-    const pins=(!spot&&places[s.id])||ids.map(a=>{
+    const pins=(!spot&&s.geo?.pins)||ids.map(a=>{
       const [name,x,y]=voPlaces[a];
       return [...inverse.invert([x,y]),name];
     });
@@ -74,7 +66,7 @@ window.drawGlobe=(()=>{
     ctx.beginPath();path(atlas);ctx.lineWidth=w/1800;ctx.strokeStyle='#e7fcff69';ctx.stroke();
     ctx.beginPath();atlas.features.filter(c=>ids.includes(c.id)).forEach(c=>path(c));
     ctx.fillStyle='#ffcb5622';ctx.fill();ctx.strokeStyle='#ffe2a6';ctx.lineWidth=w/870;ctx.stroke();
-    if(pins.length>1&&!places[s.id]){
+    if(pins.length>1&&!s.geo?.pins){
       ctx.beginPath();pins.slice(1).forEach(p=>path({type:'LineString',coordinates:[pins[0],p]}));
       ctx.setLineDash([w/250,w/250]);ctx.strokeStyle='#ffefb6';ctx.stroke();
     }
