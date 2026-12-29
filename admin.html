@@ -100,7 +100,8 @@ a{color:#7FF0BE}
           <div class="pad"><button data-command="film" class="gold wide">▶ Månedens rejse</button></div>
           <div class="pad"><button data-command="start">Åbning</button>
           <button data-command="afslutning">Afrunding</button></div>
-          <label class="switch"><input type="checkbox" id="calm" checked>Flyv over kloden mellem sagerne</label>
+          <label class="switch"><input type="checkbox" id="front">Vis én sag ad gangen på forsiden</label>
+          <label class="switch"><input type="checkbox" id="calm">Flyv over kloden mellem sagerne (tager 2-3 sekunder pr. skift)</label>
           <label class="switch"><input type="checkbox" id="trial">Prøvesal med 36 opdigtede svar</label>
           <div class="pad" id="regions"></div>
         </details>
@@ -180,9 +181,9 @@ a{color:#7FF0BE}
     <div class="err" id="err"></div>
   </div>
 </main>
-<script src="config.js?v=20261224"></script>
+<script src="config.js?v=20261226"></script>
 <script src="assets/supabase.js"></script>
-<script src="data.js?v=20261224"></script>
+<script src="data.js?v=20261226"></script>
 <script src="ayat.js"></script><script src="link.js"></script><script src="places.js"></script><script src="remote.js"></script>
 <script>
 (function(){

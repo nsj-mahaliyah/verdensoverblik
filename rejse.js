@@ -7,7 +7,9 @@ window.createRejse=({D,cats,byId,inCat,esc,monitor})=>{
   const calm=matchMedia('(prefers-reduced-motion: reduce)');
   const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),RAD=Math.PI/180;
   const CENTER={mellemosten:[46,29],usa:[-97,39],kina:[104,35],danmark:[10.7,56],lokalt:[12.3,55.92],globalt:[24,16]};
-  let engine=null,tried=false,ready=false,off=false;
+  /* Flyveturen mellem siderne er slået fra, så skærmen svarer med det samme. Den kan slås til på talerens telefon. */
+  const FLY='vo-flyv';let engine=null,tried=false,ready=false,off=true;
+  try{off=localStorage.getItem(FLY)!=='1';}catch{}
   const small=()=>monitor||innerWidth<850;
   function klode(){
     if(!tried&&window.createKlode&&window.GlobeGeo){
@@ -69,12 +71,17 @@ window.createRejse=({D,cats,byId,inCat,esc,monitor})=>{
       look:{ids:cat==='lokalt'?kom:cat==='danmark'?['208']:[...new Set(list.flatMap(s=>s.actors))].filter(a=>/^\d{3}$/.test(a)),pins:[],arcs:[],names:[],tint:tint(cat)}};
   }
 
-  /* Læg månedens kort klar, så hver flyvetur lander på et skarpt billede. Kaldes, når siden har stået lidt. */
-  function store(){
+  /* Månedens kort gemmes i baggrunden af sw.js, så kloden også er skarp uden internet. */
+  function wanted(){
     const n=navigator.connection;
-    if(small()||n?.saveData||/2g|3g/.test(n?.effectiveType||''))return Promise.resolve(0);
-    const e=klode();if(!e||e.h<50||e.slow)return Promise.resolve(0);
-    return e.store(D.stories.flatMap(s=>[cruise(s),frame(s),frame(s,'',true)]));
+    if(small()||n?.saveData||/2g|3g/.test(n?.effectiveType||''))return [];
+    const e=klode();if(!e||e.h<50||e.slow)return [];
+    return e.wanted(D.stories.flatMap(s=>[cruise(s),frame(s),frame(s,'',true)]));
+  }
+  function store(){
+    const list=wanted();
+    if(list.length)navigator.serviceWorker?.ready.then(r=>r.active?.postMessage({gem:list})).catch(()=>{});
+    return list.length;
   }
 
   /* ── himlen: laget, hvor flyveturene vises ── */
@@ -92,15 +99,20 @@ window.createRejse=({D,cats,byId,inCat,esc,monitor})=>{
   function finish(){if(!busy||at>=0)return;const show=pending;abort();show?.();}
   function able(){return !off&&!monitor&&!calm.matches&&innerWidth>700&&!document.hidden&&ready&&klode()&&!engine.slow;}
 
+  /* Hvor udsnittet 40 28 920 392 af kortet ligger på skærmen. Den nye forside viser hele kortet, 1000 enheder bredt. */
+  function worldMap(){
+    const r=$('#home.bred .steder')?.getBoundingClientRect();if(!r?.width)return $('#mapwrap svg').getBoundingClientRect();
+    const k=r.width/1000;return {left:r.left+40*k,top:r.top+28*k,width:920*k,height:392*k};
+  }
   /* Flyv til en sag eller et område, og vis siden, når vi er fremme. */
   async function travel(from,to,then){
     const target=to.view==='story'?byId[to.id]:to.view==='cat'?to.id:null;
     const wanted=target&&(to.view==='story'?from.id!==to.id:from.view==='home'||from.view==='cat'&&from.id!==to.id);
     if(busy||!wanted||!able()){abort();then();return;}
     const mine=++trip;busy=true;pending=then;dest=to;
-    const e=engine,svg=$('#mapwrap svg'),flat=from.view==='home';
+    const e=engine,flat=from.view==='home';
     if(flat){
-      const r=svg.getBoundingClientRect();
+      const r=worldMap();
       e.mount(map);e.resize();e.flat(r,map.getBoundingClientRect());
       e.focus({ids:[],pins:[],arcs:[]});
       e.set({lon:0,lat:0,s:e.radius(.72),pitch:0,x:.5,y:.5,t:0,sea:1,day:0});
@@ -136,7 +148,7 @@ window.createRejse=({D,cats,byId,inCat,esc,monitor})=>{
     if(!lobbyOn||!box||innerWidth<=900||!klode())return;
     engine.ready.then(()=>{
       if(!lobbyOn||busy)return;
-      engine.mount(box);engine.resize();box.classList.add('live');
+      engine.mount(box,2.1e6);engine.resize();box.classList.add('live');      // en baggrund bag tekst: højst 1920 × 1080 pixels
       engine.focus({ids:[],pins:[],arcs:[]});
       engine.set({lon:-30,lat:22,...stand(),t:1,sea:1,day:1});engine.drift(1.6);
     }).catch(()=>{});
@@ -200,7 +212,7 @@ window.createRejse=({D,cats,byId,inCat,esc,monitor})=>{
     else{
       e.focus(f);
       if(from)e.set({...from,s:from.s*root.clientHeight/Math.max(1,innerHeight)});else e.set({...v,s:e.radius(.6),lon:v.lon-46,lat:v.lat*.6,pitch:0,day:0});
-      e.fly(v,{ms:monitor?0:1500});
+      e.fly(v,{ms:monitor?0:1200});
     }
     live=s.id;e.animate(true);
     return true;
@@ -274,9 +286,9 @@ window.createRejse=({D,cats,byId,inCat,esc,monitor})=>{
     filmStep(i);
   }
   return {
-    klode,store,travel,finish,lobby,visit,film,filmStop,filmSkip,filmAt,geography,leave,handle,nudge,follow,pose,
+    klode,wanted,store,travel,finish,lobby,visit,film,filmStop,filmSkip,filmAt,geography,leave,handle,nudge,follow,pose,
     get at(){return at;},get stops(){return stops;},
     get able(){return able();},get flying(){return busy&&at<0;},get dest(){return busy&&at<0?dest:null;},
-    get calm(){return off||!!engine?.slow;},set calm(v){off=!!v;if(!off)engine?.fresh();}
+    get calm(){return off||!!engine?.slow;},set calm(v){off=!!v;try{localStorage.setItem(FLY,off?'0':'1');}catch{}if(!off)engine?.fresh();}
   };
 };

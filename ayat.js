@@ -67,6 +67,72 @@ window.VO_AYAT={
   "sura": "al-Muṭaffifīn",
   "ar": "وَيۡلٞ لِّلۡمُطَفِّفِينَ ۝ ٱلَّذِينَ إِذَا ٱكۡتَالُواْ عَلَى ٱلنَّاسِ يَسۡتَوۡفُونَ ۝ وَإِذَا كَالُوهُمۡ أَو وَّزَنُوهُمۡ يُخۡسِرُونَ",
   "da": "Ve dem, der snyder på vægten: Når de får målt op af andre, kræver de det fulde, men når de selv måler eller vejer op til andre, giver de for lidt."
+ },
+ "49:10": {
+  "sura": "al-Ḥujurāt",
+  "ar": "إِنَّمَا ٱلۡمُؤۡمِنُونَ إِخۡوَةٞ فَأَصۡلِحُواْ بَيۡنَ أَخَوَيۡكُمۡۚ وَٱتَّقُواْ ٱللَّهَ لَعَلَّكُمۡ تُرۡحَمُونَ",
+  "da": "De troende er brødre. Stift derfor fred mellem jeres to brødre, og frygt Allah, så I må møde barmhjertighed."
+ },
+ "5:32": {
+  "sura": "al-Māʾidah",
+  "ar": "مِنۡ أَجۡلِ ذَٰلِكَ كَتَبۡنَا عَلَىٰ بَنِيٓ إِسۡرَـٰٓءِيلَ أَنَّهُۥ مَن قَتَلَ نَفۡسَۢا بِغَيۡرِ نَفۡسٍ أَوۡ فَسَادٖ فِي ٱلۡأَرۡضِ فَكَأَنَّمَا قَتَلَ ٱلنَّاسَ جَمِيعٗا وَمَنۡ أَحۡيَاهَا فَكَأَنَّمَآ أَحۡيَا ٱلنَّاسَ جَمِيعٗا",
+  "da": "Derfor foreskrev Vi for Israels børn: Den, der dræber et menneske, som ikke har dræbt nogen eller skabt ødelæggelse på jorden, er, som om han havde dræbt alle mennesker. Og den, der redder et liv, er, som om han havde reddet alle mennesker.",
+  "part": true
+ },
+ "64:11": {
+  "sura": "at-Taghābun",
+  "ar": "مَآ أَصَابَ مِن مُّصِيبَةٍ إِلَّا بِإِذۡنِ ٱللَّهِۗ وَمَن يُؤۡمِنۢ بِٱللَّهِ يَهۡدِ قَلۡبَهُۥۚ وَٱللَّهُ بِكُلِّ شَيۡءٍ عَلِيمٞ",
+  "da": "Ingen ulykke rammer uden Allahs tilladelse. Den, der tror på Allah, leder Han på hjertet. Allah ved alt."
+ },
+ "5:2": {
+  "sura": "al-Māʾidah",
+  "ar": "وَتَعَاوَنُواْ عَلَى ٱلۡبِرِّ وَٱلتَّقۡوَىٰۖ وَلَا تَعَاوَنُواْ عَلَى ٱلۡإِثۡمِ وَٱلۡعُدۡوَٰنِۚ وَٱتَّقُواْ ٱللَّهَۖ إِنَّ ٱللَّهَ شَدِيدُ ٱلۡعِقَابِ",
+  "da": "Hjælp hinanden til godhed og gudsfrygt, men hjælp ikke hinanden til synd og overgreb. Frygt Allah. Allah straffer hårdt.",
+  "part": true
+ },
+ "59:7": {
+  "sura": "al-Ḥashr",
+  "ar": "مَّآ أَفَآءَ ٱللَّهُ عَلَىٰ رَسُولِهِۦ مِنۡ أَهۡلِ ٱلۡقُرَىٰ فَلِلَّهِ وَلِلرَّسُولِ وَلِذِي ٱلۡقُرۡبَىٰ وَٱلۡيَتَٰمَىٰ وَٱلۡمَسَٰكِينِ وَٱبۡنِ ٱلسَّبِيلِ كَيۡ لَا يَكُونَ دُولَةَۢ بَيۡنَ ٱلۡأَغۡنِيَآءِ مِنكُمۡ",
+  "da": "Det, Allah har givet Sit Sendebud fra byernes folk, tilhører Allah, Sendebuddet, slægtningene, de forældreløse, de fattige og den rejsende, så det ikke kun går på omgang mellem de rige iblandt jer.",
+  "part": true
+ },
+ "39:9": {
+  "sura": "az-Zumar",
+  "ar": "قُلۡ هَلۡ يَسۡتَوِي ٱلَّذِينَ يَعۡلَمُونَ وَٱلَّذِينَ لَا يَعۡلَمُونَۗ إِنَّمَا يَتَذَكَّرُ أُوْلُواْ ٱلۡأَلۡبَٰبِ",
+  "da": "Sig: Er de, der ved, lige med dem, der ikke ved? Kun de, der har forstand, lader sig påminde.",
+  "part": true
+ },
+ "8:61-62": {
+  "sura": "al-Anfāl",
+  "ar": "وَإِن جَنَحُواْ لِلسَّلۡمِ فَٱجۡنَحۡ لَهَا وَتَوَكَّلۡ عَلَى ٱللَّهِۚ إِنَّهُۥ هُوَ ٱلسَّمِيعُ ٱلۡعَلِيمُ ۝ وَإِن يُرِيدُوٓاْ أَن يَخۡدَعُوكَ فَإِنَّ حَسۡبَكَ ٱللَّهُۚ هُوَ ٱلَّذِيٓ أَيَّدَكَ بِنَصۡرِهِۦ وَبِٱلۡمُؤۡمِنِينَ",
+  "da": "Hælder de til fred, så gør det også, og stol på Allah. Han er den, der hører og ved alt. Vil de narre dig, er Allah nok for dig. Han styrkede dig med Sin hjælp og med de troende."
+ },
+ "2:188": {
+  "sura": "al-Baqarah",
+  "ar": "وَلَا تَأۡكُلُوٓاْ أَمۡوَٰلَكُم بَيۡنَكُم بِٱلۡبَٰطِلِ وَتُدۡلُواْ بِهَآ إِلَى ٱلۡحُكَّامِ لِتَأۡكُلُواْ فَرِيقٗا مِّنۡ أَمۡوَٰلِ ٱلنَّاسِ بِٱلۡإِثۡمِ وَأَنتُمۡ تَعۡلَمُونَ",
+  "da": "Fortær ikke hinandens ejendom med uret, og bring den ikke for dem, der dømmer, for syndigt og mod bedre vidende at fortære en del af andres ejendom."
+ },
+ "2:276": {
+  "sura": "al-Baqarah",
+  "ar": "يَمۡحَقُ ٱللَّهُ ٱلرِّبَوٰاْ وَيُرۡبِي ٱلصَّدَقَٰتِۗ وَٱللَّهُ لَا يُحِبُّ كُلَّ كَفَّارٍ أَثِيمٍ",
+  "da": "Allah lader renten svinde og almisserne vokse. Allah elsker ingen, der er utaknemmelig og syndig."
+ },
+ "57:25": {
+  "sura": "al-Ḥadīd",
+  "ar": "لَقَدۡ أَرۡسَلۡنَا رُسُلَنَا بِٱلۡبَيِّنَٰتِ وَأَنزَلۡنَا مَعَهُمُ ٱلۡكِتَٰبَ وَٱلۡمِيزَانَ لِيَقُومَ ٱلنَّاسُ بِٱلۡقِسۡطِۖ وَأَنزَلۡنَا ٱلۡحَدِيدَ فِيهِ بَأۡسٞ شَدِيدٞ وَمَنَٰفِعُ لِلنَّاسِ",
+  "da": "Vi sendte Vores sendebud med klare beviser, og Vi sendte Skriften og vægten med dem, så menneskene kan holde retfærdigheden oppe. Og Vi sendte jernet ned. I det er der stor styrke og gavn for menneskene.",
+  "part": true
+ },
+ "2:29": {
+  "sura": "al-Baqarah",
+  "ar": "هُوَ ٱلَّذِي خَلَقَ لَكُم مَّا فِي ٱلۡأَرۡضِ جَمِيعٗا",
+  "da": "Det er Ham, der har skabt alt på jorden for jer.",
+  "part": true
+ },
+ "26:80": {
+  "sura": "ash-Shuʿarāʾ",
+  "ar": "وَإِذَا مَرِضۡتُ فَهُوَ يَشۡفِينِ",
+  "da": "Og når jeg er syg, er det Ham, der helbreder mig."
  }
 };
 window.voAyah=ref=>{const m=String(ref).match(/(\d+):(\d+)(?:[–-](\d+))?/);if(!m)return null;const v=VO_AYAT[m[1]+':'+m[2]+(m[3]?'-'+m[3]:'')];return v?{...v,ref:m[1]+':'+m[2]+(m[3]?'–'+m[3]:'')}:null;};

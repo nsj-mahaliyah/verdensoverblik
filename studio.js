@@ -69,7 +69,7 @@ window.createStudio=({D,esc,img,monitor,rejse,sal})=>{
     const heading='<h2>'+esc(s.title)+'</h2>';
     const item=(a,b)=>'<div class="entry"><b>'+esc(a)+'</b><p>'+esc(b)+'</p></div>';
     let body='';
-    if(n===1)body=`<img src="${img(s.img)}" alt="${esc(p.title)}"><div class="caption">Fotokilde · ${esc(p.title)} · ${esc(p.author)}</div>`;
+    if(n===1)body=`<img decoding="async" src="${img(s.img)}" alt="${esc(p.title)}"><div class="caption">Fotokilde · ${esc(p.title)} · ${esc(p.author)}</div>`;
     const geo=spot?{actors:[spot]}:s;
     if(n===2)body='<div class="planet">'+base+'</div><div class="mapSwitch"><button>'+ (near?'Vis globus':'Zoom ind')+'</button></div><span class="hintGeo">Træk for at dreje · klik på et land</span><div class="caption">'+geo.actors.map(a=>esc(voPlaces[a][0])).join(' · ')+'　 /　'+esc(s.title)+'</div><small class="atlasCredit">Satellitfoto 2004–2016 · NASA · EOxCloudless (Copernicus Sentinel)'+(s.geo?.kommuner||s.actors.includes('208')?' · Kommuner · Geodatastyrelsen':'')+'</small>';
     if(n===3)body=heading+'<div class="sequence">'+item(s.since||'Baggrund',s.background[0])+item(s.date+' 2026',s.what)+item('Til drøftelse',s.follow)+'</div>';
@@ -124,7 +124,7 @@ window.createStudio=({D,esc,img,monitor,rejse,sal})=>{
       const box=$('.edition'),ar=$('.edition .ar');
       for(let k=1;ar&&k>.5&&box.scrollHeight>box.clientHeight+1;k-=.05)ar.style.fontSize='calc(var(--ar)*'+k.toFixed(2)+')';
     }
-    if(n===VERSE&&!still){const v=$('.edition .verse');setTimeout(()=>v?.classList.remove('wait'),700);}
+    if(n===VERSE&&!still){const v=$('.edition .verse');setTimeout(()=>v?.classList.remove('wait'),180);}
   }
   function reveal(){
     if(mode!==SOLVE||solved)return;

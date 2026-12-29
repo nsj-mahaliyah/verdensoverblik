@@ -43,6 +43,7 @@ with sync_playwright() as pw:
               }
             }
           }
+          for(const old of [true,false]){voApp.forside.on=!old;await visit('start');await visit('overblik');check(document.querySelector('.screen.on'),'forside '+(old?'gammel':'ny'));}
           for(const page of ['overblik','lokalt','mellemosten','globalt','usa','kina','danmark','afstemning','afslutning','start']){
             await visit(page);
             check(document.querySelector('.screen.on'),page);

@@ -48,7 +48,7 @@
 /* Verdenskortet: satellitbilledet dækker x -100 til 1050 og y 8 til 478 i kortets egne enheder (viewBox 40 28 920 392). */
 #mapwrap{container-type:size;z-index:0;--pad:2.4rem}                       /* --pad: samme luft til højre som #home */
 .h-main>.h-head{position:relative;z-index:1}
-.verden{--k:min(100cqw / 920,100cqh / 392);position:absolute;left:calc(50% - 600 * var(--k));top:calc(50% - 216 * var(--k));right:calc(-1 * var(--pad));height:calc(470 * var(--k));overflow:hidden;z-index:0;pointer-events:none;will-change:transform;transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .6s}
+.verden{--k:min(100cqw / 920,100cqh / 392);position:absolute;left:calc(50% - 600 * var(--k));top:calc(50% - 216 * var(--k));right:calc(-1 * var(--pad));height:calc(470 * var(--k));overflow:hidden;z-index:0;pointer-events:none;will-change:transform}
 .verden img{display:block;max-width:none;width:calc(1150 * var(--k));height:100%}
 #mapwrap>svg{position:relative;z-index:1}
 #mapwrap .c{stroke:none}
@@ -56,7 +56,6 @@
 #mapwrap .c.hl{fill-opacity:.36}
 #mapwrap .r-globalt.hl{fill:#5b8def}
 .drift>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#mapwrap.zoom .verden{opacity:0}
 #mapwrap.gone svg{opacity:0!important;transition:none}
 #mapwrap.gone .verden{opacity:0;transition:opacity .45s}
 .filmBtn{display:inline-flex;align-items:center;gap:.7rem;padding:.72rem 1.25rem;border-radius:2rem;background:#0b1d2acc;border:1px solid #7ae9c86b;color:#dff9ef;font-weight:650;font-size:1rem;transition:background .2s,border-color .2s}
@@ -67,7 +66,7 @@
 #intro .startRow .start{margin-top:0}
 
 /* ── velkomst: horisonten bag teksten ── */
-.drift.live{opacity:1;transform:none;animation:skyIn 1.6s ease;background:radial-gradient(ellipse at 40% 90%,#0d2b3a,#060d17 70%)}
+.drift.live{opacity:1;transform:none;animation:skyIn .6s ease;background:radial-gradient(ellipse at 40% 90%,#0d2b3a,#060d17 70%)}
 .drift.live>img{display:none}
 .drift.live:after{background:linear-gradient(180deg,#050d1700 60%,#050d17b0 100%),radial-gradient(ellipse 46% 44% at 36% 44%,#04101cd0 20%,#04101c80 60%,transparent 100%)}
 .drift.live .geoLabel b{font-size:1rem}
@@ -100,7 +99,7 @@
 .bars{flex:1;display:flex;align-items:flex-end;gap:3vw;min-height:0;padding-top:2vh}
 .bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:1vh;text-align:center;font-size:min(1.35vw,2.5vh);color:#c8d8e2}
 .bars b{font:700 min(2.6vw,4.8vh)/1 Poppins,sans-serif;color:#fff}
-.bars i{display:block;height:calc(var(--v)*78%);border-radius:.7rem .7rem .2rem .2rem;background:linear-gradient(var(--c2),color-mix(in srgb,var(--c2) 45%,#0d1d2b));transform-origin:bottom;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+.bars i{display:block;height:calc(var(--v)*78%);border-radius:.7rem .7rem .2rem .2rem;background:linear-gradient(var(--c2),color-mix(in srgb,var(--c2) 45%,#0d1d2b));transform-origin:bottom;animation:grow .5s cubic-bezier(.2,.8,.2,1) both}
 .bars div:first-child i{background:#ffffff2b}
 @keyframes grow{from{transform:scaleY(0)}}
 
@@ -116,21 +115,21 @@
 /* ── Perspektiv ── */
 .lens6{gap:3.4vh;padding:3vw 5vw}
 .lens6 h2{font-size:min(2.5vw,4.6vh);color:#e6eff4}
-.verse{position:relative;border-radius:1.4rem;padding:4vh 4vw 3.6vh;text-align:center;background:radial-gradient(ellipse at 50% 0,#e9c77a24,transparent 72%),#0a1723;box-shadow:inset 0 0 0 1px #e0bd7440}
+.verse{position:relative;border-radius:1.4rem;padding:5vh 4vw 3.6vh;text-align:center;background:radial-gradient(ellipse at 50% 0,#e9c77a24,transparent 72%),#0a1723;box-shadow:inset 0 0 0 1px #e0bd7440}
 .verse:before,.verse:after{content:'';position:absolute;top:50%;width:.5rem;height:.5rem;background:#e0bd74;transform:translateY(-50%) rotate(45deg)}
 .verse:before{left:-.25rem}.verse:after{right:-.25rem}
 .edition .verse .ar{font-family:Amiri,serif;font-size:var(--ar,min(3.1vw,5.7vh));line-height:1.95;direction:rtl;color:#fff;margin:0 auto;max-width:none;text-wrap:balance}
 .edition .verse .da{font-size:min(1.55vw,2.85vh);line-height:1.48;color:#d9e4ea;margin:1.8vh auto 0;max-width:52em;text-wrap:balance}
 .edition .verse small{display:block;margin-top:1.7vh;font-size:1.15rem;letter-spacing:.05em}
 .verse.wait{opacity:0;transform:translateY(1.2rem)}
-.verse{transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.verse{transition:opacity .3s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
 
 /* ── Konsekvenser: tre følger på én tråd ── */
 .effects{gap:7vh}
 .effects h2{font-size:min(2.7vw,4.9vh);color:#e6eff4}
 .waves{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw}
-.waves:before{content:'';position:absolute;left:0;right:0;top:.68rem;height:2px;background:linear-gradient(90deg,var(--c2,#87edc8),#ffffff1f);transform-origin:0 50%;animation:thread 1.5s cubic-bezier(.3,.7,.2,1) both}
-.waves li{position:relative;padding-top:6vh;animation:wave .8s calc(.25s + var(--i,0)*.38s) cubic-bezier(.2,.8,.2,1) both}
+.waves:before{content:'';position:absolute;left:0;right:0;top:.68rem;height:2px;background:linear-gradient(90deg,var(--c2,#87edc8),#ffffff1f);transform-origin:0 50%;animation:thread .6s cubic-bezier(.3,.7,.2,1) both}
+.waves li{position:relative;padding-top:6vh;animation:wave .32s calc(var(--i,0)*.12s) cubic-bezier(.2,.8,.2,1) both}
 .waves li:nth-child(2){--i:1}.waves li:nth-child(3){--i:2}
 .waves li:before{content:'';position:absolute;left:0;top:0;width:1.45rem;height:1.45rem;border-radius:50%;background:var(--c2,#87edc8);box-shadow:0 0 0 .5rem color-mix(in srgb,var(--c2,#87edc8) 20%,transparent),0 0 2.4rem color-mix(in srgb,var(--c2,#87edc8) 60%,transparent)}
 .waves b{display:block;font:700 min(2.6vw,4.8vh)/1.15 Poppins,sans-serif;letter-spacing:-.025em;color:var(--c2,#87edc8)}
@@ -154,7 +153,7 @@
 .solveBtn em{font:700 min(1.4vw,2.6vh)/1 Inter,sans-serif;background:#5fe6b6;color:#05211a;border-radius:.8rem;padding:1.7vh 1.7vw}
 .solveBtn:hover{background:#12323a;border-color:#7ff0cb}
 .solve .sol,.solve .word{visibility:hidden}
-.solve.solved .sol,.solve.solved .word{visibility:visible;animation:wave .9s cubic-bezier(.2,.8,.2,1) both}
+.solve.solved .sol,.solve.solved .word{visibility:visible;animation:wave .3s cubic-bezier(.2,.8,.2,1) both}
 .solve.solved .word{animation-delay:.75s}
 .solve.solved .solveBtn{display:none}
 .solve .foot{flex:none;display:grid;align-items:center}.solve .foot>*{grid-area:1/1}
@@ -177,17 +176,22 @@
 .salOptions{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:1vw}
 .salOpt{border-top:.24rem solid var(--c);padding:1.3vh .4vw 0;text-align:center;display:flex;flex-direction:column;gap:.5vh;transition:opacity .5s}
 .salOpt b{font-size:min(1.5vw,2.8vh);line-height:1.22;font-weight:650;text-wrap:balance;min-height:2.44em;display:grid;place-items:center}
-.salOpt span{display:flex;align-items:baseline;justify-content:center;gap:.6rem;visibility:hidden;opacity:0;transition:opacity .6s 1.1s}
+.salOpt span{display:flex;align-items:baseline;justify-content:center;gap:.6rem;visibility:hidden;opacity:0;transition:opacity .4s .7s}
 .salOpt em{font:800 min(2.5vw,4.6vh)/1 Poppins,sans-serif;font-style:normal;color:var(--c)}
 .salOpt small{font-size:1.05rem;color:#a9bdca}
 .shown .salOpt span{visibility:visible;opacity:1}
-.shown .salLine{animation:salLine .5s 1.3s both}@keyframes salLine{from{opacity:0}}
+.shown .salLine{animation:salLine .4s .9s both}@keyframes salLine{from{opacity:0}}
 .shown .salOpt:not(.lead) b{color:#c3d1db}
-.salJoin{width:21vw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1vh;text-align:center;transition:width .7s cubic-bezier(.3,.8,.2,1),opacity .35s;overflow:hidden}
+.salProof{display:none}
+.lens8.shown .salProof,.lens8.second .salProof{display:block;margin:.9vh 0 0;max-width:none;font-size:min(1.24vw,2.3vh);line-height:1.34;color:#dbe7ee;text-wrap:pretty}
+.salProof cite{display:block;margin-top:.7vh;font-style:normal;font-size:min(1vw,1.85vh);color:#e6c281}
+.lens8.shown .salProof{animation:salLine .4s .5s both}
+.lens8.second.open .salOpt span{display:none}
+.salJoin{width:21vw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1vh;text-align:center;overflow:hidden}
 .salJoin .qrBox{width:min(17vw,31vh);aspect-ratio:1;border-radius:1.1rem;padding:.8rem;flex:none}
 .salJoin b{font:700 min(1.6vw,3vh)/1.2 Poppins,sans-serif;white-space:nowrap}
 .salJoin span{font-size:1.05rem;color:#b4c7d3;line-height:1.35;width:17vw}
-.shown .salJoin{width:0;opacity:0}
+.shown .salJoin{display:none}
 .salFoot{display:flex;align-items:center;gap:2vw;min-height:3.4rem}
 .salCount{display:flex;align-items:baseline;gap:.8rem;white-space:nowrap}
 .salCount b{font:800 min(2.7vw,5vh)/1 Poppins,sans-serif;color:#fff;font-variant-numeric:tabular-nums}

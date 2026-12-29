@@ -7,45 +7,45 @@ window.VO = {
   "pause": [
     {
       "id": "palaestina-2027",
-      "q": "Hvem har i praksis magt til at få hjælpen frem til Gaza?"
+      "q": "Hvem har pligten, når et folk sulter, og vejen til dem er spærret?"
     },
     {
       "id": "sudan-flugt",
-      "q": "Hvem har magt til at ændre vilkårene for familier på flugt i Sudan?"
+      "q": "Hvad er vores pligt, når to muslimske hære slår hinanden ihjel?"
     },
     {
       "id": "letland",
-      "q": "Hvilke interesser ligger bag Danmarks militære tilstedeværelse i Letland?"
+      "q": "Hvornår er en militær alliance retfærdig?"
     },
     {
       "id": "usa-iran",
-      "q": "Hvordan kan vi skelne et politisk signal fra en ændring i amerikansk politik?"
+      "q": "Kan man stole på en aftale med den, der har brudt den før?"
     },
     {
       "id": "kina-chip",
-      "q": "Hvad forsøger USA at opnå ved at begrænse adgangen til chips?"
+      "q": "Hvad skal muslimske lande gøre, når andre ejer den teknologi, de lever af?"
     }
   ],
   "top5": [
     {
       "id": "palaestina-2027",
-      "why": "Hvem har i praksis magt til at få hjælpen frem til Gaza?"
+      "why": "Hvem har pligten, når et folk sulter, og vejen til dem er spærret?"
     },
     {
       "id": "sudan-flugt",
-      "why": "Hvem har magt til at ændre vilkårene for familier på flugt i Sudan?"
+      "why": "Hvad er vores pligt, når to muslimske hære slår hinanden ihjel?"
     },
     {
       "id": "letland",
-      "why": "Hvilke interesser ligger bag Danmarks militære tilstedeværelse i Letland?"
+      "why": "Hvornår er en militær alliance retfærdig?"
     },
     {
       "id": "usa-iran",
-      "why": "Hvordan kan vi skelne et politisk signal fra en ændring i amerikansk politik?"
+      "why": "Kan man stole på en aftale med den, der har brudt den før?"
     },
     {
       "id": "kina-chip",
-      "why": "Hvad forsøger USA at opnå ved at begrænse adgangen til chips?"
+      "why": "Hvad skal muslimske lande gøre, når andre ejer den teknologi, de lever af?"
     }
   ],
   "intro": {
@@ -56,16 +56,16 @@ window.VO = {
   "outro": {
     "points": [
       {
-        "t": "Hvem træffer beslutningen?",
-        "d": "Hvad lærte vi om forskellen mellem at have et formelt ansvar og at kunne handle i praksis?"
+        "t": "Hvem havde pligten?",
+        "d": "Gaza, Sudan og listen over boligområder: Hvem kunne have handlet, og hvem lod være?"
       },
       {
-        "t": "Hvilke stemmer mangler?",
-        "d": "Hvad ville vi spørge familier i Sudan eller elever på skolerne i Nordsjælland om?"
+        "t": "Hvilket bevis flyttede dig?",
+        "d": "Hvilket vers, hvilken hadith eller hvilket eksempel fik dig til at svare anderledes?"
       },
       {
-        "t": "Hvad vil vi følge op på?",
-        "d": "Hvilken kilde eller begivenhed kunne ændre vores vurdering inden næste møde?"
+        "t": "Hvad gør vi inden næste møde?",
+        "d": "Vælg én ting, vi selv kan løfte herfra. Hvem tager den?"
       }
     ],
     "ayah": "إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ",
@@ -82,7 +82,7 @@ window.VO = {
       ],
       "img": "dec-palaestina-2027.jpg",
       "title": "Gaza og Vestbredden: FN søger 4,6 mia. dollar",
-      "hook": "Hvem har i praksis magt til at få hjælpen frem til Gaza?",
+      "hook": "Hvem har pligten, når et folk sulter, og vejen til dem er spærret?",
       "date": "22. december",
       "stat": {
         "v": "3 mio.",
@@ -103,16 +103,16 @@ window.VO = {
       ],
       "islam": {
         "ref": "Til refleksion · Koranen 76:8–9",
-        "question": "Hvordan forstår vi ummahs ansvar, når andre kontrollerer adgangen?",
+        "question": "Hvad giver vi videre, når vi selv holder af det?",
         "problem": "Nøden i Gaza skyldes ikke kun, at der mangler penge. Den, der styrer grænserne, bestemmer også, hvem der får mad, medicin og tag over hovedet.",
-        "solution": "At give den sultne mad er en pligt, ikke en gestus. Nabolandene og regeringer med indflydelse må bruge handel og diplomati, til hjælpen kommer frit ind.",
+        "solution": "Da Medina sultede, bad ʿUmar Egypten om hjælp, og ʿAmr sendte en karavane af mad. Nabolandene har havne, grænser og handel. Brug dem, til vejen er åben.",
         "quote": {
           "ar": "أَطْعِمُوا الْجَائِعَ، وَعُودُوا الْمَرِيضَ، وَفُكُّوا الْعَانِيَ",
           "da": "Giv den sultne mad, besøg den syge, og sæt fangen fri.",
           "by": "Ṣaḥīḥ al-Bukhārī 5649"
         }
       },
-      "debate": "Hvem har i praksis magt til at få hjælpen frem til Gaza?",
+      "debate": "Hvem har pligten, når et folk sulter, og vejen til dem er spærret?",
       "source": "UN News",
       "url": "https://news.un.org/en/story/2026/12/1169046",
       "photo": {
@@ -122,7 +122,7 @@ window.VO = {
         "license": "CC BY-SA 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
-      "follow": "Hvilken forskel er der på at love penge og at åbne en grænse?",
+      "follow": "Hvilke nabolande kunne åbne en vej i morgen, og hvad holder dem tilbage?",
       "effects": [
         {
           "k": "Bolig",
@@ -157,14 +157,33 @@ window.VO = {
         "Familier i Gaza og på Vestbredden · har brug for hjælp"
       ],
       "poll": {
-        "q": "Hvem har i praksis magt til at få hjælpen frem til Gaza?",
+        "q": "Hvem har pligten, når et folk sulter, og vejen til dem er spærret?",
         "options": [
-          "Israel",
-          "USA",
-          "De arabiske regeringer",
-          "FN"
+          "Den, der spærrer vejen",
+          "Nabolandene",
+          "De muslimske ledere",
+          "Hver eneste af os"
+        ],
+        "proof": [
+          {
+            "t": "En kvinde kom i Ilden på grund af en kat. Hun bandt den, gav den ikke mad og lod den ikke selv finde noget.",
+            "by": "Ṣaḥīḥ al-Bukhārī 3318"
+          },
+          {
+            "t": "Den er ikke troende, som spiser sig mæt, mens hans nabo sulter.",
+            "by": "al-Bukhārī: al-Adab al-Mufrad 112 (ṣaḥīḥ)"
+          },
+          {
+            "t": "ʿUmar til Egypten i hungeråret: Skal jeg og mine gå til grunde, mens du og dine lever?",
+            "by": "Ibn Saʿd: al-Ṭabaqāt al-Kubrā 3/236"
+          },
+          {
+            "t": "Når ét lem er sygt, svarer resten af kroppen med søvnløshed og feber.",
+            "by": "Ṣaḥīḥ al-Bukhārī 6011"
+          }
         ]
-      }
+      },
+      "kort": "FN søger 4,6 mia. dollar til Gaza og Vestbredden"
     },
     {
       "id": "libanon-unifil",
@@ -176,7 +195,7 @@ window.VO = {
       ],
       "img": "dec-libanon-unifil.jpg",
       "title": "Libanon: FN-styrkens mandat udløber",
-      "hook": "Hvem får ansvaret i Sydlibanon, når FN-styrken rejser?",
+      "hook": "Hvornår må et folk lægge sin sikkerhed i fremmede hænder?",
       "date": "21. december",
       "stat": {
         "v": "31/12",
@@ -190,7 +209,7 @@ window.VO = {
       ],
       "islam": {
         "ref": "Til refleksion · Koranen 16:91",
-        "question": "Hvordan kan befolkningen holde dem, der indgår aftaler, til ansvar?",
+        "question": "Hvad er et løfte om beskyttelse værd, når det har en slutdato?",
         "problem": "Når sikkerheden hviler på en fremmed styrke, står landsbyerne alene med spørgsmålet, den dag mandatet udløber.",
         "solution": "At beskytte befolkningen er statens egen pligt. Libanon har brug for en hær, der kan passe på landsbyerne, og for en aftale, som begge sider af grænsen holder.",
         "quote": {
@@ -200,7 +219,7 @@ window.VO = {
           "note": "om lederens tredje pligt"
         }
       },
-      "debate": "Hvem får ansvaret i Sydlibanon, når FN-styrken rejser?",
+      "debate": "Hvornår må et folk lægge sin sikkerhed i fremmede hænder?",
       "source": "UN News",
       "url": "https://news.un.org/en/story/2026/12/1169041",
       "photo": {
@@ -210,7 +229,7 @@ window.VO = {
         "license": "CC BY 2.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
       },
-      "follow": "Hvad ved vi om forholdet mellem mandatet og sikkerheden i landsbyerne?",
+      "follow": "Hvem ville landsbyerne i syd selv vælge til at passe på dem?",
       "effects": [
         {
           "k": "Sikkerhed",
@@ -230,14 +249,33 @@ window.VO = {
         "Libanon og Israel · parterne langs den blå linje"
       ],
       "poll": {
-        "q": "Hvem får ansvaret i Sydlibanon, når FN-styrken rejser?",
+        "q": "Hvornår må et folk lægge sin sikkerhed i fremmede hænder?",
         "options": [
-          "Libanons hær",
-          "Hizbollah",
-          "Israel",
-          "En ny international styrke"
+          "Når det ellers lider uret",
+          "Når det selv kan sige fra",
+          "Når alle andre har sagt nej",
+          "Aldrig. Det er lederens pligt"
+        ],
+        "proof": [
+          {
+            "t": "Profeten ﷺ sendte de forfulgte til Abessinien: Dér er en konge, hos hvem ingen lider uret.",
+            "by": "Ibn Hishām: al-Sīra 1/321"
+          },
+          {
+            "t": "Abū Bakr sagde sin beskytter op, da prisen var at bede i det skjulte.",
+            "by": "Ṣaḥīḥ al-Bukhārī 3905"
+          },
+          {
+            "t": "To havde sagt nej. Så gik Profeten ﷺ ind i Mekka under al-Muṭʿims beskyttelse.",
+            "by": "Ibn Hishām: al-Sīra 1/381"
+          },
+          {
+            "t": "Lederens tredje pligt er at beskytte landet, så folk kan leve og rejse uden fare.",
+            "by": "al-Māwardī: al-Aḥkām al-Sulṭāniyya, s. 40"
+          }
         ]
-      }
+      },
+      "kort": "FN-styrken forlader Libanon"
     },
     {
       "id": "iran-rettigheder",
@@ -248,7 +286,7 @@ window.VO = {
       ],
       "img": "dec-iran-rettigheder.jpg",
       "title": "FN-undersøgere advarer om øget undertrykkelse i Iran",
-      "hook": "Hvordan kan vi efterprøve FN-missionens beskrivelse af protesterne?",
+      "hook": "Hvad skylder man en leder, der undertrykker sit eget folk?",
       "date": "23. december",
       "stat": {
         "v": "1 år",
@@ -262,7 +300,7 @@ window.VO = {
       ],
       "islam": {
         "ref": "Til refleksion · Koranen 4:135",
-        "question": "Hvad kræver retfærdighed, når en anklage retter sig mod en magthaver?",
+        "question": "Tør vi sige sandheden, også når den rammer vores egne?",
         "problem": "Når kritik kan koste livet, tør ingen sige magthaveren imod. Så vokser uretten i stilhed.",
         "solution": "Også en muslimsk magthaver står til ansvar. En tilståelse under tvang gælder ikke, og den anklagede har krav på at blive hørt ved en retfærdig domstol.",
         "quote": {
@@ -271,7 +309,7 @@ window.VO = {
           "by": "ʿUmar b. al-Khaṭṭāb i Abū Yūsuf: Kitāb al-Kharāj, s. 191–192"
         }
       },
-      "debate": "Hvordan kan vi efterprøve FN-missionens beskrivelse af protesterne?",
+      "debate": "Hvad skylder man en leder, der undertrykker sit eget folk?",
       "source": "UN News",
       "url": "https://news.un.org/en/story/2026/12/1169062",
       "photo": {
@@ -301,14 +339,33 @@ window.VO = {
         "Iranske myndigheder · kritiseres for undertrykkelse"
       ],
       "poll": {
-        "q": "Hvordan kan vi efterprøve FN-missionens beskrivelse af protesterne?",
+        "q": "Hvad skylder man en leder, der undertrykker sit eget folk?",
         "options": [
-          "Ved at høre iranerne selv",
-          "Ved at sammenligne kilder",
-          "Ved at se styrets svar",
-          "Det kan vi ikke udefra"
+          "At sige ham sandheden",
+          "At være tålmodig",
+          "At nægte at følge ham i uret",
+          "At hjælpe dem, han rammer"
+        ],
+        "proof": [
+          {
+            "t": "Den bedste jihād er et retfærdigt ord til en uretfærdig hersker.",
+            "by": "Sunan Abī Dāwūd 4344 (ṣaḥīḥ)"
+          },
+          {
+            "t": "Den, der ser noget hos sin leder, som han ikke bryder sig om, skal være tålmodig.",
+            "by": "Ṣaḥīḥ al-Bukhārī 7053"
+          },
+          {
+            "t": "Ingen lydighed i synd. Lydighed gælder kun i det rette.",
+            "by": "Ṣaḥīḥ al-Bukhārī 7257"
+          },
+          {
+            "t": "Hjælp din bror, når han lider uret, og når han gør uret: Hold hans hænder tilbage.",
+            "by": "Ṣaḥīḥ al-Bukhārī 2444"
+          }
         ]
-      }
+      },
+      "kort": "FN: Undertrykkelsen i Iran vokser"
     },
     {
       "id": "sudan-flugt",
@@ -319,7 +376,7 @@ window.VO = {
       ],
       "img": "dec-sudan-flugt.jpg",
       "title": "Sudan: Over 378.000 på flugt i Blå Nil",
-      "hook": "Hvem har magt til at ændre vilkårene for familier på flugt i Sudan?",
+      "hook": "Hvad er vores pligt, når to muslimske hære slår hinanden ihjel?",
       "date": "23. december",
       "stat": {
         "v": "378.000+",
@@ -337,8 +394,8 @@ window.VO = {
         "Hele samfund er ifølge FN afskåret fra nødhjælp."
       ],
       "islam": {
-        "ref": "Til refleksion · Koranen 90:14–16",
-        "question": "Hvilket ansvar har magthavere over for dem, der er drevet på flugt?",
+        "ref": "Til refleksion · Koranen 49:10",
+        "question": "Hvad betyder ordet brødre, når de skyder på hinanden?",
         "problem": "Hæren og RSF kæmper om magten, og familierne betaler med hjem, mad og liv.",
         "solution": "Magt taget med våben mod sit eget folk er uret. Begge parter må lægge våbnene, og nabolandene må stoppe våbenstrømmen og åbne vejene for nødhjælp.",
         "quote": {
@@ -347,7 +404,7 @@ window.VO = {
           "by": "Ṣaḥīḥ al-Bukhārī 31"
         }
       },
-      "debate": "Hvem har magt til at ændre vilkårene for familier på flugt i Sudan?",
+      "debate": "Hvad er vores pligt, når to muslimske hære slår hinanden ihjel?",
       "source": "UN News",
       "url": "https://news.un.org/en/story/2026/12/1169061",
       "photo": {
@@ -357,7 +414,7 @@ window.VO = {
         "license": "Public domain",
         "licenseUrl": "https://commons.wikimedia.org/wiki/File:Screengrab_of_refugee_camp_from_Number_of_Refugees_Who_Fled_Sudan_for_Chad_Double_in_Week.jpg"
       },
-      "follow": "Hvad fortæller tallene om krigen, og hvad mangler vi at vide om dens årsager?",
+      "follow": "Hvem sender våben til de to hære, og hvad får de ud af det?",
       "effects": [
         {
           "k": "Flugt",
@@ -388,14 +445,33 @@ window.VO = {
       ],
       "since": "April 2023",
       "poll": {
-        "q": "Hvem har magt til at ændre vilkårene for familier på flugt i Sudan?",
+        "q": "Hvad er vores pligt, når to muslimske hære slår hinanden ihjel?",
         "options": [
-          "Hæren og RSF",
-          "Nabolandene",
-          "Stormagterne",
-          "FN og hjælpeorganisationer"
+          "At mægle mellem dem",
+          "At stoppe våbnene til begge",
+          "At holde sig ude af striden",
+          "At hjælpe ofrene først"
+        ],
+        "proof": [
+          {
+            "t": "Kæmper to grupper af de troende mod hinanden, så stift fred mellem dem.",
+            "by": "Koranen 49:9 (uddrag)"
+          },
+          {
+            "t": "ʿImrān b. Ḥuṣayn tog afstand fra at sælge våben under indre strid.",
+            "by": "Ṣaḥīḥ al-Bukhārī, før hadith 2100"
+          },
+          {
+            "t": "Der vil komme stridigheder, hvor den, der sidder, er bedre end den, der står.",
+            "by": "Ṣaḥīḥ al-Bukhārī 7081"
+          },
+          {
+            "t": "Allah hjælper sin tjener, så længe tjeneren hjælper sin bror.",
+            "by": "Ṣaḥīḥ Muslim 2699"
+          }
         ]
-      }
+      },
+      "kort": "378.000 på flugt i Blå Nil"
     },
     {
       "id": "ukraine-boern",
@@ -406,7 +482,7 @@ window.VO = {
       ],
       "img": "dec-ukraine-boern.jpg",
       "title": "Børn i Ukraine går i skole under jorden",
-      "hook": "Hvad betyder en skoledag under jorden for et barn?",
+      "hook": "Har vi samme pligt over for et barn i Ukraine som over for et barn i Gaza?",
       "date": "22. december",
       "stat": {
         "v": "1.253",
@@ -424,8 +500,8 @@ window.VO = {
         "Det er 79 procent flere end i samme periode i 2025."
       ],
       "islam": {
-        "ref": "Til refleksion · Koranen 4:36",
-        "question": "Hvad indebærer ansvaret for børn, når beskyttelse er ulige fordelt?",
+        "ref": "Til refleksion · Koranen 5:32",
+        "question": "Hvad er ét liv værd, når det ikke er et af vores egne?",
         "problem": "Skoler og hospitaler er blevet en del af krigen. Mange børn lærer, at det er normalt at leve under jorden.",
         "solution": "Børn må aldrig være mål i krig, uanset hvem der angriber, og hvem deres forældre er. Hold skoler og hospitaler helt uden for kampene.",
         "quote": {
@@ -434,7 +510,7 @@ window.VO = {
           "by": "Ṣaḥīḥ al-Bukhārī 3015"
         }
       },
-      "debate": "Hvad betyder en skoledag under jorden for et barn?",
+      "debate": "Har vi samme pligt over for et barn i Ukraine som over for et barn i Gaza?",
       "source": "UN News",
       "url": "https://news.un.org/en/story/2026/12/1169054",
       "photo": {
@@ -444,7 +520,7 @@ window.VO = {
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "follow": "Hvilke beslutninger ligger bag valget mellem skole og sikkerhed?",
+      "follow": "Hvad gør det ved et barn at leve otte timer om dagen under jorden?",
       "effects": [
         {
           "k": "Undervisning",
@@ -464,14 +540,33 @@ window.VO = {
         "Lærere og skoler · organiserer sikker undervisning"
       ],
       "poll": {
-        "q": "Hvad betyder en skoledag under jorden for et barn?",
+        "q": "Har vi samme pligt over for et barn i Ukraine som over for et barn i Gaza?",
         "options": [
-          "Tryghed",
-          "En tabt barndom",
-          "Et tegn på modstand",
-          "Alt på én gang"
+          "Ja. Et barn er et barn",
+          "Ja, men kræfterne er små",
+          "De nærmeste kommer først",
+          "Kun hvis andre ikke gør det"
+        ],
+        "proof": [
+          {
+            "t": "Profeten ﷺ rejste sig for en jødes ligbåre. Han sagde: Er det ikke en sjæl?",
+            "by": "Ṣaḥīḥ al-Bukhārī 1312"
+          },
+          {
+            "t": "Når jeg pålægger jer noget, så gør så meget af det, I kan.",
+            "by": "Ṣaḥīḥ al-Bukhārī 7288"
+          },
+          {
+            "t": "Om velgørenhed: Begynd med dem, du har ansvar for.",
+            "by": "Ṣaḥīḥ al-Bukhārī 1426"
+          },
+          {
+            "t": "Løfter nok en fælles pligt, er resten fri for synd. Løfter ingen den, rammer den alle, der kunne.",
+            "by": "al-Shāfiʿī: al-Risāla, s. 366"
+          }
         ]
-      }
+      },
+      "kort": "Børn i Ukraine går i skole under jorden"
     },
     {
       "id": "kenya-ebola",
@@ -482,7 +577,7 @@ window.VO = {
       ],
       "img": "dec-kenya-ebola.jpg",
       "title": "Kenya erklærer ebolaudbruddet afsluttet",
-      "hook": "Hvad skal der til, før en epidemi kan kaldes afsluttet?",
+      "hook": "Er det mangel på tillid til Allah at gå i karantæne?",
       "date": "23. december",
       "stat": {
         "v": "42 dage",
@@ -499,8 +594,8 @@ window.VO = {
         "WHO fremhæver både sundhedspersonale og lokale borgere."
       ],
       "islam": {
-        "ref": "Til refleksion · Koranen 49:6",
-        "question": "Hvordan undersøger vi en melding, før vi giver den videre?",
+        "ref": "Til refleksion · Koranen 64:11",
+        "question": "Hvad betyder det at stole på Allah, når smitten står ved døren?",
         "problem": "Smitte rejser med mennesker, og rygter rejser hurtigere. Begge dele kan koste liv.",
         "solution": "Karantæne er omsorg for andre. De, der må blive hjemme, skal have mad og hjælp, og vi deler kun det, sundhedsmyndighederne har bekræftet.",
         "quote": {
@@ -510,7 +605,7 @@ window.VO = {
           "note": "om pest"
         }
       },
-      "debate": "Hvad skal der til, før en epidemi kan kaldes afsluttet?",
+      "debate": "Er det mangel på tillid til Allah at gå i karantæne?",
       "source": "UN News",
       "url": "https://news.un.org/en/story/2026/12/1169060",
       "photo": {
@@ -520,7 +615,7 @@ window.VO = {
         "license": "Public domain",
         "licenseUrl": "https://commons.wikimedia.org/wiki/File:Ebola_virus_virion.jpg"
       },
-      "follow": "Hvem afgør, hvilke oplysninger der er tilstrækkelige?",
+      "follow": "Hvem sørger for mad og løn til den, der må blive hjemme for andres skyld?",
       "effects": [
         {
           "k": "Smitte",
@@ -541,14 +636,33 @@ window.VO = {
       ],
       "since": "6. oktober",
       "poll": {
-        "q": "Hvad skal der til, før en epidemi kan kaldes afsluttet?",
+        "q": "Er det mangel på tillid til Allah at gå i karantæne?",
         "options": [
-          "Nok tid uden smitte",
-          "Kontrol i hele regionen",
-          "At folk stoler på tallene",
-          "Et stærkt sundhedsvæsen"
+          "Nej, værnet er også fra Allah",
+          "Nej. Først handling, så tillid",
+          "Ja, man bør overlade det til Ham",
+          "Det handler om at skåne andre"
+        ],
+        "proof": [
+          {
+            "t": "ʿUmar vendte om før pesten: Vi flygter fra Allahs bestemmelse til Allahs bestemmelse.",
+            "by": "Ṣaḥīḥ al-Bukhārī 5729"
+          },
+          {
+            "t": "Skal jeg binde kamelen eller lade den gå løs og stole på Allah? – Bind den, og stol på Allah.",
+            "by": "Jāmiʿ al-Tirmidhī 2517 (ḥasan)"
+          },
+          {
+            "t": "70.000 går i Paradis uden regnskab: De søger ikke besværgelser og brænding, men stoler på deres Herre.",
+            "by": "Ṣaḥīḥ al-Bukhārī 5705"
+          },
+          {
+            "t": "Den, der har syge kameler, må ikke føre dem hen til den, der har raske.",
+            "by": "Ṣaḥīḥ al-Bukhārī 5771"
+          }
         ]
-      }
+      },
+      "kort": "Ebolaudbruddet i Kenya er slut"
     },
     {
       "id": "letland",
@@ -560,7 +674,7 @@ window.VO = {
       ],
       "img": "dec-letland.jpg",
       "title": "Danske soldater i Letland som led i NATO’s tilstedeværelse",
-      "hook": "Hvilke interesser ligger bag Danmarks militære tilstedeværelse i Letland?",
+      "hook": "Hvornår er en militær alliance retfærdig?",
       "date": "9. december",
       "stat": {
         "v": "ca. 800",
@@ -578,8 +692,8 @@ window.VO = {
         "Regeringen begrunder bidraget med truslen fra Rusland."
       ],
       "islam": {
-        "ref": "Til refleksion · Koranen 8:61",
-        "question": "Hvordan vurderer vi en alliances begrundelse for at bruge militær magt?",
+        "ref": "Til refleksion · Koranen 5:2",
+        "question": "Hvad hjælper vi hinanden med, når vi slutter os sammen?",
         "problem": "Den ene side ruster sig for at føle sig tryg. Den anden ser en trussel og gør det samme. Så bliver alle mere bange.",
         "solution": "Krig er ikke noget, man ønsker sig. Danmark bør lægge lige så mange kræfter i forhandling som i afskrækkelse og sige klart, hvornår opgaven er løst.",
         "quote": {
@@ -589,7 +703,7 @@ window.VO = {
           "note": "uddrag"
         }
       },
-      "debate": "Hvilke interesser ligger bag Danmarks militære tilstedeværelse i Letland?",
+      "debate": "Hvornår er en militær alliance retfærdig?",
       "source": "Statsministeriet",
       "url": "https://stm.dk/presse/pressemeddelelser/2026/statsministeren-besoeger-de-danske-styrker-i-letland/",
       "photo": {
@@ -619,14 +733,34 @@ window.VO = {
         "Letland · værtsland for NATO-styrker"
       ],
       "poll": {
-        "q": "Hvilke interesser ligger bag Danmarks militære tilstedeværelse i Letland?",
+        "q": "Hvornår er en militær alliance retfærdig?",
         "options": [
-          "Danmarks egen sikkerhed",
-          "Hensynet til NATO og USA",
-          "Støtte til Baltikum",
-          "Andre interesser"
+          "Når den værner de forurettede",
+          "Når den ikke støtter uret",
+          "Når folket er blevet spurgt",
+          "Islam har ikke brug for den"
+        ],
+        "proof": [
+          {
+            "t": "Om pagten, der værnede enhver forurettet i Mekka: Blev jeg kaldt til den i islam, ville jeg svare ja.",
+            "by": "Ibn Hishām: al-Sīra 1/133–134"
+          },
+          {
+            "t": "Hjælp hinanden til godhed og gudsfrygt, ikke til synd og overgreb.",
+            "by": "Koranen 5:2"
+          },
+          {
+            "t": "… de afgør deres sager ved at rådføre sig med hinanden.",
+            "by": "Koranen 42:38 (uddrag)"
+          },
+          {
+            "t": "Der er ingen pagt i islam. Men en pagt fra før islam har islam kun gjort stærkere.",
+            "by": "Ṣaḥīḥ Muslim 2530"
+          }
         ]
-      }
+      },
+      "sted": "428",
+      "kort": "Danske soldater i Letland"
     },
     {
       "id": "offentlig-saldo",
@@ -637,7 +771,7 @@ window.VO = {
       ],
       "img": "dec-offentlig-saldo.jpg",
       "title": "Det offentlige fik et overskud på 15,5 mia. kr.",
-      "hook": "Hvad kan et offentligt overskud fortælle om borgernes vilkår?",
+      "hook": "Hvem har første ret til pengene, når der er overskud i fælleskassen?",
       "date": "21. december",
       "stat": {
         "v": "15,5 mia.",
@@ -664,8 +798,8 @@ window.VO = {
         "Udgifterne i tredje kvartal var 377,1 mia. kr."
       ],
       "islam": {
-        "ref": "Til refleksion · Koranen 4:58",
-        "question": "Hvordan kan befolkningen holde forvalterne af fælles midler til ansvar?",
+        "ref": "Til refleksion · Koranen 59:7",
+        "question": "Hvem går rigdommen på omgang imellem hos os?",
         "problem": "Et overskud viser, hvad staten har tilbage. Det viser ikke, hvilke familier der mangler noget.",
         "solution": "Fælles penge er betroet gods. Brug dem først dér, hvor behovet er størst, og vis åbent, hvem der får hvad.",
         "quote": {
@@ -674,7 +808,7 @@ window.VO = {
           "by": "Ibn Taymiyya: al-Siyāsa al-Sharʿiyya, s. 26"
         }
       },
-      "debate": "Hvad kan et offentligt overskud fortælle om borgernes vilkår?",
+      "debate": "Hvem har første ret til pengene, når der er overskud i fælleskassen?",
       "source": "Danmarks Statistik",
       "url": "https://www.dst.dk/nyt/52503",
       "photo": {
@@ -684,7 +818,7 @@ window.VO = {
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "follow": "Hvem bestemmer, hvilke behov der kommer først i budgettet?",
+      "follow": "Hvilket behov i dit eget område ville du sætte først?",
       "effects": [
         {
           "k": "Retning",
@@ -704,14 +838,33 @@ window.VO = {
         "Offentlig forvaltning og service · indtægter og udgifter"
       ],
       "poll": {
-        "q": "Hvad kan et offentligt overskud fortælle om borgernes vilkår?",
+        "q": "Hvem har første ret til pengene, når der er overskud i fælleskassen?",
         "options": [
-          "At økonomien er sund",
-          "At der er råd til mere velfærd",
-          "At borgerne betaler for meget",
-          "Meget lidt i sig selv"
+          "De fattigste",
+          "Alle, lige meget til hver",
+          "De, der har ydet mest",
+          "De, der kommer efter os"
+        ],
+        "proof": [
+          {
+            "t": "… så rigdommen ikke kun går på omgang mellem de rige iblandt jer.",
+            "by": "Koranen 59:7"
+          },
+          {
+            "t": "Abū Bakr delte lige: Det her er levebrød. Dér er lighed bedre end forrang.",
+            "by": "Abū Yūsuf: Kitāb al-Kharāj, s. 53"
+          },
+          {
+            "t": "ʿUmar: Jeg stiller ikke den, der kæmpede mod Sendebuddet ﷺ, lige med den, der kæmpede sammen med ham.",
+            "by": "Abū Yūsuf: Kitāb al-Kharāj, s. 53"
+          },
+          {
+            "t": "ʿUmar om Iraks jord: Hvad så med de muslimer, der kommer efter os?",
+            "by": "Abū Yūsuf: Kitāb al-Kharāj, s. 35"
+          }
         ]
-      }
+      },
+      "kort": "Det offentlige har overskud"
     },
     {
       "id": "boliglisten",
@@ -722,7 +875,7 @@ window.VO = {
       ],
       "img": "dec-boliglisten.jpg",
       "title": "Fire boligområder på statens liste over »parallelsamfund«",
-      "hook": "Hvad betyder det for en familie, at staten sætter en betegnelse på dens kvarter?",
+      "hook": "Hvad gør man, når loven ser på, hvor man kommer fra?",
       "date": "1. december",
       "stat": {
         "v": "4 områder",
@@ -743,7 +896,7 @@ window.VO = {
       ],
       "islam": {
         "ref": "Til refleksion · Koranen 49:13",
-        "question": "Hvilken plads bør oprindelse have, når vi vurderer et lokalsamfund?",
+        "question": "Hvad gør et menneske ædelt, og hvad gør det ikke?",
         "problem": "To områder kan have den samme ledighed og kriminalitet. Kun det ene kaldes et parallelsamfund, fordi beboernes oprindelse er en anden.",
         "solution": "Mål på det, familier mangler: arbejde, uddannelse og tryghed. Oprindelse siger intet om et menneskes værd og bør ikke afgøre, hvem der må blive boende.",
         "quote": {
@@ -753,7 +906,7 @@ window.VO = {
           "note": "ḥasan ifølge al-Albānī"
         }
       },
-      "debate": "Hvad betyder det for en familie, at staten sætter en betegnelse på dens kvarter?",
+      "debate": "Hvad gør man, når loven ser på, hvor man kommer fra?",
       "source": "Fagbladet Boligen",
       "url": "https://fagbladetboligen.dk/alle-nyheder/2026/december/ingen-nye-parallelsamfund/",
       "photo": {
@@ -800,14 +953,33 @@ window.VO = {
       ],
       "since": "30. november",
       "poll": {
-        "q": "Hvad betyder det for en familie, at staten sætter en betegnelse på dens kvarter?",
+        "q": "Hvad gør man, når loven ser på, hvor man kommer fra?",
         "options": [
-          "Den bliver stemplet",
-          "Den får mere hjælp",
-          "Den risikerer at skulle flytte",
-          "Det mærkes ikke i hverdagen"
+          "Klager ad lovens vej",
+          "Siger højt, at det er uret",
+          "Gør selv listen overflødig",
+          "Står sammen med de ramte"
+        ],
+        "proof": [
+          {
+            "t": "Allah har hørt hende, der gik i rette med dig om sin mand og klagede til Allah.",
+            "by": "Koranen 58:1"
+          },
+          {
+            "t": "Allah bryder sig ikke om, at det onde siges højt, undtagen af den, der har lidt uret.",
+            "by": "Koranen 4:148"
+          },
+          {
+            "t": "Allah ændrer ikke et folks tilstand, før de ændrer det, der er i dem selv.",
+            "by": "Koranen 13:11"
+          },
+          {
+            "t": "En muslim er en muslims bror. Han gør ham ikke uret og lader ham ikke i stikken.",
+            "by": "Ṣaḥīḥ al-Bukhārī 2442"
+          }
         ]
-      }
+      },
+      "kort": "Fire boligområder på statens liste"
     },
     {
       "id": "skoleloeft",
@@ -818,7 +990,7 @@ window.VO = {
       ],
       "img": "dec-skoleloeft.jpg",
       "title": "Fire skoler i Halsnæs og Helsingør udvalgt til fagligt løft",
-      "hook": "Hvem bør afgøre, hvad børnene på de fire skoler har mest brug for?",
+      "hook": "Hvem har det første ansvar for, at et barn lærer at læse?",
       "date": "7. december",
       "stat": {
         "v": "1,5 mia. kr.",
@@ -838,8 +1010,8 @@ window.VO = {
         "De første midler skal efter planen komme ved skolestart i 2027."
       ],
       "islam": {
-        "ref": "Til refleksion · Koranen 4:58",
-        "question": "Hvad betyder ansvaret for børns dannelse for familier, lærere og myndigheder?",
+        "ref": "Til refleksion · Koranen 39:9",
+        "question": "Hvad skylder vi det barn, der bliver hægtet af?",
         "problem": "Næsten hver fjerde elev på de udvalgte skoler består ikke dansk og matematik. Det følger dem i uddannelse og arbejde.",
         "solution": "Et barns læring er et fælles ansvar. Læs med dit barn hver dag, mød op på skolen, og lad foreningen åbne en lektiecafé, før pengene kommer i 2027.",
         "quote": {
@@ -848,7 +1020,7 @@ window.VO = {
           "by": "Ṣaḥīḥ al-Bukhārī 893"
         }
       },
-      "debate": "Hvem bør afgøre, hvad børnene på de fire skoler har mest brug for?",
+      "debate": "Hvem har det første ansvar for, at et barn lærer at læse?",
       "source": "Børne- og Undervisningsministeriet",
       "url": "https://uvm.dk/aktuelt/nyheder/2026/december/261204-100-skoler-styrkes-med-halvanden-milliard/",
       "photo": {
@@ -900,14 +1072,33 @@ window.VO = {
         "Skoleledelserne · skal tilpasse indsatsen til elevernes behov"
       ],
       "poll": {
-        "q": "Hvem bør afgøre, hvad børnene på de fire skoler har mest brug for?",
+        "q": "Hvem har det første ansvar for, at et barn lærer at læse?",
         "options": [
-          "Lærerne",
           "Forældrene",
-          "Kommunen",
-          "Ministeriet"
+          "Staten",
+          "Læreren",
+          "Barnet selv"
+        ],
+        "proof": [
+          {
+            "t": "Manden er hyrde for sin familie, og kvinden er hyrde i sin mands hus. Begge står til ansvar.",
+            "by": "Ṣaḥīḥ al-Bukhārī 893"
+          },
+          {
+            "t": "Fanger fra Badr kunne købe sig fri ved at lære børnene i Medina at skrive.",
+            "by": "Musnad Aḥmad 2216"
+          },
+          {
+            "t": "Selv myren i sin tue beder for den, der lærer mennesker det gode.",
+            "by": "Jāmiʿ al-Tirmidhī 2685 (ṣaḥīḥ)"
+          },
+          {
+            "t": "Den, der går en vej for at finde viden, gør Allah vejen til Paradis let for.",
+            "by": "Ṣaḥīḥ Muslim 2699"
+          }
         ]
-      }
+      },
+      "kort": "Fire skoler får et fagligt løft"
     },
     {
       "id": "akutteam",
@@ -918,7 +1109,7 @@ window.VO = {
       ],
       "img": "dec-akutteam.jpg",
       "title": "Nyt ansvar for akut hjælp i hjemmet",
-      "hook": "Hvem kan en familie holde ansvarlig, når akutplejen skifter hænder?",
+      "hook": "Hvem har pligten til at passe den syge derhjemme?",
       "date": "22. december",
       "stat": {
         "v": "1/1",
@@ -932,7 +1123,7 @@ window.VO = {
       ],
       "islam": {
         "ref": "Til refleksion · Koranen 4:36",
-        "question": "Hvordan fordeles omsorgsansvaret mellem familie og samfund?",
+        "question": "Hvem i verset har du ikke besøgt længe?",
         "problem": "Når ansvaret skifter hænder, kan den syge og de pårørende stå tilbage med ét spørgsmål: Hvem ringer vi til nu?",
         "solution": "Omsorg for den syge er hele fællesskabets opgave. Regionen må give én tydelig kontakt, og vi kan selv banke på hos naboen og læse brevet sammen.",
         "quote": {
@@ -941,7 +1132,7 @@ window.VO = {
           "by": "Ṣaḥīḥ al-Bukhārī 6011"
         }
       },
-      "debate": "Hvem kan en familie holde ansvarlig, når akutplejen skifter hænder?",
+      "debate": "Hvem har pligten til at passe den syge derhjemme?",
       "source": "Rudersdal Kommune",
       "url": "https://rudersdal.dk/nyheder/akutteamet-har-flyttet-behandlingen-hjem-i-borgernes-stuer",
       "photo": {
@@ -996,14 +1187,33 @@ window.VO = {
       ],
       "since": "2018",
       "poll": {
-        "q": "Hvem kan en familie holde ansvarlig, når akutplejen skifter hænder?",
+        "q": "Hvem har pligten til at passe den syge derhjemme?",
         "options": [
-          "Regionen",
-          "Kommunen",
-          "Hospitalet",
-          "Det er uklart"
+          "Familien",
+          "Naboen",
+          "Staten",
+          "Den, der kan faget"
+        ],
+        "proof": [
+          {
+            "t": "Hvem har mest ret til min omsorg? – Din mor, din mor, din mor og så din far.",
+            "by": "Ṣaḥīḥ al-Bukhārī 5971"
+          },
+          {
+            "t": "Jibrīl blev ved med at minde mig om naboen, til jeg troede, at han ville gøre ham til arving.",
+            "by": "Ṣaḥīḥ al-Bukhārī 6014"
+          },
+          {
+            "t": "ʿUmar mødte kristne med spedalskhed og gav dem del i almissen og fast kost.",
+            "by": "al-Balādhurī: Futūḥ al-Buldān, s. 131"
+          },
+          {
+            "t": "Da Saʿd blev såret, bar man ham til Rufayda, som plejede de sårede.",
+            "by": "al-Bukhārī: al-Adab al-Mufrad 1129 (ṣaḥīḥ)"
+          }
         ]
-      }
+      },
+      "kort": "Nyt ansvar for akut hjælp hjemme"
     },
     {
       "id": "hilleroed-sms",
@@ -1014,7 +1224,7 @@ window.VO = {
       ],
       "img": "dec-hilleroed-sms.jpg",
       "title": "Databrud hos Hillerøds sms-leverandør",
-      "hook": "Hvem har ansvaret for vores oplysninger, når kommunen bruger private firmaer?",
+      "hook": "Hvornår hæfter den, der mister det, andre har betroet ham?",
       "date": "10. december",
       "stat": {
         "v": "22/10 – 21/11",
@@ -1032,7 +1242,7 @@ window.VO = {
       ],
       "islam": {
         "ref": "Til refleksion · Koranen 4:58",
-        "question": "Hvad indebærer det at få betroet andre menneskers private oplysninger?",
+        "question": "Hvad har andre betroet dig, som du sjældent tænker over?",
         "problem": "Borgeren vælger ikke leverandøren, men det er borgerens oplysninger, der slipper ud. Så bliver ansvaret let væk mellem kommune og firma.",
         "solution": "Det, andre betror dig, skal du vogte. Gem så lidt som muligt, slet det til tiden, og giv hver berørt borger direkte besked.",
         "quote": {
@@ -1042,7 +1252,7 @@ window.VO = {
           "note": "vurderet ḥasan"
         }
       },
-      "debate": "Hvem har ansvaret for vores oplysninger, når kommunen bruger private firmaer?",
+      "debate": "Hvornår hæfter den, der mister det, andre har betroet ham?",
       "source": "Hillerød Kommune",
       "url": "https://www.hillerod.dk/nyheder-og-fakta/nyheder/2026/sikkerhedsbrud-hos-sms-leverandor-kan-berore-borgere-i-hillerod-kommune/",
       "photo": {
@@ -1084,14 +1294,33 @@ window.VO = {
         "Underleverandøren · håndterer sms’er for flere leverandører"
       ],
       "poll": {
-        "q": "Hvem har ansvaret for vores oplysninger, når kommunen bruger private firmaer?",
+        "q": "Hvornår hæfter den, der mister det, andre har betroet ham?",
         "options": [
-          "Kommunen",
-          "Firmaet",
-          "Staten",
-          "Alle tre"
+          "Altid",
+          "Kun hvis han har sjusket",
+          "Når han får penge for det",
+          "Når han tier om det"
+        ],
+        "proof": [
+          {
+            "t": "Allah påbyder jer at give det betroede tilbage til dem, det tilhører.",
+            "by": "Koranen 4:58"
+          },
+          {
+            "t": "Den, der får noget i forvaring, hæfter ikke for det.",
+            "by": "Sunan Ibn Mājah 2401 (ḥasan)"
+          },
+          {
+            "t": "ʿAlī lod vaskere og guldsmede erstatte det, de mistede. Kun det holder folk på rette vej, sagde han.",
+            "by": "Ibn Abī Shayba: al-Muṣannaf 21051"
+          },
+          {
+            "t": "Om vådt korn nederst i bunken: Læg det øverst, så folk kan se det. Den, der snyder, hører ikke til mine.",
+            "by": "Ṣaḥīḥ Muslim 102"
+          }
         ]
-      }
+      },
+      "kort": "Databrud hos Hillerøds sms-firma"
     },
     {
       "id": "usa-iran",
@@ -1104,7 +1333,7 @@ window.VO = {
       ],
       "img": "dec-usa-iran.jpg",
       "title": "Trump om Iran: Ingen nye angreb planlagt lige nu",
-      "hook": "Hvordan kan vi skelne et politisk signal fra en ændring i amerikansk politik?",
+      "hook": "Kan man stole på en aftale med den, der har brudt den før?",
       "date": "23. december",
       "stat": {
         "v": "1. møde",
@@ -1117,8 +1346,8 @@ window.VO = {
         "Trump sagde, at Eisenkot må afgøre tilgangen til afvæbning af Hamas."
       ],
       "islam": {
-        "ref": "Til refleksion · Koranen 8:61",
-        "question": "Hvordan kan vi vurdere løfter om fred ud fra følgerne for regionens befolkning?",
+        "ref": "Til refleksion · Koranen 8:61–62",
+        "question": "Hvad gør vi, når den, der rækker hånden frem, måske vil narre os?",
         "problem": "»Lige nu« er ikke fred. Så længe der ingen aftale er, kan angrebene begynde igen, når det passer den stærke.",
         "solution": "Fred kræver en aftale, der binder begge parter, og som ingen bryder i det skjulte. Forhandl åbent, og beskyt de civile først.",
         "quote": {
@@ -1128,7 +1357,7 @@ window.VO = {
           "note": "ṣaḥīḥ ifølge al-Albānī"
         }
       },
-      "debate": "Hvordan kan vi skelne et politisk signal fra en ændring i amerikansk politik?",
+      "debate": "Kan man stole på en aftale med den, der har brudt den før?",
       "source": "BBC News",
       "url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o",
       "photo": {
@@ -1138,7 +1367,7 @@ window.VO = {
         "license": "CC BY-SA 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
-      "follow": "Hvilke handlinger fra USA, Israel eller Iran ville ændre vores vurdering?",
+      "follow": "Hvad skulle USA, Israel og Iran hver især gøre, før du ville tro på freden?",
       "effects": [
         {
           "k": "Civile",
@@ -1171,14 +1400,33 @@ window.VO = {
       ],
       "since": "22. december",
       "poll": {
-        "q": "Hvordan kan vi skelne et politisk signal fra en ændring i amerikansk politik?",
+        "q": "Kan man stole på en aftale med den, der har brudt den før?",
         "options": [
-          "Se på handlingerne",
-          "Følg militærets bevægelser",
-          "Se, hvad Israel gør",
-          "Vent og se"
+          "Ja, hvis han søger fred",
+          "Kun så længe han holder ord",
+          "Nej, ikke to gange",
+          "Nej. Sig den åbent op"
+        ],
+        "proof": [
+          {
+            "t": "Hælder de til fred, så gør det også, og stol på Allah.",
+            "by": "Koranen 8:61"
+          },
+          {
+            "t": "Så længe de holder ord over for jer, så hold ord over for dem.",
+            "by": "Koranen 9:7 (uddrag)"
+          },
+          {
+            "t": "En troende bliver ikke stukket to gange fra det samme hul.",
+            "by": "Ṣaḥīḥ al-Bukhārī 6133"
+          },
+          {
+            "t": "Frygter du svig fra et folk, så sig aftalen åbent op over for dem.",
+            "by": "Koranen 8:58"
+          }
         ]
-      }
+      },
+      "kort": "Trump: Ingen nye angreb på Iran lige nu"
     },
     {
       "id": "usa-fond",
@@ -1189,7 +1437,7 @@ window.VO = {
       ],
       "img": "dec-usa-fond.jpg",
       "title": "Trumps biblioteksfond vil købe historisk bygning",
-      "hook": "Hvordan afgør man, om en handel mellem staten og en privat fond er rimelig?",
+      "hook": "Må en leder handle med det, han selv bestyrer for folket?",
       "date": "22. december",
       "stat": {
         "v": "25 mio.",
@@ -1202,8 +1450,8 @@ window.VO = {
         "Demokrater vil blokere handlen. Den ansvarlige myndighed siger, at loven er fulgt."
       ],
       "islam": {
-        "ref": "Til refleksion · Koranen 4:58",
-        "question": "Hvilke krav bør gælde, når en magthaver selv har interesse i en beslutning?",
+        "ref": "Til refleksion · Koranen 2:188",
+        "question": "Hvem vogter folkets ejendom, når vogteren selv vil købe?",
         "problem": "Præsidentens egen regering sælger til præsidentens egen fond. Så kan ingen vide, om prisen er sat for folkets skyld eller for hans.",
         "solution": "Den, der forvalter fælles ejendom, må ikke selv få gavn af handlen. Udbyd bygningen åbent, og lad uafhængige folk sætte prisen.",
         "quote": {
@@ -1213,7 +1461,7 @@ window.VO = {
           "note": "om en embedsmand, der beholdt gaver"
         }
       },
-      "debate": "Hvordan afgør man, om en handel mellem staten og en privat fond er rimelig?",
+      "debate": "Må en leder handle med det, han selv bestyrer for folket?",
       "source": "BBC News",
       "url": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo",
       "photo": {
@@ -1265,14 +1513,33 @@ window.VO = {
         "Offentligheden · har interesse i bygningens fremtid"
       ],
       "poll": {
-        "q": "Hvordan afgør man, om en handel mellem staten og en privat fond er rimelig?",
+        "q": "Må en leder handle med det, han selv bestyrer for folket?",
         "options": [
-          "En uvildig vurdering",
-          "Et åbent udbud",
-          "Kongressens ja",
-          "Handlen bør slet ikke ske"
+          "Nej, aldrig",
+          "Kun på samme vilkår som andre",
+          "Kun med vidner på det hele",
+          "Ja, hvis folket får gavn af det"
+        ],
+        "proof": [
+          {
+            "t": "ʿUmar til sin søn, hvis kameler blev fede på fælles græs: Tag det, du gav, og læg resten i fælleskassen.",
+            "by": "al-Bayhaqī: al-Sunan al-Kubrā 11811"
+          },
+          {
+            "t": "ʿUmar til sine sønner, der havde fået et lån af en guvernør: Fik hele hæren det samme?",
+            "by": "Mālik: al-Muwaṭṭaʾ, al-Qirāḍ nr. 1"
+          },
+          {
+            "t": "Om forældreløses formue: Når I overdrager den til dem, så tag vidner på det.",
+            "by": "Koranen 4:6 (uddrag)"
+          },
+          {
+            "t": "Det, lederen gør på folkets vegne, er bundet af folkets gavn.",
+            "by": "al-Suyūṭī: al-Ashbāh wa-l-Naẓāʾir, s. 121"
+          }
         ]
-      }
+      },
+      "kort": "Trumps fond vil købe historisk bygning"
     },
     {
       "id": "usa-banker",
@@ -1283,7 +1550,7 @@ window.VO = {
       ],
       "img": "dec-usa-banker.jpg",
       "title": "USA fastholder ekstra kapitalkrav til storbanker",
-      "hook": "Hvem bærer risikoen, hvis en stor bank kommer i vanskeligheder?",
+      "hook": "Er en sikrere bank også en mere retfærdig bank?",
       "date": "21. december",
       "stat": {
         "v": "2027",
@@ -1296,8 +1563,8 @@ window.VO = {
         "Det ekstra krav er en del af reglerne for bankernes robusthed."
       ],
       "islam": {
-        "ref": "Til refleksion · Koranen 4:29",
-        "question": "Hvilke spørgsmål rejser islamisk økonomi om forholdet mellem gevinst og risiko?",
+        "ref": "Til refleksion · Koranen 2:276",
+        "question": "Hvad vokser, og hvad svinder ind, når penge skal lave penge?",
         "problem": "Kapitalkrav gør banken stærkere. De ændrer ikke på renten: Låntageren skylder den, også når det går galt.",
         "solution": "Islam forbyder renten (ribā). Den, der vil have del i gevinsten, skal også bære risikoen, fx som medejer af projektet i stedet for långiver.",
         "quote": {
@@ -1307,7 +1574,7 @@ window.VO = {
           "note": "uddrag"
         }
       },
-      "debate": "Hvem bærer risikoen, hvis en stor bank kommer i vanskeligheder?",
+      "debate": "Er en sikrere bank også en mere retfærdig bank?",
       "source": "Federal Reserve",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
       "photo": {
@@ -1317,7 +1584,7 @@ window.VO = {
         "license": "Public domain",
         "licenseUrl": "https://commons.wikimedia.org/wiki/File:Eccles_Building_%2826088200676%29.jpg"
       },
-      "follow": "Hvorfor kan banker, kunder og myndigheder have forskellige interesser?",
+      "follow": "Hvad kan en familie i Danmark gøre, hvis den vil købe bolig uden rente?",
       "effects": [
         {
           "k": "Nye regler",
@@ -1337,14 +1604,33 @@ window.VO = {
         "Storbankerne · skal kunne absorbere tab"
       ],
       "poll": {
-        "q": "Hvem bærer risikoen, hvis en stor bank kommer i vanskeligheder?",
+        "q": "Er en sikrere bank også en mere retfærdig bank?",
         "options": [
-          "Bankens ejere",
-          "Kunderne",
-          "Skatteyderne",
-          "Hele verdensøkonomien"
+          "Nej, uretten er selve renten",
+          "Ja, den skader færre",
+          "Kun hvis den deler tabet",
+          "Kun hvis den skåner den trængte"
+        ],
+        "proof": [
+          {
+            "t": "Så får I jeres hovedstol. I gør ikke uret, og der gøres ikke uret mod jer.",
+            "by": "Koranen 2:279"
+          },
+          {
+            "t": "Gør ikke skade, og gengæld ikke skade med skade.",
+            "by": "Sunan Ibn Mājah 2340 (ṣaḥīḥ)"
+          },
+          {
+            "t": "Udbyttet tilhører den, der bærer risikoen.",
+            "by": "Sunan Abī Dāwūd 3508 (ḥasan)"
+          },
+          {
+            "t": "Er han i nød, så giv ham henstand, til det bliver lettere.",
+            "by": "Koranen 2:280"
+          }
         ]
-      }
+      },
+      "kort": "USA fastholder krav til storbanker"
     },
     {
       "id": "kina-chip",
@@ -1356,7 +1642,7 @@ window.VO = {
       ],
       "img": "dec-kina-chip.jpg",
       "title": "USA’s chipforslag kan ramme Kinas AI-industri",
-      "hook": "Hvad forsøger USA at opnå ved at begrænse adgangen til chips?",
+      "hook": "Hvad skal muslimske lande gøre, når andre ejer den teknologi, de lever af?",
       "date": "23. december",
       "stat": {
         "v": "2",
@@ -1369,8 +1655,8 @@ window.VO = {
         "Analytikere peger på mulige kinesiske modsvar."
       ],
       "islam": {
-        "ref": "Til refleksion · Koranen 5:8",
-        "question": "Hvilken betydning har teknologisk afhængighed for muslimske samfund?",
+        "ref": "Til refleksion · Koranen 57:25",
+        "question": "Hvad gør et folk, der har brug for styrken, men ikke selv kan forme den?",
         "problem": "To stormagter bruger teknologi som våben. Lande, der kun køber og ikke selv kan bygge, må rette sig efter den, der sælger.",
         "solution": "De fag, et samfund ikke kan undvære, er en fælles pligt (farḍ kifāyah). Muslimske lande må uddanne, forske og producere sammen, så ingen kan lukke for dem.",
         "quote": {
@@ -1380,7 +1666,7 @@ window.VO = {
           "note": "om landbrug, vævning og byggeri"
         }
       },
-      "debate": "Hvad forsøger USA at opnå ved at begrænse adgangen til chips?",
+      "debate": "Hvad skal muslimske lande gøre, når andre ejer den teknologi, de lever af?",
       "source": "South China Morning Post",
       "url": "https://www.scmp.com/economy/china-economy/article/3379143/new-cold-war-ai-how-us-chip-bill-could-threaten-trade-truce-prompt-chinese-response",
       "photo": {
@@ -1390,7 +1676,7 @@ window.VO = {
         "license": "Pexels",
         "licenseUrl": "https://www.pexels.com/license/"
       },
-      "follow": "Hvad taler for sikkerhedshensyn, og hvad taler for økonomisk rivalisering?",
+      "follow": "Hvilke fag burde flere af vores unge gå ind i?",
       "effects": [
         {
           "k": "Kina",
@@ -1410,14 +1696,33 @@ window.VO = {
         "Kinesiske AI-virksomheder · har brug for chips"
       ],
       "poll": {
-        "q": "Hvad forsøger USA at opnå ved at begrænse adgangen til chips?",
+        "q": "Hvad skal muslimske lande gøre, når andre ejer den teknologi, de lever af?",
         "options": [
-          "Beskytte sin sikkerhed",
-          "Bevare sit forspring",
-          "Presse Kina i handelskrigen",
-          "Alt på én gang"
+          "Bygge den selv",
+          "Lære den af andre",
+          "Købe den og handle med alle",
+          "Gå sammen om den"
+        ],
+        "proof": [
+          {
+            "t": "Disse håndværk er en fælles pligt, for uden dem er folks behov ikke dækket.",
+            "by": "Ibn Taymiyya: al-Ḥisba fī al-Islām, s. 24"
+          },
+          {
+            "t": "Profeten ﷺ bad Zayd lære jødernes skrift. Han kunne det på en halv måned.",
+            "by": "Sunan Abī Dāwūd 3645 (ḥasan ṣaḥīḥ)"
+          },
+          {
+            "t": "Profeten ﷺ købte mad på kredit af en jøde og gav sin brynje i pant.",
+            "by": "Ṣaḥīḥ al-Bukhārī 2068"
+          },
+          {
+            "t": "De troende er som en bygning, hvor den ene del holder den anden oppe.",
+            "by": "Ṣaḥīḥ al-Bukhārī 481"
+          }
         ]
-      }
+      },
+      "kort": "Chipforslag kan ramme Kinas AI-industri"
     },
     {
       "id": "kina-mineraler",
@@ -1429,7 +1734,7 @@ window.VO = {
       ],
       "img": "dec-kina-mineraler.jpg",
       "title": "Kina giver bøder for eksport af gallium",
-      "hook": "Hvilken politisk magt kan kontrollen over et råstof give?",
+      "hook": "Hvem ejer det, der ligger i jorden?",
       "date": "23. december",
       "stat": {
         "v": "518 mio.+",
@@ -1442,8 +1747,8 @@ window.VO = {
         "Virksomhederne blev straffet for at omgå kontrollen."
       ],
       "islam": {
-        "ref": "Til refleksion · Koranen 83:1–3",
-        "question": "Hvem bør have gavn af et samfunds naturressourcer?",
+        "ref": "Til refleksion · Koranen 2:29",
+        "question": "Hvem er »jer«, når alt på jorden er skabt for jer?",
         "problem": "Mineraler bliver et pressionsmiddel mellem stater. Spørgsmålet om, hvem jordens rigdom tilhører, bliver ikke stillet.",
         "solution": "Åbne forekomster er fælles for alle og må ikke gives væk til enkelte. Om metaller, der skal udvindes, er de lærde uenige. Spørg derfor altid: Hvem får udbyttet?",
         "quote": {
@@ -1453,7 +1758,7 @@ window.VO = {
           "note": "om åbne forekomster som salt og olie"
         }
       },
-      "debate": "Hvilken politisk magt kan kontrollen over et råstof give?",
+      "debate": "Hvem ejer det, der ligger i jorden?",
       "source": "South China Morning Post",
       "url": "https://www.scmp.com/economy/global-economy/article/3379150/china-imposes-hefty-fines-japanese-firms-illegal-critical-mineral-exports",
       "photo": {
@@ -1463,7 +1768,7 @@ window.VO = {
         "license": "CC BY-SA 3.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
       },
-      "follow": "Hvilke oplysninger ville skelne en handelstvist fra en bredere politisk strategi?",
+      "follow": "Hvem får udbyttet, når et land sælger sine råstoffer?",
       "effects": [
         {
           "k": "Virksomheder",
@@ -1483,14 +1788,33 @@ window.VO = {
         "Eksportører · skal følge reglerne for gallium"
       ],
       "poll": {
-        "q": "Hvilken politisk magt kan kontrollen over et råstof give?",
+        "q": "Hvem ejer det, der ligger i jorden?",
         "options": [
-          "Pres på andre lande",
-          "Kontrol over prisen",
-          "Et teknologisk forspring",
-          "Kun magt på kort sigt"
+          "Alle i fællesskab",
+          "Staten på alles vegne",
+          "Den, der ejer jorden",
+          "Den, der får det op"
+        ],
+        "proof": [
+          {
+            "t": "Muslimerne er fælles om tre ting: græs, vand og ild.",
+            "by": "Sunan Abī Dāwūd 3477 (ṣaḥīḥ)"
+          },
+          {
+            "t": "Mālik om nye miner: De er op til lederen, som lader folk arbejde i dem.",
+            "by": "Saḥnūn: al-Mudawwana 3/195"
+          },
+          {
+            "t": "Faste mineraler tilhører den, der ejer den jord, de ligger i.",
+            "by": "Ibn Qudāma: al-Mughnī 3/56"
+          },
+          {
+            "t": "Den, der dyrker jord, som ingen ejer, har mest ret til den.",
+            "by": "Ṣaḥīḥ al-Bukhārī 2335"
+          }
         ]
-      }
+      },
+      "kort": "Kina giver bøder for gallium"
     },
     {
       "id": "kina-parkinson",
@@ -1502,7 +1826,7 @@ window.VO = {
       ],
       "img": "dec-kina-parkinson.jpg",
       "title": "Kinesisk Parkinson-behandling må testes i USA",
-      "hook": "Hvad kan vi udlede af en tilladelse til at afprøve en behandling?",
+      "hook": "Må man prøve en behandling, som ingen ved om virker?",
       "date": "23. december",
       "stat": {
         "v": "ALC01",
@@ -1515,8 +1839,8 @@ window.VO = {
         "Tilladelsen gælder forsøg. Effekten hos patienter er endnu ukendt."
       ],
       "islam": {
-        "ref": "Til refleksion · Koranen 49:6",
-        "question": "Hvilket ansvar har vi, når vi deler sundhedsnyheder med mennesker, der håber på hjælp?",
+        "ref": "Til refleksion · Koranen 26:80",
+        "question": "Hvem takker vi, når medicinen virker?",
         "problem": "En overskrift kan give en syg familie håb, længe før nogen ved, om behandlingen virker.",
         "solution": "Søg behandling, og støt forskningen. Men lov ikke mere, end forsøgene har vist, og del ikke nyheden som en kur.",
         "quote": {
@@ -1526,7 +1850,7 @@ window.VO = {
           "note": "ṣaḥīḥ ifølge al-Albānī"
         }
       },
-      "debate": "Hvad kan vi udlede af en tilladelse til at afprøve en behandling?",
+      "debate": "Må man prøve en behandling, som ingen ved om virker?",
       "source": "South China Morning Post",
       "url": "https://www.scmp.com/tech/tech-trends/article/3379154/experimental-parkinsons-therapy-built-alibaba-ai-model-cleared-us-clinical-trials",
       "photo": {
@@ -1556,14 +1880,33 @@ window.VO = {
         "USA · har givet tilladelse til forsøg"
       ],
       "poll": {
-        "q": "Hvad kan vi udlede af en tilladelse til at afprøve en behandling?",
+        "q": "Må man prøve en behandling, som ingen ved om virker?",
         "options": [
-          "Kun at den må testes",
-          "At den er sikker",
-          "At den virker",
-          "At Kina er foran"
+          "Ja, vi skal søge en kur",
+          "Kun hvis den syge selv vil",
+          "Kun hvis lægen hæfter",
+          "Nej, tålmodighed er bedre"
+        ],
+        "proof": [
+          {
+            "t": "Søg behandling, for Allah har ikke ladet en sygdom komme uden en kur, undtagen alderdom.",
+            "by": "Sunan Abī Dāwūd 3855 (ṣaḥīḥ)"
+          },
+          {
+            "t": "Profeten ﷺ fik medicin imod sin vilje: Havde jeg ikke forbudt jer at give mig den?",
+            "by": "Ṣaḥīḥ al-Bukhārī 4458"
+          },
+          {
+            "t": "Den, der behandler uden at være kendt som læge, hæfter for det.",
+            "by": "Sunan Abī Dāwūd 4586 (ḥasan)"
+          },
+          {
+            "t": "Til en kvinde med epilepsi: Vil du, så vær tålmodig, og Paradis er dit. Vil du, beder jeg Allah helbrede dig.",
+            "by": "Ṣaḥīḥ al-Bukhārī 5652"
+          }
         ]
-      }
+      },
+      "kort": "Kinesisk Parkinson-behandling skal testes"
     }
   ]
 };

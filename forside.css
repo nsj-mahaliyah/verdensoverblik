@@ -1,0 +1,42 @@
+/* Forsiden med én sag ad gangen (forside.js). --k er én kortenhed på skærmen, så billede, steder og tråd altid passer sammen.
+   16:9 viser 820 enheder i bredden. På en høj skærm zoomes ind, men USA og Kina er altid med. */
+#bred,.filmPill{display:none}
+@media (min-width:901px) and (min-aspect-ratio:5/4){
+#home.bred{padding:0;display:none}
+#home.bred.on{display:block}
+#home.bred>:not(#bred){display:none}
+#home.bred #bred{--k:max(100vw / 820,min(100vw / 590,100vh / 440));--y0:26;--px:calc(50vw + (var(--x) - 518) * var(--k));--py:calc((var(--y) - var(--y0)) * var(--k));--bund:56vh;
+  display:block;position:absolute;inset:0;overflow:hidden;background:#050d17}
+body[data-view=home]:has(#home.bred) .askmini{display:flex}
+body[data-view=home]:has(#home.bred) .filmPill{display:inline-flex}
+body[data-view=home]:has(#home.bred) #keys{display:none}
+.jord,.steder{position:absolute;max-width:none}
+.jord{left:calc(50vw - 618 * var(--k));top:calc((8 - var(--y0)) * var(--k));width:calc(1150 * var(--k));height:calc(470 * var(--k))}
+.skygge{position:absolute;inset:0;background:linear-gradient(0deg,#050d17 15%,#050d17eb 34%,#050d1780 52%,#050d1700 70%),linear-gradient(180deg,#050d17d9,#050d1700 17%)}
+.steder{left:calc(50vw - 518 * var(--k));top:calc(-1 * var(--y0) * var(--k));width:calc(1000 * var(--k));height:calc(480 * var(--k));overflow:visible}
+.lande path{fill:var(--c);fill-opacity:.34;stroke:var(--c);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.lande .bue{fill:none;stroke-opacity:.9;stroke-width:2.5;stroke-dasharray:2 7;stroke-linecap:round}
+.lande circle{fill:var(--c)}
+.sted circle{fill:var(--c);stroke:#050d17;stroke-width:.7}
+.sted text{font:700 10px Poppins,sans-serif;fill:#fff;stroke:#050d17;stroke-width:2.6;paint-order:stroke;stroke-linejoin:round}
+.sted.lys circle{r:3.6px;fill:#fff;stroke:var(--c);stroke-width:2.2}
+.sted.lys text{opacity:0}
+.sted.set:not(.lys){opacity:.5}
+.traad{position:absolute;left:calc(var(--px) - .1rem);top:calc(var(--py) + 4 * var(--k));width:.2rem;height:calc(var(--bund) - var(--py) - 4 * var(--k));background:var(--c)}
+.ophaeng{position:absolute;top:var(--bund);left:clamp(3.4vw,calc(var(--px) - 7vw),40.6vw);width:56vw;padding:2.2vh 0 0;border-top:.3rem solid var(--c);text-align:left;color:#fff}
+.ophaeng h2{font:700 min(3.3vw,5.9vh)/1.1 Poppins,sans-serif;letter-spacing:-.035em;text-wrap:balance}
+.ophaeng p{margin-top:1.5vh;font:500 min(1.95vw,3.5vh)/1.3 Inter,sans-serif;color:#d5e2ea;text-wrap:balance}
+.ophaeng:hover h2{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.14em}
+.slut .traad,.slut .steder .lande{display:none}
+.rad{position:absolute;left:3.4vw;right:3.4vw;bottom:2.8vh;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1.4vw}
+.rad button{display:flex;flex-direction:column;gap:.5vh;padding:1.5vh 0 0;border-top:.14rem solid #ffffff3d;text-align:left;color:#b9cad5;min-height:12.4vh}
+.rad b{display:flex;align-items:baseline;gap:.55em;font:600 min(1.3vw,2.35vh)/1.2 Inter,sans-serif;color:#dfe9ef}
+.rad i{font-style:normal;color:var(--c)}
+.rad span{font-size:min(1.22vw,2.2vh);line-height:1.3;text-wrap:pretty}
+.rad .lys{border-top:.3rem solid var(--c);padding-top:calc(1.5vh - .16rem);color:#fff}
+.rad .lys b{color:#fff}
+.rad .set b:after{content:'';width:.38em;height:.72em;border:solid var(--c);border-width:0 .15em .15em 0;transform:translateY(-.08em) rotate(42deg);margin-left:.15em}
+.rad .set:not(.lys) span{color:#8499a6}
+.rad button:hover{border-color:var(--c)}
+#home.bred :focus-visible{outline:.2rem solid #fff;outline-offset:.5rem;border-radius:.2rem}
+}

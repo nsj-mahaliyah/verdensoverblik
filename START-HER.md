@@ -7,7 +7,7 @@
 3. **Salen vælger.** Vis **Afstemning**, og tryk **Start afstemning**. Telefonerne åbner selv.
 4. **Hver sag.** Overblik → Geografi → Nøgletal → Perspektiv. Tryk **Åbn for svar** under *Spørg salen*, før du selv har sagt din mening.
 5. **Bryd isen.** Giv salen to minutter med sidemanden (T). Derefter er det lettere at række hånden op.
-6. **Vis svarene, og debattér.** Spørg igen til sidst, og se, hvor mange der flyttede sig.
+6. **Vis svarene og beviserne.** Lad salen veje dem mod hinanden. Spørg så igen, og se, hvor mange der flyttede sig.
 7. **Afrunding.** Skærmen viser, hvor mange der var med. Publikum har kilderne på telefonen.
 
 Vil du øve dig alene? Slå **Prøvesal** til (Shift+S). Så svarer 36 opdigtede telefoner, og der står tydeligt »Prøvesal« på skærmen.
@@ -35,11 +35,13 @@ Koden er ny til hvert møde og holder i 14 timer, også hvis computeren genindl�
 Åbn en sag. På telefonen finder du kortet **Spørg salen**:
 
 1. **Åbn for svar.** Spørgsmål og svarmuligheder kommer på skærmen og på alle telefoner. Hver telefon bliver til en prik. Salen kan ikke se fordelingen, men det kan du.
-2. **Vis svarene.** Prikkerne flyver ud til hver sit svar.
+2. **Vis svarene.** Prikkerne flyver ud til hver sit svar, og beviset kommer frem under hvert svar: et vers, en hadith eller et klassisk værk. Salen kan også læse det på telefonen.
 3. **Spørg igen efter debatten.** Alle kan svare på ny.
 4. **Vis, hvor mange der flyttede sig.** Linjer viser, hvor svarene kom fra.
 
 Under **Fra salen → Kopiér aftenens svar** får du tallene som tekst. **Begynd forfra** sletter kun svarene på den sag, du står på.
+
+Beviserne trækker med vilje i hver sin retning. De står også i dine talepunkter på telefonen, så du kan læse dem i ro før mødet.
 
 ### Problem og løsning
 
@@ -55,6 +57,12 @@ Vælg 1, 2, 3 eller 5 minutter. Skærmen viser spørgsmålet, tre hjælpespørgs
 
 Åbn **Sager**, og tryk **Tilføj til ruten** på de sager, I vil nå. Flyt dem op og ned, eller sortér efter salens stemmer. **Næste** følger ruten, og skærmen viser »2 af 5« øverst. Månedens rejse bruger også ruten. Uden rute går det gennem alle 18 sager som før.
 
+## To forsider
+
+Overblik viser én sag ad gangen på hele verdenskortet. Tasten **V** skifter til den tidligere forside med billeder af alle seks områder og tilbage igen. Du kan også bruge kontakten **Vis én sag ad gangen på forsiden** under **Flere skærmvalg** på telefonen, eller åbne siden med `?forside=gammel` i adressen. Computeren husker valget. På en telefon og en skærm på højkant vises altid den tidligere forside.
+
+Overskriften hænger ned fra det sted på kortet, hvor sagen foregår. **→** går først overblikket igennem og åbner så den første sag. Når I kommer tilbage, lyser den næste, I ikke har set. **Enter** eller **Næste** på telefonen åbner den. Har du valgt en rute, viser forsiden rutens sager i din rækkefølge.
+
 ## Pegepind og klode
 
 - Tryk **Pegepind**, og før fingeren over miniaturen. Et lys følger med på storskærmen.
@@ -62,7 +70,7 @@ Vælg 1, 2, 3 eller 5 minutter. Skærmen viser spørgsmålet, tre hjælpespørgs
 - Danske sager zoomer helt ind på kommunerne. De lande og kommuner, der lyser op, er dem, sagen handler om.
 - Kortet er satellitbilleder fra 2004 og 2016. Det viser ikke, hvordan der ser ud i dag, fx i Gaza. Sig det gerne til salen.
 
-Synes du, at flyveturene mellem sagerne tager for lang tid, så slå dem fra under **Flere skærmvalg**. Et klik eller en tast springer altid resten af en flyvetur over.
+Skærmen skifter med det samme mellem sagerne. Vil du hellere have, at kloden flyver fra sag til sag, så slå det til under **Flere skærmvalg**. Et klik eller en tast springer altid resten af en flyvetur over.
 
 ## Afstemning om første emne
 
@@ -88,7 +96,7 @@ Når du vælger en sag med pilene eller fra afstemningen, ser du den først priv
 - Åbn **Fra salen**, og log ind med adminkoden for at se indsendte spørgsmål. **Forbered privat** kopierer teksten til din kladde uden at ændre køens status. **Godkend og vis** bruger banneret med det samme.
 - Ved netudfald kan du bruge tastatur og mus. Hvis telefonen ikke kommer tilbage, genindlæs fanen på telefonen. Hvis computeren genindlæses, skal du parre igen. Salens svar bevares.
 
-**Taster:** ← → bladr · Esc tilbage · 1–6 område · R månedens rejse · S spørg salen (og næste trin) · T tal med sidemanden · Q QR-kode · P pause · B sort skærm · F fuld skærm · Shift+S prøvesal.
+**Taster:** ← → bladr · Esc tilbage · 1–6 område · V skift forside · R månedens rejse · S spørg salen (og næste trin) · T tal med sidemanden · Q QR-kode · P pause · B sort skærm · F fuld skærm · Shift+S prøvesal.
 
 ## Efter mødet
 
@@ -98,8 +106,12 @@ Gå tilbage til kortet. Vælg **Telefon → Afbryd telefon**, ryd kladden, og lu
 
 Kloden, kortene, sagerne, telefonstyringen på samme private netværk og egne spørgsmål virker lokalt. Publikums telefoner, adminlogin, den fælles kø og afstemninger bruger projektets GitHub Pages og Supabase.
 
-Åbn siden på mødets computer med internet i forvejen, og lad den stå et par minutter. Så gemmer den satellitbillederne til månedens sager, og flyveturene lander på et skarpt billede. Uden internet vises Danmark, Gaza, Vestbredden og Libanon stadig skarpt, og resten af verden lidt grovere.
+Åbn siden på mødets computer med internet i forvejen, og lad den stå et par minutter uden at røre den. Så gemmer den satellitbillederne til månedens sager, og kloden er skarp med det samme. Uden internet vises Danmark, Gaza, Vestbredden og Libanon stadig skarpt, og resten af verden lidt grovere.
 
 Skal salen være med helt uden internet, så åbn `http://localhost:8787/?lokal&sal=lokal`. Så peger QR-koden på computeren, og telefonerne skal være på samme wi-fi. Afstemning om emne og anonyme spørgsmål kræver stadig internet.
 
-Er computeren uden moderne grafik, bruger siden automatisk det faste kort og skifter uden flyveture. Kan den ikke følge med, tegnes kloden først lidt grovere, mens den bevæger sig, og skarpt igen, når den står stille. Er det stadig for tungt, stopper den af sig selv, og flyveturene slås fra. Det ser du på kontakten **Flyv over kloden mellem sagerne** på telefonen, hvor du også kan prøve igen.
+Er computeren uden moderne grafik, bruger siden automatisk det faste kort. Kan den ikke følge med, tegnes kloden først lidt grovere, mens den bevæger sig, og skarpt igen, når den står stille. Er det stadig for tungt, stopper den af sig selv.
+
+## Hvis skærmen hakker
+
+Siden tegner kun noget, når nogen trykker, eller når kloden bevæger sig. Hakker den alligevel, så åbn `chrome://settings/system` (eller `edge://settings/system`), og se, om grafikacceleration er slået til. Luk andre tunge programmer og faner, og slå flyveturene fra på telefonen.

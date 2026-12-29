@@ -37,7 +37,8 @@ p{color:#cfdde6}
 .opt[aria-pressed=true]:before{background:var(--o);box-shadow:inset 0 0 0 3px #0b1723}
 .opt:disabled{cursor:default}
 .opt span,.opt em{position:relative;z-index:1}
-.opt em{margin-left:auto;font:700 1.05rem Poppins,sans-serif;font-style:normal;color:var(--o)}
+.opt small{display:block;margin-top:.35rem;font-weight:500;font-size:.92rem;line-height:1.38;color:#bccdd8}.opt cite{display:block;margin-top:.2rem;font-style:normal;font-size:.82rem;color:var(--gold)}
+.opt em{margin-left:auto;white-space:nowrap;font:700 1.05rem Poppins,sans-serif;font-style:normal;color:var(--o)}
 .opt i{position:absolute;inset:0 auto 0 0;width:var(--w,0%);background:color-mix(in srgb,var(--o) 22%,transparent);transition:width .8s cubic-bezier(.2,.8,.2,1)}
 .note{font-size:.92rem;color:var(--mint);min-height:1.4em}.note.bad{color:#ffb0a0}
 .story img{display:block;width:calc(100% + 2.3rem);margin:-1.15rem -1.15rem 1rem;aspect-ratio:16/9;object-fit:cover;border-radius:1.15rem 1.15rem 0 0;background:#0b1723}
@@ -101,10 +102,10 @@ nav .dot:after{content:'';position:absolute;top:.4rem;left:calc(50% + .7rem);wid
   <button data-tab="sager"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Sager</button>
 </nav>
 
-<script src="config.js?v=20261224"></script>
+<script src="config.js?v=20261226"></script>
 <script src="assets/supabase.js"></script>
-<script src="data.js?v=20261224"></script>
-<script src="link.js?v=20261224"></script>
+<script src="data.js?v=20261226"></script>
+<script src="link.js?v=20261226"></script>
 <script>
 (function(){
 const D=window.VO,CFG=window.VO_CONFIG||{},POLL=D.pollId||D.month,near=meetingLink.near;
@@ -158,7 +159,7 @@ function story(s,full){
 function hall(){
   const q=state.sal,s=byId[q.id],mine=answers[q.id]?.[q.p],total=(q.res||[]).reduce((a,b)=>a+b,0);
   return card(`<div class="kick">${q.shown?'Salens svar':q.p?'Efter debatten':'Salen bliver spurgt'}</div><h1>${esc(s.poll.q)}</h1>
-    <div class="opts">${s.poll.options.map((o,i)=>`<button class="opt" data-c="${i}" style="--o:${OPT[i]};--w:${q.res&&total?Math.round(q.res[i]/total*100):0}%" aria-pressed="${mine===i}" ${q.open?'':'disabled'}><i></i><span>${esc(o)}</span>${q.res&&total?`<em>${Math.round(q.res[i]/total*100)} %</em>`:''}</button>`).join('')}</div>
+    <div class="opts">${s.poll.options.map((o,i)=>`<button class="opt" data-c="${i}" style="--o:${OPT[i]};--w:${q.res&&total?Math.round(q.res[i]/total*100):0}%" aria-pressed="${mine===i}" ${q.open?'':'disabled'}><i></i><span>${esc(o)}${(q.shown||q.p)&&s.poll.proof?.[i]?`<small>${esc(s.poll.proof[i].t)}<cite>${esc(s.poll.proof[i].by)}</cite></small>`:''}</span>${q.res&&total?`<em>${Math.round(q.res[i]/total*100)} %</em>`:''}</button>`).join('')}</div>
     <p class="note" id="amsg" role="status">${q.open?(mine===undefined?(q.p&&answers[q.id]?.[0]!==undefined?'Før debatten svarede du »'+esc(s.poll.options[answers[q.id][0]])+'«. Hvad siger du nu?':'Tryk på dit svar. Det vises uden navn.'):'Dit svar er sendt. Du kan skifte, så længe der er åbent.')
       :q.shown?(mine===undefined?'':'Du svarede »'+esc(s.poll.options[mine])+'«.'):'Svarene er lukket. Se skærmen.'}</p>`,'ask',COL[s.cat]);
 }

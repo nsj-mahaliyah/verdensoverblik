@@ -1,6 +1,6 @@
 /* Salen på storskærmen: anonyme svar før og efter debatten, sidemandssnak og prøvesal.
    Hver telefon er én lysprik. Svarene ligger kun på denne computer (localStorage) og ikke i databasen.
-   Spørgsmål og svarmuligheder står i data.js under poll:{q,options}. */
+   Spørgsmål, svarmuligheder og beviset for hvert svar står i data.js under poll:{q,options,proof}. */
 window.createSal=({D,byId,esc,monitor,client,describe})=>{
   const $=s=>document.querySelector(s);
   const KEY='vo-sal-'+(D.pollId||D.month),HOURS=14,COLORS=['#5fe6b6','#f3c96f','#86aeff','#ff9076','#d59bff'];
@@ -8,6 +8,7 @@ window.createSal=({D,byId,esc,monitor,client,describe})=>{
   const name=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
   const options=id=>byId[id]?.poll?.options||[];
   const question=id=>byId[id]?.poll?.q||byId[id]?.debate||'';
+  const proof=(id,i)=>{const p=byId[id]?.poll?.proof?.[i];return p?`<p class="salProof">${esc(p.t)}<cite>${esc(p.by)}</cite></p>`:'';};
   let room='',joined=new Set(),book={},hall={id:'',phase:0,open:false,shown:false},talk=null,trial=false,online=false;
 
   /* ── gem på computeren, så en genindlæsning ikke koster svarene ── */
@@ -127,7 +128,7 @@ window.createSal=({D,byId,esc,monitor,client,describe})=>{
     const o=options(s.id);
     root.innerHTML=`<div class="salTop"><div class="eyebrow">Salen　 /　 ${esc(cat(s))}</div><h2>${esc(question(s.id))}</h2></div>
       <div class="salMain"><div class="salField"><canvas></canvas><div class="salNote">Hver telefon bliver til én prik</div>
-        <div class="salOptions" style="--n:${o.length}">${o.map((t,i)=>`<div class="salOpt" style="--c:${COLORS[i]}"><b>${esc(t)}</b><span><em>0 %</em><small></small></span></div>`).join('')}</div></div>
+        <div class="salOptions" style="--n:${o.length}">${o.map((t,i)=>`<div class="salOpt" style="--c:${COLORS[i]}"><b>${esc(t)}</b><span><em>0 %</em><small></small></span>${proof(s.id,i)}</div>`).join('')}</div></div>
         <aside class="salJoin"><div class="qrBox" data-qr></div><b>Scan og svar</b><span>Anonymt. Du kan skifte svar, så længe der er åbent.</span></aside></div>
       <div class="salFoot"><div class="salCount"><b>0</b><span></span></div><p class="salLine"></p><button class="salNext"></button></div>`;
     window.voQr?.(root);
@@ -148,9 +149,10 @@ window.createSal=({D,byId,esc,monitor,client,describe})=>{
     root.classList.toggle('open',x.open);root.classList.toggle('shown',x.shown);root.classList.toggle('second',x.phase===1);root.classList.toggle('idle',!x.open&&!x.shown);
     q('.salCount b').textContent=x.on||total?x.n:x.joined;
     q('.salCount span').textContent=x.on||total?(x.joined>x.n?'af '+x.joined+' ':'')+'har svaret':x.joined===1?'telefon er med':'telefoner er med';
-    const top=x.now.indexOf(Math.max(...x.now));
+    const best=Math.max(...x.now),tops=x.now.flatMap((n,i)=>n===best?[i]:[]),names=tops.map(i=>'»'+options(s.id)[i]+'«');
+    const verdict=tops.length===1?'Flest peger på '+names[0]:tops.length===2?'Det står lige mellem '+names.join(' og '):'Salen er delt';
     q('.salLine').textContent=x.open?(x.phase?'Har debatten flyttet dig? Svar igen på telefonen.':'Svarene er skjult, til de vises for alle.')
-      :x.shown?(x.phase&&x.moved.both?(x.moved.changed?x.moved.changed+' af '+x.moved.both+' har skiftet mening':'Ingen har skiftet mening'):total?'Flest peger på »'+options(s.id)[top]+'«':'Ingen svar endnu')
+      :x.shown?(x.phase&&x.moved.both?(x.moved.changed?x.moved.changed+' af '+x.moved.both+' har skiftet mening':'Ingen har skiftet mening'):total?verdict+(!x.phase&&byId[s.id].poll.proof?'. Nu står beviset under hvert svar.':''):'Ingen svar endnu')
       :x.online?'':'Venter på forbindelse til telefonerne …';
     const b=q('.salNext');b.textContent=x.step;b.hidden=!x.step||monitor;
     let badge=q('.salTrial');
@@ -159,7 +161,7 @@ window.createSal=({D,byId,esc,monitor,client,describe})=>{
       n.querySelector('em').textContent=total?Math.round(x.now[i]/total*100)+' %':'0 %';
       const d=x.now[i]-x.first[i];
       n.querySelector('small').textContent=x.phase&&x.shown&&d?(d>0?'+':'−')+Math.abs(d):x.now[i]===1?'1 svar':x.now[i]+' svar';
-      n.classList.toggle('lead',x.shown&&total>0&&i===top);
+      n.classList.toggle('lead',x.shown&&total>0&&tops.includes(i));
     });
     view.swarm.update(x,s.id,jump);
   }
@@ -230,11 +232,10 @@ window.createSal=({D,byId,esc,monitor,client,describe})=>{
           if(p.wait>0||Math.abs(p.vx)+Math.abs(p.vy)>1.2||Math.abs(p.tx-p.x)+Math.abs(p.ty-p.y)>.6)busy=true;
         }else{p.x=p.tx;p.y=p.ty;}
         p.show=(p.show??0)+(p.a-(p.show??0))*Math.min(1,dt*7+(calm.matches||monitor?1:0));if(Math.abs(p.a-p.show)>.01)busy=true;
-        const s=p.r*4.4,breath=state.open&&!calm.matches&&!monitor?1+.05*Math.sin(now/600+p.tx*.05):1;
-        ctx.globalAlpha=p.show;ctx.drawImage(glow[p.k],p.x-s*breath/2,p.y-s*breath/2,s*breath,s*breath);
+        const s=p.r*4.4;ctx.globalAlpha=p.show;ctx.drawImage(glow[p.k],p.x-s/2,p.y-s/2,s,s);
       }
       ctx.globalAlpha=1;
-      if(busy||(state?.open&&dots.length&&!calm.matches&&!monitor))wake();else then=0;
+      if(busy)wake();else then=0;
     }
     return {update,stop(){watcher.disconnect();cancelAnimationFrame(raf);}};
   }

@@ -37,7 +37,10 @@ with sync_playwright() as pw:
     snap(screen,'aabning')
     screen.click('.start')
     snap(screen,'kort')
-    assert re.search(r'/salen\.html#[a-z0-9]{10}$',decode('.askhome .aq'))
+    # QR-koden står på den tidligere forside og åbner stort fra knappen øverst på den nye
+    hall=re.compile(r'/salen\.html#[a-z0-9]{10}$')
+    screen.click('#askMini'); assert hall.search(decode('#askBig .ab-qr')); screen.click('#askBig'); expect(screen.locator('#askBig')).to_be_hidden()
+    screen.keyboard.press('v'); assert hall.search(decode('.askhome .aq')); screen.keyboard.press('v'); expect(screen.locator('.ophaeng')).to_be_visible()
     screen.click('#remote')
     link = decode('#pair a svg')
     assert link == screen.locator('#pair a').get_attribute('href')

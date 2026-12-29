@@ -116,18 +116,18 @@ void main(){
   o=vec4(clamp(mix(land,blue,water),0.,1.),1.);
 }`];
 
+  /* Oversættelsen tager lang tid på Windows. Derfor sættes den i gang her, og svaret hentes først, når grafikkortet er færdigt. */
   function program(gl,[vs,fs]){
     const p=gl.createProgram();
     for(const [type,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
-      const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
-      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
-      gl.attachShader(p,s);
+      const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);gl.attachShader(p,s);
     }
     gl.linkProgram(p);
-    if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
-    const u={};
+    return {p,u:{}};
+  }
+  function finish(gl,{p,u}){
+    if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p)||'kunne ikke oversættes');
     for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name);}
-    return {p,u};
   }
   const bitmap=r=>{if(!r.ok)throw Error(r.url);return r.blob().then(b=>createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'}));};
   const picture=src=>fetch(src).then(bitmap).catch(()=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src;}));
@@ -145,9 +145,14 @@ void main(){
     canvas.className='klode';canvas.setAttribute('aria-hidden','true');
     const gl=canvas.getContext('webgl2',{antialias:!big,alpha:true,premultipliedAlpha:true,powerPreference:'high-performance'});
     if(!gl)return null;
-    let land,line,wall,glow,star,mix_;
-    try{mix_=program(gl,MIX);land=program(gl,LAND);line=program(gl,LINE);wall=program(gl,WALL);glow=program(gl,GLOW);star=program(gl,STAR);}
-    catch(e){console.warn('Kloden kan ikke vises',e);return null;}
+    const programs=[MIX,LAND,LINE,WALL,GLOW,STAR].map(p=>program(gl,p)),[mix_,land,line,wall,glow,star]=programs;
+    let built=false;
+    const compiled=(async()=>{
+      const ext=gl.getExtension('KHR_parallel_shader_compile');
+      do await new Promise(r=>setTimeout(r,20)); while(ext&&!gl.isContextLost()&&programs.some(({p})=>!gl.getProgramParameter(p,ext.COMPLETION_STATUS_KHR)));
+      programs.forEach(p=>finish(gl,p));built=true;draw();
+    })();
+    compiled.catch(e=>{console.warn('Kloden kan ikke vises',e);dead=true;});
     const tags=document.createElement('div');tags.className='klodeTags';tags.setAttribute('aria-hidden','true');
 
     /* ── nettet, som hver flise tegnes på. Den yderste række hænger ned og skjuler sprækker ── */
@@ -254,7 +259,7 @@ void main(){
     }
 
     /* ── fliser ── */
-    const have=JORD.fliser.map(list=>new Set(list?list.split(' '):[])),NET=!small&&JORD.net||null,TOP=mini?1:Math.max(have.length-1,NET?NET.til:0),KEEP=mini?12:small?24:big?64:46,WIDEST=gl.getParameter(gl.MAX_TEXTURE_SIZE);
+    const have=JORD.fliser.map(list=>new Set(list?list.split(' '):[])),NET=!small&&JORD.net||null,TOP=mini?1:Math.max(have.length-1,NET?NET.til:0),KEEP=mini?12:small?24:big?48:36,WIDEST=gl.getParameter(gl.MAX_TEXTURE_SIZE);
     /* Er stedet ikke med blandt de gemte fliser, hentes det fra nettet. Åbent hav har ingen trin 4-flise og springes over. */
     let online=!!NET&&navigator.onLine!==false,misses=0;
     addEventListener('online',()=>{if(!NET)return;online=true;misses=0;for(const [k,t] of tiles)if(t.net&&t.state===9)tiles.delete(k);draw();});
@@ -345,6 +350,8 @@ void main(){
     const dots=W=>mini?1:Math.min(devicePixelRatio||1,small?2:3840/W);      // skærmens pixels pr. mål, højst 4K
     let box=null,w=innerWidth,h=innerHeight,dpr=dots(w),raf=0,flight=null,alive=false,bulge=0,spin=0,then=0,slow=0,late=0,since=0,gaps=[],breeze=0,touch=0;
     let q=1;                                      // andel af skærmens pixels, der bruges, mens kloden bevæger sig
+    let most=0,flowing=0;                         // loft over pixels, når kloden kun er baggrund; buerne løber til dette tidspunkt
+    const MOVE=3.7e6,upto=n=>Math.min(1,Math.sqrt(n/(w*h*dpr*dpr)));      // en 4K-skærm tegnes som 2560 × 1440, mens noget bevæger sig
     const smooth=(a,b,v)=>{const k=clamp((v-a)/(b-a),0,1);return k*k*(3-2*k);};
 
     const radius=share=>h*share/LIMB;              // zoom, så kloden fylder `share` af halvhøjden
@@ -357,6 +364,7 @@ void main(){
       w=W;h=H;dpr=d;signs=null;draw();
     }
     function sharpen(k){
+      if(most)k=Math.min(k,q*upto(most));
       const W=Math.max(2,Math.round(w*dpr*k)),H=Math.max(2,Math.round(h*dpr*k));
       if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H;}
     }
@@ -612,8 +620,8 @@ void main(){
     /* ── bevægelse ── */
     function stop(){if(flight){const f=flight;flight=null;f.done(false);}}
     function set(v){stop();spin=0;Object.assign(view,v);touch=performance.now()+170;draw();}
-    /* Læg fliserne til en liste af udsnit klar i browserens lager, så de er skarpe med det samme. */
-    async function store(views){
+    /* Adresserne på de kortfliser, som en liste af udsnit skal bruge. */
+    function wanted(views){
       const urls=new Set(),wide=w;w=Math.max(w,h*2.4);                // visningen Geografi er lavere og bredere end skærmen
       for(const v of views)for(const [n,x,y] of pick({...view,...v},camera({...view,...v}),dpr)){
         if(have[n].has(y+'-'+x)){urls.add('assets/jord/'+n+'/'+y+'-'+x+'.webp');continue;}
@@ -623,9 +631,7 @@ void main(){
       }
       w=wide;
       for(let n=0;n<4;n++)for(const k of have[n])urls.add('assets/jord/'+n+'/'+k+'.webp');            // hele verden, så ethvert land kan vises
-      const list=[...urls].sort((a,b)=>/^http/.test(a)-/^http/.test(b));let bad=0;      // vores egne først
-      await Promise.all([0,1,2,3].map(async()=>{while(list.length&&bad<6&&!dead){const u=list.shift();while(flight)await new Promise(r=>setTimeout(r,400));await (/^http/.test(u)?remote(u):fetch(u)).then(r=>r.blob()).catch(()=>{bad++;});}}));
-      return urls.size;
+      return [...urls].sort((a,b)=>/^http/.test(a)-/^http/.test(b));                      // vores egne først
     }
     /* Hent fliserne, hvor turen ender, allerede når den begynder. */
     function prepare(goal){
@@ -661,8 +667,8 @@ void main(){
       });
     }
     function draw(){run();}
-    function run(){if(!raf&&box&&!dead)raf=requestAnimationFrame(tick);}
-    const flow=()=>alive&&!still&&q===1&&arcs.n>0&&focus.level>.01;
+    function run(){if(!raf&&box&&built&&!dead)raf=requestAnimationFrame(tick);}
+    const flow=()=>alive&&!still&&q===1&&upto(MOVE)===1&&arcs.n>0&&focus.level>.01&&performance.now()<flowing;
     /* Farten er den midterste pause mellem to billeder, så et enkelt hak ikke tæller med.
        Kan computeren ikke følge med, tegnes kloden med færre pixels, mens den bevæger sig, og skarpt igen, når den står stille.
        Er det stadig for tungt to gange i træk, står den stille, og sagerne skifter uden flyvetur. */
@@ -682,7 +688,9 @@ void main(){
     function tick(now){
       raf=0;
       if(!box||dead)return;
-      const gap=then?now-then:16,seen=gap<3000&&!document.hidden;then=now;
+      const turn=spin&&!flight?33:16;                          // stille drift ca. 30 billeder i sekundet, alt andet ca. 60, også på skærme med 144 eller 240
+      if(then&&now>=then&&now-then<(turn>16?26:10.5)){raf=requestAnimationFrame(tick);return;}
+      const gap=then?now-then-turn+16:16,seen=gap<3000&&!document.hidden;then=now;
       if(flight){
         const f=flight;
         if(!f.start){f.start=now;since=0;gaps=[];}
@@ -696,22 +704,22 @@ void main(){
           gaps=[];f.done(true);
         }else if(gaps.length===9&&ease_(middle()))gaps=[];
       }else{
-        if(spin&&gap<200){view.lon=((view.lon+spin*gap/1000+540)%360)-180;breeze=(breeze+gap*6e-8)%1;}
+        if(spin&&gap<200){const dt=gap+turn-16;view.lon=((view.lon+spin*dt/1000+540)%360)-180;breeze=(breeze+dt*6e-8)%1;}
         if(seen&&(spin||flow()))pace(gap,now);else since=0;
       }
       take(flight?1:3);
-      const waiting=loading+queue.length+arrived.length>0,rough=q<1&&(flight||spin||waiting||now<touch);
-      sharpen(rough?q:self.slow?Math.min(1,Math.sqrt(2.1e6/(w*h*dpr*dpr))):1);
+      const waiting=loading+queue.length+arrived.length>0,part=q*upto(MOVE),rough=part<1&&(flight||spin||waiting||now<touch);
+      sharpen(rough?part:self.slow?upto(2.1e6):1);
       const fading=paint(now);
       if(flight||spin||fading||arrived.length||rough&&!waiting||flow())run();
       else then=since=0;
     }
 
     const self={
-      canvas,view,ready:Promise.all([ready,mountains]),radius,where,under,set,fly,stop,resize,store,
+      canvas,view,ready:Promise.all([ready,mountains,compiled]),radius,where,under,set,fly,stop,resize,wanted,
       get w(){return w;},get h(){return h;},get flying(){return !!flight;},
-      get slow(){return slow>LAG;},get quality(){return q;},
-      get settled(){return !flight&&!raf&&!loading&&!queue.length&&!arrived.length;},     // alt er hentet og tegnet
+      get slow(){return slow>LAG;},get quality(){return q;},get flowing(){return flow();},
+      get settled(){return built&&!flight&&!raf&&!loading&&!queue.length&&!arrived.length;},     // alt er hentet og tegnet
       fresh(){slow=late=since=0;},                 // prøv igen, når nogen slår flyveturene til
       get dead(){return dead;},
       focus(f){focus.level=1;swap(f);draw();},
@@ -722,7 +730,7 @@ void main(){
         flat.y=rect.top-origin.top+(rect.height-392*k)/2+(272.52070856552155-28)*k;
       },
       drift(v){spin=still||self.slow?0:v;draw();},
-      animate(on){alive=on&&!self.slow;draw();},
+      animate(on){alive=on&&!self.slow;flowing=performance.now()+7000;draw();},    // derefter står alt stille, og grafikkortet hviler
       country(lon,lat){return atlas.find(c=>G.geoContains(c,[lon,lat]))?.id||'';},
       /* Alle kommuner i nærheden: [lon,lat,navn] */
       kommuner(lon,lat,deg){
@@ -730,8 +738,8 @@ void main(){
         const size=f=>{let a=0;for(const [r] of polygons(f.geometry))for(let i=1;i<r.length;i++)a+=r[i-1][0]*r[i][1]-r[i][0]*r[i-1][1];return Math.abs(a);};
         return sets.dk.map(f=>[...G.geoCentroid(f),f.properties.n,size(f)]).filter(c=>Math.hypot((c[0]-lon)*.56,c[1]-lat)<deg).sort((a,b)=>b[3]-a[3]);
       },
-      mount(node){
-        if(box===node)return;
+      mount(node,limit=0){                      // limit: loft over antal pixels, når kloden kun er baggrund
+        most=limit;if(box===node)return;
         stop();if(box)watcher.disconnect();
         box=node;
         if(!box){canvas.remove();tags.remove();return;}

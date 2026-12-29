@@ -14,7 +14,7 @@ window.voTal=(()=>{
     const f=new Intl.NumberFormat('da-DK',{minimumFractionDigits:dec,maximumFractionDigits:dec});
     (function tick(now){
       if(!node.isConnected)return;
-      const k=Math.min(1,(now-start)/1300),e=1-Math.pow(1-k,3);
+      const k=Math.min(1,(now-start)/650),e=1-Math.pow(1-k,3);
       node.textContent=k<1?m[1]+f.format(end*e)+m[3]:text;
       if(k<1)requestAnimationFrame(tick);
     })(start);
@@ -29,7 +29,7 @@ window.voTal=(()=>{
     const note=viz.type==='dage'?`<i class="sq"></i>${da.format(viz.n)} dage`
       :`<i class="${square?'sq':''}"></i>${viz.label||`Hver ${square?'firkant':'prik'} er ${viz.per}`}`+(viz.of?`<i class="dim ${square?'sq':''}" style="margin-left:1rem"></i>${viz.rest||'Resten'}`:'');
     root.innerHTML='<canvas></canvas><p class="talNote">'+note+'</p>';
-    const canvas=root.firstChild,ctx=canvas.getContext('2d');let raf=0,start=0;
+    const canvas=root.firstChild,ctx=canvas.getContext('2d');let raf=0,start=0,L=null;
     const order=Array.from({length:total},(_,i)=>i);
     function layout(){
       const w=canvas.offsetWidth,h=canvas.offsetHeight,dpr=still?1:Math.min(2,devicePixelRatio||1);
@@ -41,10 +41,10 @@ window.voTal=(()=>{
     }
     function paint(now){
       raf=0;if(!canvas.isConnected){watch.disconnect();return;}
-      const L=layout(),t=still?9:(now-start)/1000,speed=1.5/L.cols;let busy=false;
+      L=L||layout();const t=still?9:(now-start)/1000,speed=.7/L.cols;let busy=false;
       ctx.setTransform(L.dpr,0,0,L.dpr,0,0);ctx.clearRect(0,0,L.w,L.h);
       for(const i of order){
-        const c=i%L.cols,r=Math.floor(i/L.cols),k=Math.min(1,Math.max(0,(t-c*speed-r*speed*.45)/.42));
+        const c=i%L.cols,r=Math.floor(i/L.cols),k=Math.min(1,Math.max(0,(t-c*speed-r*speed*.45)/.3));
         if(k<1)busy=true;if(!k)continue;
         const e=1-Math.pow(1-k,3),x=L.x0+(c+.5)*L.cell,y=L.y0+(r+.5)*L.cell+(1-e)*L.cell*.9,q=L.cell*(square?.40:.36)*(.4+.6*e);
         ctx.globalAlpha=e;ctx.beginPath();
@@ -54,7 +54,7 @@ window.voTal=(()=>{
       ctx.globalAlpha=1;
       if(busy)raf=requestAnimationFrame(paint);
     }
-    const watch=new ResizeObserver(()=>{if(!raf)raf=requestAnimationFrame(n=>{start=start||n;paint(n);});});
+    const watch=new ResizeObserver(()=>{L=null;if(!raf)raf=requestAnimationFrame(n=>{start=start||n;paint(n);});});
     watch.observe(canvas);
   }
   return {count,draw};

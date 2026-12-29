@@ -20,10 +20,14 @@ with sync_playwright() as pw:
     def fast():       # testmaskinen er langsom; mål ikke farten her
         p.evaluate("Object.defineProperty(voApp.rejse.klode(),'slow',{get:()=>false})")
         p.wait_for_function('voApp.rejse.able')
-    p.goto(f'http://localhost:{port}/?lokal#start')
+    p.goto(f'http://localhost:{port}/?lokal&forside=gammel#start')
     p.wait_for_function("document.querySelector('.drift.live .klode')")
-    fast()
+    p.evaluate("Object.defineProperty(voApp.rejse.klode(),'slow',{get:()=>false})")
     p.click('.start'); expect(p.locator('#home')).to_be_visible()
+    assert p.evaluate('voApp.rejse.calm')                              # flyveturene er slået fra, til nogen beder om dem
+    p.locator('.mk[data-go=mellemosten]').click(); expect(p.locator('#cat')).to_be_visible(timeout=1000); assert not sky.is_visible()
+    p.keyboard.press('Escape'); expect(p.locator('#home')).to_be_visible()
+    p.evaluate('voApp.rejse.calm=false'); fast()
     assert not sky.is_visible()                                        # ingen flyvetur til forsiden
 
     # Kortet på forsiden folder sig sammen og lander på området
@@ -81,7 +85,7 @@ with sync_playwright() as pw:
     q = browser.new_page(viewport=dict(width=1000, height=600)); q.on('pageerror', lambda e: errors.append(str(e)))
     q.route(re.compile(r'^https://'), lambda r: r.abort()); q.route_web_socket(re.compile('.*'), lambda ws: None)
     q.add_init_script("const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)}")
-    q.goto(f'http://localhost:{port}/?lokal#overblik'); q.wait_for_timeout(1200)
+    q.goto(f'http://localhost:{port}/?lokal&forside=gammel#overblik'); q.wait_for_timeout(1200)
     q.click('[data-tile=usa]'); expect(q.locator('#cat')).to_be_visible()
     q.evaluate("location.hash='usa-iran'"); q.click('[data-lens="2"]')
     expect(q.locator('.planet .orbit canvas')).to_be_visible(timeout=20000)
@@ -93,8 +97,7 @@ with sync_playwright() as pw:
         m = browser.new_page(viewport=dict(width=1366 if wide else 390, height=768)); m.on('pageerror', lambda e: errors.append(str(e)))
         m.route(re.compile(r'^https://'), lambda r: r.abort()); m.route_web_socket(re.compile('.*'), lambda ws: None)
         m.goto(f'http://localhost:{port}/?lokal#overblik'); m.wait_for_timeout(800)
-        tiles = set(); m.on('request', lambda r: tiles.add(r.url) if '/assets/jord/' in r.url else None)
-        m.evaluate('voApp.rejse.store()'); levels = {int(u.split('/jord/')[1][0]) for u in tiles}
+        tiles = [u for u in m.evaluate('voApp.rejse.wanted()') if 'assets/jord/' in u]; levels = {int(u.split('/jord/')[1][0]) for u in tiles}
         assert levels >= {0, 1, 2, 3, 4, 7, 8} if wide else not tiles, (wide, levels, len(tiles))
         m.close()
 
@@ -104,8 +107,8 @@ with sync_playwright() as pw:
     for slow in (False, True):
         t = browser.new_page(viewport=dict(width=1000, height=600)); t.on('pageerror', lambda e: errors.append(str(e)))
         t.route(re.compile(r'^https://'), lambda r: r.abort()); t.route_web_socket(re.compile('.*'), lambda ws: None)
-        t.add_init_script(no_drawing+(slow_frames if slow else ''))
-        t.goto(f'http://localhost:{port}/?lokal#start'); t.wait_for_function("document.querySelector('.drift.live .klode')")
+        t.add_init_script("localStorage.setItem('vo-flyv','1');"+no_drawing+(slow_frames if slow else ''))      # valget huskes fra gang til gang
+        t.goto(f'http://localhost:{port}/?lokal&forside=gammel#start'); t.wait_for_function("document.querySelector('.drift.live .klode')")
         if slow: t.wait_for_function('voApp.rejse.klode().slow', timeout=20000)
         else:
             t.wait_for_timeout(1500); t.evaluate("(()=>{const s=performance.now();while(performance.now()-s<900);})()"); t.wait_for_timeout(5000)

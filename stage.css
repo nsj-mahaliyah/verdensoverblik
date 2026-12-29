@@ -17,8 +17,9 @@ body{background:radial-gradient(ellipse at 68% 32%,#112c36,transparent 58%),var(
 #pair select,#pair button{font:600 1rem Inter;padding:.8rem 1rem;border-radius:.6rem;background:#273a4c;margin:.4rem;color:white}
 #pair #approve{background:#13765d}
 #home{padding:6.4rem 2.4rem 2.5rem;gap:1.4rem}
-#home:before,#intro:before,#focus:before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#abf5ed08 1px,transparent 1px),linear-gradient(90deg,#abf5ed08 1px,transparent 1px);background-size:4rem 4rem;mask-image:radial-gradient(ellipse at 69% 35%,#000,transparent 66%)}
+#intro:before,#focus:before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#abf5ed08 1px,transparent 1px),linear-gradient(90deg,#abf5ed08 1px,transparent 1px);background-size:4rem 4rem;mask-image:radial-gradient(ellipse at 69% 35%,#000,transparent 66%)}
 .h-main{grid-template-columns:26.5rem 1fr}
+.kick::before{margin-left:.22rem}
 #home .h-head{gap:1.55rem}
 .h-head h1 span{background:none;color:#f4f8fc;-webkit-text-fill-color:currentColor}
 .h-head h1{font-size:3.05rem!important;letter-spacing:-.055em;line-height:1.07;font-weight:700;margin-top:.85rem}
@@ -70,7 +71,7 @@ body[data-view=home] .askmini{display:none}
 #focus footer:empty{display:none}
 #focus aside{width:35vw;text-align:center;font-size:2.2vw;color:#9af7d5}
 #focusMap{mask-image:radial-gradient(ellipse,black 43%,transparent 72%);pointer-events:none}
-#focusMap svg{width:100%;animation:land 1.1s var(--ease)}
+#focusMap svg{width:100%;animation:land .5s var(--ease)}
 #focusMap .c{fill:#2c5360;stroke:#0e2936}
 #focusMap .selected{fill:#33ba91}
 @keyframes land{from{transform:scale(.62);opacity:.2}}

@@ -28,6 +28,8 @@ Verden er NASA's Blue Marble med NASA's egen terrænskygge gjort tydeligere. Hav
 
 ## Når computeren ikke kan følge med
 
-Kloden måler tiden mellem billederne. Er den for lang, tegnes der med færre pixels, mens noget bevæger sig, og skarpt igen, når det står stille. Er det stadig for tungt, stopper flyveturene. Se `pace()` i `klode.js`.
+Kloden måler tiden mellem billederne. Er den for lang, tegnes der med færre pixels, mens noget bevæger sig, og skarpt igen, når det står stille. Er det stadig for tungt, stopper kloden. Se `pace()` i `klode.js`.
+
+Hurtige computere får også et loft: ca. 60 billeder i sekundet i bevægelse og 30 bag velkomsten, højst 2560 x 1440 pixels i bevægelse og 1920 x 1080 bag velkomsten. Buerne i Geografi løber i syv sekunder og står så stille. Månedens fliser hentes af `sw.js`, når ingen har rørt skærmen i otte sekunder.
 
 Kilder og licenser står i `metode.html` og `assets/geo-LICENSE.txt`.

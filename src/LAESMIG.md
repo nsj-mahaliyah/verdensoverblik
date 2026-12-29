@@ -8,7 +8,8 @@ Månedlig opdatering = skift data.js + img/ og tilføj eventuelle nye vers i aya
 ### data.js – felter pr. sag
 Skal: id, cat (lokalt|danmark|globalt|mellemosten|usa|kina), main, img, title, hook, date, stat{v,l}, what, background[], islam{ref,question}, debate, follow, source, url, photo{title,author,url,license,licenseUrl}, actors (ISO-numre, fx "840" USA).
 Kan:
-- `poll{q,options[2–5]}` – salens spørgsmål. Uden poll skjules visningen Salen. Hold svarene under ca. 30 tegn, og lad dem være ligeværdige.
+- `poll{q,options[2–5],proof[{t,by}]}` – salens spørgsmål. Uden poll skjules visningen Salen. Hold svarene under ca. 30 tegn, og lad dem være ligeværdige. `proof` er beviset for hvert svar i samme rækkefølge: `t` højst ca. 110 tegn, `by` værk og nummer eller side. Slå alle henvisninger op i den arabiske tekst. Spørg til pligt, ret og ansvar, ikke til hvem der har magten.
+- `kort` – kort overskrift (højst ca. 38 tegn) til raden på den nye forside. `sted` – landets nummer, hvis sagen foregår et andet sted end i det første land i actors.
 - `geo{pins:[[lon,lat,"Navn"]],kommuner:["Hillerød"],vid:6}` – steder på kloden. Uden geo bruges landene i actors. `vid` er udsnittets størrelse i grader. Danske sager bør have `kommuner`, så kloden zoomer helt ind.
 - `roles["Aktør · gør noget","Aktør · gør noget"]` – visningen Aktører. `since` – dato på første punkt i tidslinjen. `extra["Tekst","https://…"]` – ekstra kilde.
 - `effects[{k,t,src}]` – visningen Konsekvenser. Tre korte følger, højst ca. 75 tegn. Brug kun det, der står i en kilde, du har læst. `src["Medie","https://…"]`, når følgen kommer fra en anden kilde end sagens egen.
@@ -23,7 +24,11 @@ Nøglen er henvisningen i islam.ref, fx "76:8-9". Arabisk kopieres maskinelt fra
 ### Regler for billeder
 img/*.jpg = HD, op til 2560 px, q82–84 · img/sm/*.jpg = 1000 px, q80. Lav begge. Rigtige fotos, ikke AI. Ingen billeder af kvinder eller ʿawrah.
 
+### Fart
+Intet må køre i ring, når skærmen står stille: ingen CSS-animationer med infinite, ingen `backdrop-filter`, og en løkke med requestAnimationFrame skal stoppe af sig selv. Et tryk skal kunne ses inden for et kvart sekund. `tests/hurtig.py` holder øje med det.
+
 ### Forsiden
+Der er to: én sag ad gangen (`forside.js`), som åbner først, og den tidligere (`buildHome` i skabelonen), som vises på telefoner og med tasten V eller `?forside=gammel`. Valget gemmes i localStorage `vo-forside`.
 Kategorierne sorteres efter top5 (den varmeste først). Kan overstyres med D.catOrder. Flag er SVG (FLAG i skabelonen), ikke emojis. Ingen animation på fliserne. Kortet på forsiden og klodens flade visning bruger samme projektion, så skiftet er usynligt. Kortene er satellitbilleder og skal ikke røres ved den månedlige opdatering. Se KORT.md.
 Test: ingen overflow på 1920×1080, 1366×768, 1280×720, 1024×768 og 390×844 (tests/views.py).
 
@@ -34,7 +39,7 @@ Test: ingen overflow på 1920×1080, 1366×768, 1280×720, 1024×768 og 390×844
 - Styring: "Start afstemning" (ingen kode) og "Styring ▾" med kode til Stop / Nulstil alle svar. Når åben opdateres tallene hvert sekund. Kontrollerne er skjult på mobil. Koden skiftes i Supabase (se supabase/opsaetning.sql).
 - Mobil: bundmenu (‹ Overblik · Stem · Pointer ›).
 - Anonyme spørgsmål: spoerg.html (telefon, via lille QR øverst til højre eller tast Q for stor QR). admin.html = styring (kode): godkend/afvis spørgsmål med lyd + notifikation, vis/skjul på storskærm, start/stop/nulstil afstemning. QR til spoerg.html: src/qr_spoerg.svg ({{QRASK}} i skabelonen).
-- Sceneskift: kloden flyver til den næste sag på ca. 2 sek. Klik eller tast springer over. Kan slås fra på telefonen. B = sort skærm (en vilkårlig tast/klik vender tilbage). Admin: "Slet alle spørgsmål".
+- Sceneskift: siden skifter med det samme. Kloden kan flyve fra sag til sag (ca. 2,5 sek.), hvis det slås til på telefonen. Valget gemmes i localStorage `vo-flyv`. B = sort skærm (en vilkårlig tast/klik vender tilbage). Admin: "Slet alle spørgsmål".
 - .github/workflows/hold-databasen-vaagen.yml kalder Supabase mandag og torsdag, så det gratis projekt ikke går i dvale. GitHub slår planlagte workflows fra efter 60 dage uden commits – de månedlige opdateringer holder det i gang.
 - Salen: storskærmen laver et tilfældigt rum på 10 tegn (localStorage vo-sal-<pollId>, 14 timer). Telefoner lytter på Supabase Broadcast-kanalen meeting-ned-<rum> og sender svar med HTTP til meeting-op-<rum>, som kun storskærmen læser. Ét svar koster derfor én besked. Ingen tabeller. Kun id'er og numre accepteres, aldrig tekst. Salens telefon-id er et andet end det, databasen bruger.
 - stem.html og spoerg.html virker stadig for gamle QR-koder, men salen.html samler begge dele. src/qr_stem.svg og src/qr_spoerg.svg er de gamle koder.

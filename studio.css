@@ -1,15 +1,13 @@
 #intro{grid-template-columns:1.55fr 1fr;gap:5vw;padding:6vh 6vw 10vh;cursor:default;overflow:hidden}
-.drift{position:absolute;inset:0;opacity:.65;pointer-events:none;transform:scale(1.3);animation:floatMap 34s ease-in-out infinite alternate}
+.drift{position:absolute;inset:0;opacity:.65;pointer-events:none;transform:scale(1.3)}
 .drift:after{content:'';position:absolute;inset:0;background:linear-gradient(#050f1ca8,transparent 30%,transparent 68%,#050f1ce6),radial-gradient(ellipse 42% 38% at 38% 50%,#03141df5 10%,#021521c9 45%,transparent 98%)}
 #intro .welcome,#headline{text-shadow:0 2px 6px #03101c}
 #intro .intro-title h1 span{text-shadow:none}
-@keyframes floatMap{from{transform:scale(1.3) translateX(-6%)}to{transform:scale(1.5) translateX(7%)}}
 .earth{width:100%;height:100%;fill:#205057;stroke:#679696;stroke-width:.4}
 .earth path{vector-effect:non-scaling-stroke}
 .earth .hot{fill:#208c77;stroke:#84ffdd;stroke-width:1.2}
 .earth .arc{fill:none;stroke:#ffd994;stroke-width:2;stroke-dasharray:6 5}
-.beacon{fill:#ffe197;stroke:none;animation:shimmer 2s infinite}
-@keyframes shimmer{0%,100%{opacity:.18}50%{opacity:.65}}
+.beacon{fill:#ffe197;stroke:none}
 .welcome,.lobby{position:relative}
 #intro .welcome{display:flex;flex-direction:column;align-items:center}
 #intro .intro-title{order:-1;margin:0 0 3vh}
@@ -27,7 +25,7 @@
 .invite small{display:block;margin-top:.55rem;font-weight:400}
 #headline{position:absolute;bottom:4.7vh;display:flex;align-items:center;gap:1.4rem;font-size:1.3rem}
 #headline b,.eyebrow,.entry b{color:#83ecc6;letter-spacing:.09em;text-transform:uppercase;font-size:1rem}
-#headline span,.edition{animation:in .6s var(--ease)}
+#headline span{animation:in .5s var(--ease)}.edition{animation:in .16s ease-out}
 .tile.seen{box-shadow:inset 0 0 0 2px #65e3b2}
 .tile.seen .t-ic{color:#081c1c;background:#80e7c4;border-color:#80e7c4}
 #story .op[hidden]{display:none}
@@ -65,8 +63,7 @@
 .sequence,.evidence{grid-template-columns:1fr}
 .evidence svg,.invite>div{width:9rem}
 }
-.monitor .screen.out{display:none!important}
-@media(prefers-reduced-motion:reduce){.screen.out{display:none!important}.drift,.beacon,.edition,#headline span{animation:none}}
+@media(prefers-reduced-motion:reduce){.edition,#headline span{animation:none}}
 #intro .arkiv-link{bottom:auto;top:2.4rem;left:3rem;transform:none}
 @media(min-width:901px) and (min-aspect-ratio:5/4){
 #story .op-body{gap:.47rem}

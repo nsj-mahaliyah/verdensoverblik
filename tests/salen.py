@@ -85,15 +85,18 @@ with sync_playwright() as pw:
     expect(screen.locator('.salOpt em').first).to_be_hidden()
     expect(phone.locator('#hallBars div').first).to_contain_text('3')
     expect(hall[0].locator('.opt em')).to_have_count(0)
+    expect(screen.locator('.salProof').first).to_be_hidden(); expect(hall[0].locator('.opt small')).to_have_count(0)      # beviset kommer først med svarene
     hall[4].locator('.opt[data-c]').nth(1).click()                     # skifter svar
     expect(phone.locator('#hallBars div').first).to_contain_text('2')
     snap(hall[0], 'sal-svar'); snap(phone, 'telefon-salen'); snap(screen, 'skaerm-svar')
     phone.click('#hallNext')
     expect(screen.locator('.lens8.shown')).to_be_visible()
     expect(screen.locator('.salOpt em').first).to_have_text('40 %')
+    expect(screen.locator('.salLine')).to_contain_text('Det står lige mellem')
     expect(hall[0].locator('.opt em').first).to_have_text('40 %')
     expect(hall[0].locator('.opt').first).to_be_disabled()
     expect(mirror.locator('.lens8.shown')).to_be_visible()
+    expect(screen.locator('.salProof').first).to_be_visible(); expect(hall[0].locator('.opt small')).to_have_count(4)
     snap(hall[0], 'sal-resultat')
 
     # Sidemandssnak med nedtælling
@@ -170,8 +173,13 @@ with sync_playwright() as pw:
     assert abs(new['lon']-old['lon']) > 5 and abs(new['lon']-mine['lon']) < 1, (old, new, mine)
     snap(phone, 'telefon-klode')
 
-    # Månedens rejse fra telefonen
+    # Telefonen skifter forside, og »Næste« åbner den sag, der lyser
     phone.click('.extra summary')
+    screen.evaluate("location.hash='overblik'"); expect(screen.locator('.ophaeng')).to_be_visible(); expect(mirror.locator('.ophaeng h2')).to_be_visible(); expect(phone.locator('#front')).to_be_checked()
+    phone.locator('#front').uncheck(); expect(screen.locator('.tiles')).to_be_visible(); expect(mirror.locator('.ophaeng')).to_be_hidden()
+    phone.locator('#front').check(); expect(screen.locator('.ophaeng')).to_be_visible(); expect(mirror.locator('.ophaeng h2')).to_be_visible()
+
+    # Månedens rejse fra telefonen
     phone.click('[data-command=film]')
     expect(screen.locator('#sky.film .skyCard strong')).to_contain_text('Gaza')
     expect(mirror.locator('#sky.film')).to_be_visible()

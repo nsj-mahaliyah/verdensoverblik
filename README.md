@@ -7,7 +7,8 @@ Månedlig storskærms-præsentation (6 områder: Lokalt, Danmark, Globalt, Melle
 - `admin.html` – mødelederens styring på telefonen
 - `data.js` – alt månedens indhold: sager, svarmuligheder, steder, nøgletal, Top 5, åbning og afrunding
 - `ayat.js` – versene i visningen Perspektiv
-- `klode.js`, `rejse.js` – den levende klode, flyveturene og Månedens rejse
+- `klode.js`, `rejse.js` – den levende klode, Månedens rejse og flyveturene
+- `forside.js`, `forside.css` – forsiden med én sag ad gangen (V skifter til den tidligere)
 - `salen.js` – salens svar, sidemandssnak og prøvesal på storskærmen
 - `tal.js` – nøgletal som prikker, felter, dage og søjler
 - `img/` – HD-billeder (op til 2560 px) · `img/sm/` – små versioner
@@ -29,6 +30,8 @@ Se [startvejledningen](START-HER.md) for privat parring, telefonstyring og spør
   - `tests/salen.py` – storskærm, taler og fem publikumstelefoner sammen
   - `tests/rejse.py` – flyveture, film og klode, også uden WebGL2
   - `tests/views.py` – alle 18 sager i elleve visninger på fem skærmstørrelser
+  - `tests/forside.py` – den nye forside: rækkefølge, rute og plads på seks skærme
+  - `tests/hurtig.py` – skærmen svarer med det samme og arbejder ikke, når den står stille. Starter selv sin server
 
 ## Kort og kildelæsning
 

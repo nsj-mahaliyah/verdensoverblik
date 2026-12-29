@@ -204,6 +204,7 @@ window.setupRemote = function(sb){
       point('Kilde',m.question.source);
     }else if((!m.overlay||m.overlay==='snak') && story){
       point('Til debat',story.debate);
+      if(story.poll?.proof)point('Svarene og deres bevis',story.poll.options.map((o,i)=>'• '+o+'\n'+story.poll.proof[i].t+' ('+story.poll.proof[i].by+')').join('\n'));
       point('Hvad skete der?',story.what);
       point('Baggrund',story.background.map(x=>'• '+x).join('\n'));
       if(story.effects)point('Konsekvenser',story.effects.map(x=>'• '+x.k+': '+x.t).join('\n'));
@@ -306,7 +307,7 @@ window.setupRemote = function(sb){
     $('#talkCard').hidden=!!staged||m.view==='intro'||(!!m.overlay&&m.overlay!=='snak'&&m.overlay!=='question');
     talkEnd=x?.talk?Date.now()+Math.max(0,x.talk.end-m.now):0;
     $('#talkStart').hidden=!!x?.talk;$('#talkRun').hidden=!x?.talk;
-    $('#calm').checked=!m.calm;$('#trial').checked=!!m.trial;
+    $('#calm').checked=!m.calm;$('#front').checked=!!m.forside;$('#trial').checked=!!m.trial;
     $('#copyReport').hidden=!x?.report;
     if(m.reportText&&wantReport){wantReport=false;copy(m.reportText);}
     talkClock();
@@ -341,6 +342,7 @@ window.setupRemote = function(sb){
   $('#talkMore').onclick=()=>send({type:'snak',add:1});
   $('#talkStop').onclick=()=>send({type:'snak',minutes:0});
   $('#calm').onchange=e=>send({type:'calm',on:!e.target.checked});
+  $('#front').onchange=e=>send({type:'forside',on:e.target.checked});
   $('#trial').onchange=e=>send({type:'trial',on:e.target.checked});
   $('#copyReport').onclick=()=>{wantReport=true;send({type:'report'});};
   async function copy(text){
